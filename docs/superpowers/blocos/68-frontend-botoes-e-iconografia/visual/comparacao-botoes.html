@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botões do Lotus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: por tema, a direção A com o ícone de hoje (esquerda) e com bold (direita). "Hoje na main" fecha a página como referência. */
+:root {
+  --page: #f1f5f9; --ink: #1e293b; --ink-2: #475569; --rule: #dfe7ef; --panel: #ffffff;
+  --pointer: #186b94; --ok: #136c34; --bad: #b32b23;
+  --f-display: "Archivo", "Inter", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #0b1220; --ink: rgba(255,255,255,.87); --ink-2: rgba(255,255,255,.6); --rule: rgba(255,255,255,.1); --panel: #111a2b;
+  --pointer: #25a5e4; --ok: #4cd07d; --bad: #ff6259; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --page: #0b1220; --ink: rgba(255,255,255,.87); --ink-2: rgba(255,255,255,.6); --rule: rgba(255,255,255,.1); --panel: #111a2b;
+  --pointer: #25a5e4; --ok: #4cd07d; --bad: #ff6259; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 var(--f-body); font-feature-settings: "cv02","cv03","cv04","cv11";
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px }
+.wrap { max-width: 1400px; margin: 0 auto; display: grid; gap: 40px }
+header.intro { display: grid; gap: 8px; max-width: 76ch }
+h1 { font: 700 1.75rem/1.15 var(--f-display); letter-spacing: -.02em; margin: 0; text-wrap: balance }
+.intro p { margin: 0; color: var(--ink-2) }
+.eyebrow { font: 600 .72rem/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2) }
+section.band { display: grid; gap: 14px; padding-top: 24px; border-top: 1px solid var(--rule) }
+.band-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px }
+.band-head h2 { font: 600 1.2rem/1.2 var(--f-display); margin: 0 }
+.band-head .tag { font: 600 .72rem/1 var(--f-body); letter-spacing: .05em; text-transform: uppercase; padding: 4px 7px; border-radius: 4px; color: var(--pointer); border: 1px solid currentColor }
+.band-head p { flex-basis: 100%; margin: 0; color: var(--ink-2); max-width: 84ch }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+@media (max-width: 1080px) { .pair { grid-template-columns: minmax(0, 1fr) } }
+figure { margin: 0; display: grid; gap: 8px; min-width: 0; align-content: start }
+figcaption { font: 600 .72rem/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2) }
+
+/* Lupa: os mesmos ícones, de perto. */
+.zoom { display: grid; gap: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--rule) }
+.zoom-row { display: grid; grid-template-columns: 9.5rem 1fr; align-items: center; gap: 12px; padding: 10px 14px }
+.zoom-row + .zoom-row { border-top: 1px solid var(--zl) }
+.zoom-row > span { font: 500 .78rem/1.3 var(--f-mono); font-variant-numeric: tabular-nums }
+.zoom-icons { display: flex; flex-wrap: wrap; gap: 6px }
+.zoom-icons > span { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center }
+
+/* Mostrador: réplica do Lotus. Toda cor vem do JS (tokens do DESIGN.md), por tema. */
+.scene { border-radius: 8px; overflow: hidden; border: 1px solid var(--rule); font-size: 14px; min-width: 0 }
+.top { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #0f2b3d; border-bottom: 1px solid rgba(255,255,255,.08) }
+.top .sp { flex: 1 }
+.body { display: grid; grid-template-columns: 9.75rem minmax(0, 1fr) }
+.side { background: #0f2b3d; padding: 10px 0; display: grid; align-content: start; gap: 2px }
+.nav { display: flex; align-items: center; gap: 10px; padding: 8px 12px; font-weight: 500; font-size: 13px; border-left: 2px solid transparent; white-space: nowrap }
+.content { padding: 14px; display: grid; gap: 12px; min-width: 0; align-content: start }
+.card { border-radius: 8px; overflow: hidden; min-width: 0 }
+.tabs { display: flex; gap: 4px; padding: 0 8px; }
+.tab { display: inline-flex; align-items: center; gap: 8px; padding: 12px 10px 10px; border-bottom: 2px solid transparent; background: none; border-top: 0; border-left: 0; border-right: 0; font: inherit; font-weight: 600; cursor: pointer }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px }
+.search { flex: 1 1 100%; min-width: 0; height: 40px; border-radius: 4px; display: flex; align-items: center; gap: 8px; padding: 0 10px; white-space: nowrap; overflow: hidden }
+.seg { display: inline-flex; gap: 4px }
+.toolbar .grow { flex: 1 }
+.row { display: flex; align-items: center; gap: 12px; padding: 10px 12px }
+.who { flex: 1; min-width: 0; display: grid }
+.who b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.who span { font: 400 .85rem/1.3 var(--f-mono); font-variant-numeric: tabular-nums }
+.actions { display: flex; gap: 2px; flex: none }
+.card-head { padding: 12px 12px 0; font: 600 .72rem/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase }
+/* Slot = AppFileSlot: cartão com título, a linha do arquivo e as ações; vazio traz o Subir arquivo DENTRO dele. */
+.slots { display: grid; gap: 8px; padding: 10px 12px 12px }
+.slot { padding: 8px; border-radius: 8px; display: grid; gap: 8px }
+.slot-title { font-size: 13px; font-weight: 500 }
+.file { display: flex; align-items: center; gap: 10px }
+.chip { width: 36px; height: 36px; flex: none; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center }
+.file .name { flex: 1; min-width: 0; display: grid }
+.file .name b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.file .name span { font: 400 .75rem/1.3 var(--f-mono); font-variant-numeric: tabular-nums }
+.empty { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px }
+.foot { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 14px; background: #0f2b3d; border-top: 1px solid rgba(255,255,255,.1) }
+
+.btn { font: 600 14px/1 var(--f-body); display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; flex: none;
+  border-radius: 4px; cursor: pointer; background: var(--b); color: var(--f); border: var(--bd); box-shadow: var(--sh, none);
+  transition: color .18s ease, box-shadow .18s ease }
+.btn:hover { background: var(--bh, var(--b)); color: var(--fh, var(--f)); box-shadow: var(--shh, var(--sh, none)) }
+.btn:active { background: var(--ba, var(--bh, var(--b))) }
+.btn:focus-visible, .tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 .2rem rgba(37,165,228,.2) }
+.btn.icon { width: 40px; padding: 0 }
+.btn.sm { height: 36px; padding: 0 12px; font-size: 13px }
+.btn.sm.icon { width: 36px; padding: 0 }
+/* flex: none — sem ele o ícone encolhe a 0 dentro de um flex com texto longo (era o que sumia com a lupa). */
+.ico { display: inline-flex; flex: none; width: 1em; height: 1em; align-items: center; justify-content: center }
+.ico svg { width: 100%; height: 100% }
+
+.meter { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 400 .78rem/1.4 var(--f-mono); font-variant-numeric: tabular-nums; color: var(--ink-2) }
+.meter b { font-weight: 500 }
+.meter .ok { color: var(--ok) } .meter .bad { color: var(--bad) }
+.notes { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); max-width: 84ch }
+.notes h3 { margin: 0; font: 600 1rem/1.3 var(--f-body) }
+.notes ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--ink-2) }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none } }
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <span class="eyebrow">Lotus · direção A · peso dos ícones</span>
+    <h1>A direção A com o ícone de hoje e com o bold</h1>
+    <p>Em cada tema, à esquerda a A com os ícones no peso de hoje (regular, 20px) e à direita a A com o bold: todo ícone clicável fica bold, as ações só-ícone sobem para 22px, e o item selecionado (menu, aba, Ativos) fica preenchido. A cor nova vale nos dois lados; só muda peso e tamanho. Lupa e tipo de arquivo são informativos e ficam regular nos dois.</p>
+  </header>
+  <div id="bands"></div>
+  <aside class="notes">
+    <h3>O que entrou nesta rodada</h3>
+    <ul>
+      <li><b>Secundário com gradiente.</b> Ativos (selecionado), Subir arquivo, Fechar e os controles do topo usam a mesma receita do primário em tom neutro: gradiente vertical, traço de 1px e brilho de 1px no topo. Sobre o navy, o gradiente é de branco translúcido.</li>
+      <li><b>Ativos ganha ícone.</b> Círculo com check, preenchido quando selecionado, ao lado da caixa de Arquivados.</li>
+      <li><b>Documentos em bold.</b> Ver, baixar, substituir e excluir da linha de arquivo, e o Subir arquivo, seguem a regra do clicável.</li>
+      <li><b>Tipo de arquivo na cor do tipo.</b> PDF vermelho, planilha verde, Word azul, no chip tingido do slot. A tinta muda por tema para passar 3:1: no claro o verde-500 de hoje mede 2,2:1.</li>
+      <li><b>Enviar dentro do slot.</b> Cada documento é um cartão; com arquivo, substituir vira ação da linha; sem arquivo, o Subir arquivo aparece dentro do próprio cartão.</li>
+      <li><b>Menu lateral.</b> Comercial com a maleta, Operação com o grupo de pessoas, Pessoas com a agenda de contatos (proposta).</li>
+    </ul>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@phosphor-icons/react@2.1.10/dist/index.umd.js"></script>
+<script>
+(function () {
+  const NAVY = '#0f2b3d', SHELL_INK = '#cbd5e1', CELESTE = '#25a5e4', TINTA = '#186b94';
+  const T = {
+    dark:  { key: 'dark', name: 'Tema escuro', bg: '#0b1220', card: '#1e293b', text: 'rgba(255,255,255,0.87)', text2: 'rgba(255,255,255,0.6)',
+             line: 'rgba(255,255,255,0.1)', lineStrong: 'rgba(255,255,255,0.24)', hover: 'rgba(255,255,255,0.06)', input: '#1e293b', inputBd: '#64748b',
+             focus: CELESTE, slot: 'rgba(255,255,255,0.04)', danger: '#f87171' },
+    light: { key: 'light', name: 'Tema claro', bg: '#f1f5f9', card: '#ffffff', text: '#334155', text2: '#475569',
+             line: '#dfe7ef', lineStrong: '#94a3b8', hover: '#f1f5f9', input: '#ffffff', inputBd: '#64748b',
+             focus: NAVY, slot: '#f8fafc', danger: '#b32b23' }
+  };
+
+  // --- cor ---------------------------------------------------------------
+  function parse(c) {
+    c = c.trim();
+    if (c[0] === '#') { const h = c.slice(1); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)).concat(1); }
+    const m = c.match(/rgba?\(([^)]+)\)/); const p = m[1].split(',').map(s => parseFloat(s));
+    return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1];
+  }
+  const hex = rgb => '#' + rgb.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+  function over(fg, bg) { const a = parse(fg), b = parse(bg); return hex([0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3]))); }
+  function lum(c) { return parse(c).slice(0, 3).map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); })
+    .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0); }
+  function ratio(fg, bg) { const f = over(fg, bg); const a = lum(f), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); }
+  function mix(a, b, pct) { const x = parse(a), y = parse(b); return hex([0, 1, 2].map(i => x[i] * pct + y[i] * (1 - pct))); }
+  const grad = (a, b) => `linear-gradient(180deg, ${a} 0%, ${b} 100%)`;
+
+  // --- papéis ------------------------------------------------------------
+  // Direção A. `bold` liga a regra do clicável; sem ela, os ícones ficam no peso e tamanho de hoje.
+  function rolesA(t, bold) {
+    const dark = t.key === 'dark';
+    const primary = { b: grad('#1b78a6', '#155d82'), bh: grad('#1d7db0', '#186b94'), ba: grad('#155d82', '#124f6e'), f: '#ffffff',
+      bd: dark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(15,43,61,0.35)',
+      sh: 'inset 0 1px 0 rgba(255,255,255,0.18), 0 1px 2px rgba(0,0,0,0.25)',
+      measure: [['#ffffff', '#1b78a6'], ['#ffffff', '#155d82'], ['#ffffff', '#1d7db0']] };
+    const secondary = dark
+      ? { b: grad('#334155', '#273548'), bh: grad('#3b4a60', '#2d3c52'), ba: grad('#273548', '#223044'), f: 'rgba(255,255,255,0.92)',
+          bd: '1px solid rgba(255,255,255,0.14)', sh: 'inset 0 1px 0 rgba(255,255,255,0.08), 0 1px 2px rgba(0,0,0,0.25)',
+          measure: [['rgba(255,255,255,0.92)', '#334155'], ['rgba(255,255,255,0.92)', '#3b4a60']] }
+      : { b: grad('#ffffff', '#eef2f6'), bh: grad('#ffffff', '#e5ebf1'), ba: grad('#eef2f6', '#e2e8f0'), f: '#1e293b',
+          bd: '1px solid #b8c4d2', sh: 'inset 0 1px 0 #ffffff, 0 1px 2px rgba(15,43,61,0.08)',
+          measure: [['#1e293b', '#eef2f6'], ['#1e293b', '#e5ebf1']] };
+    const tertiary = { b: 'transparent', f: t.text2, fh: t.text, bd: '1px solid transparent', bh: t.hover, measure: [[t.text2, t.card]] };
+    // Secundário sobre o navy: o mesmo gradiente, em branco translúcido. Topo, idioma, tema e o Fechar do rodapé.
+    const navySecondary = { b: grad('rgba(255,255,255,0.10)', 'rgba(255,255,255,0.04)'), bh: grad('rgba(255,255,255,0.16)', 'rgba(255,255,255,0.08)'),
+      f: '#ffffff', bd: '1px solid rgba(255,255,255,0.18)', sh: 'inset 0 1px 0 rgba(255,255,255,0.08)', measure: [['#ffffff', over('rgba(255,255,255,0.10)', NAVY)]] };
+    const action = dark ? 'rgba(255,255,255,0.92)' : TINTA;
+    return {
+      primary, secondary, tertiary, navySecondary,
+      collapse: { b: 'transparent', f: '#ffffff', bd: '1px solid transparent', bh: 'rgba(255,255,255,0.1)', icon: 'SidebarSimple' },
+      w: bold ? 'bold' : 'regular',          // peso do ícone clicável
+      onW: 'fill',                           // selecionado: menu, aba, Ativos
+      actionSize: bold ? 22 : 20,            // ação só-ícone
+      action, danger: t.danger,
+      tabIcons: true, segIcon: 'CheckCircle',
+      nav: [['SquaresFour', 'Painel'], ['Briefcase', 'Comercial'], ['UsersThree', 'Operação'], ['Book', 'Cursos'], ['Certificate', 'Certificados'], ['AddressBook', 'Pessoas', true]],
+      upload: secondary, doc: { view: action, download: action },
+      // Cor do tipo por tema: a tinta que passa 3:1 contra o chip. Claro: red-600, green-700, blue-600; escuro: os 400.
+      hues: dark ? { pdf: '#f87171', xlsx: '#4ade80', docx: '#60a5fa' } : { pdf: '#dc2626', xlsx: '#15803d', docx: '#2563eb' },
+      chipMix: dark ? 0.16 : 0.1
+    };
+  }
+
+  // Hoje na main.
+  function rolesHoje(t) {
+    const dark = t.key === 'dark';
+    const primary = dark
+      ? { b: CELESTE, f: NAVY, fh: '#1e293b', bd: '2px solid #ffffff', measure: [[NAVY, CELESTE]] }
+      : { b: '#ffffff', f: TINTA, fh: t.text, bd: `2px solid ${TINTA}`, measure: [[TINTA, '#ffffff']] };
+    const secondary = { b: 'transparent', f: t.text2, bd: `1px solid ${dark ? '#64748b' : '#94a3b8'}`, bh: t.hover, measure: [[t.text2, t.card]] };
+    return {
+      primary, secondary,
+      tertiary: { b: 'transparent', f: t.text, bd: '1px solid transparent', bh: t.hover, measure: [[t.text, t.card]] },
+      navySecondary: { b: 'transparent', f: SHELL_INK, bd: '1px solid transparent', bh: 'rgba(255,255,255,0.1)', measure: [[SHELL_INK, NAVY]] },
+      shellCtl: { b: 'transparent', f: SHELL_INK, bd: '2px solid rgba(203,213,225,0.5)', bh: 'rgba(255,255,255,0.1)' },
+      collapse: Object.assign({}, primary, { icon: 'CaretLeft' }),
+      w: 'regular', onW: 'fill', actionSize: 20,
+      action: t.text2, danger: t.danger,
+      tabIcons: false, segIcon: null,
+      nav: [['SquaresFour', 'Painel'], ['File', 'Comercial'], ['Briefcase', 'Operação'], ['Book', 'Cursos'], ['Certificate', 'Certificados'], ['IdentificationCard', 'Pessoas', true]],
+      upload: secondary, doc: { view: dark ? CELESTE : TINTA, download: dark ? CELESTE : TINTA },
+      // AppFileRow de hoje: os 500 da Lara nos dois temas, Word em índigo.
+      hues: { pdf: '#ef4444', xlsx: '#22c55e', docx: '#6366f1' },
+      chipMix: 0.12
+    };
+  }
+
+  // --- montagem ----------------------------------------------------------
+  const el = (tag, attrs, ...kids) => { const n = document.createElement(tag);
+    for (const k in attrs || {}) { if (k === 'style') Object.assign(n.style, attrs.style); else if (k === 'vars') { for (const v in attrs.vars) n.style.setProperty(v, attrs.vars[v]); } else n.setAttribute(k, attrs[k]); }
+    kids.flat().forEach(c => n.append(c && c.nodeType ? c : document.createTextNode(c == null ? '' : c))); return n; };
+  const icon = (name, weight, size, color) => el('span', { class: 'ico', 'data-icon': name, 'data-weight': weight || 'regular', 'aria-hidden': 'true', style: { fontSize: (size || 20) + 'px', color: color || 'currentColor' } });
+  function btn(r, label, opts) {
+    opts = opts || {};
+    const vars = { '--b': r.b, '--f': r.f, '--bd': r.bd || '1px solid transparent' };
+    if (r.bh) vars['--bh'] = r.bh; if (r.fh) vars['--fh'] = r.fh; if (r.ba) vars['--ba'] = r.ba; if (r.sh) vars['--sh'] = r.sh;
+    const b = el('button', { type: 'button', class: 'btn' + (opts.icon && !label ? ' icon' : '') + (opts.sm ? ' sm' : ''), vars, 'aria-label': opts.aria || label || '' });
+    if (opts.pressed !== undefined) b.setAttribute('aria-pressed', String(opts.pressed));
+    if (opts.icon) b.append(icon(opts.icon, opts.weight, opts.iconSize || 20));
+    if (label) b.append(label);
+    return b;
+  }
+  const ghost = (t, color) => ({ b: 'transparent', f: color, bh: t.hover, bd: '1px solid transparent' });
+  const verdict = (name, v) => el('span', null, name + ' ', el('b', { class: v >= 4.5 ? 'ok' : 'bad' }, v.toFixed(2) + ':1'));
+  const worst = rr => Math.min.apply(null, (rr.measure || []).map(p => ratio(p[0], p[1])));
+
+  function scene(t, r, caption) {
+    const dark = t.key === 'dark';
+    const s = el('div', { class: 'scene', style: { background: t.bg, color: t.text }, vars: { '--focus': t.focus } });
+
+    // topo: recolher + idioma + tema
+    const ctl = r.shellCtl || r.navySecondary;
+    const top = el('div', { class: 'top', vars: { '--focus': CELESTE } },
+      btn(r.collapse, '', { icon: r.collapse.icon, weight: r.w, aria: 'Recolher menu', iconSize: r.collapse.icon === 'SidebarSimple' ? 22 : 18 }),
+      el('span', { class: 'sp' }),
+      btn(ctl, 'PT', { sm: true, aria: 'Idioma' }),
+      btn(ctl, '', { sm: true, icon: 'Sun', weight: r.w, aria: 'Tema', iconSize: 20 }));
+
+    // menu lateral
+    const side = el('nav', { class: 'side' }, r.nav.map(([ic, lbl, on]) =>
+      el('div', { class: 'nav', style: { color: on ? CELESTE : SHELL_INK, borderLeftColor: on ? CELESTE : 'transparent', background: on ? 'rgba(255,255,255,0.06)' : 'transparent' } },
+        icon(ic, on ? r.onW : r.w, 20), lbl)));
+
+    // cartão da lista
+    const tabOn = dark ? CELESTE : TINTA;
+    const tab = (lbl, ic, on) => el('button', { type: 'button', class: 'tab', style: { color: on ? tabOn : t.text2, borderBottomColor: on ? tabOn : 'transparent' } },
+      r.tabIcons ? icon(ic, on ? r.onW : r.w, 20) : '', lbl);
+    const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Mostrar' },
+      btn(r.secondary, 'Ativos', { sm: true, pressed: true, icon: r.segIcon || undefined, weight: r.onW, iconSize: 18 }),
+      btn(r.tertiary, 'Arquivados', { sm: true, pressed: false, icon: 'Archive', weight: r.w, iconSize: 18 }));
+    const list = el('div', { class: 'card', style: { background: t.card, border: '1px solid ' + t.line } },
+      el('div', { class: 'tabs', style: { borderBottom: '1px solid ' + t.line } }, tab('Redatores', 'ChalkboardTeacher', true), tab('Alunos', 'Student', false)),
+      el('div', { class: 'toolbar' },
+        el('div', { class: 'search', style: { background: t.input, border: '1px solid ' + t.inputBd, color: t.text2 } }, icon('MagnifyingGlass', 'regular', 18), 'Buscar por nome ou RUT…'),
+        seg, el('span', { class: 'grow' }),
+        btn(r.primary, 'Novo redator', { sm: true, icon: 'UserPlus', weight: r.w, iconSize: 18 })),
+      el('div', { class: 'row', style: { borderTop: '1px solid ' + t.line } },
+        el('div', { class: 'who' }, el('b', null, 'Juan Morales'), el('span', { style: { color: t.text2 } }, '15.100.001-0')),
+        el('div', { class: 'actions' }, [['Eye', 'Ver'], ['Envelope', 'Reenviar convite'], ['Archive', 'Arquivar']].map(([n, a]) =>
+          btn(ghost(t, r.action), '', { icon: n, weight: r.w, iconSize: r.actionSize, aria: a })))));
+
+    // cartão de documentos: um AppFileSlot por documento; o enviar/substituir mora dentro do slot
+    const ICON_OF = { pdf: 'FilePdf', xlsx: 'FileXls', docx: 'FileDoc' };
+    const chipBg = kind => mix(r.hues[kind], t.card, r.chipMix);
+    const filled = (title, kind, name, meta) => el('div', { class: 'slot', style: { border: '1px solid ' + t.line } },
+      el('div', { class: 'slot-title' }, title),
+      el('div', { class: 'file' },
+        el('span', { class: 'chip', style: { background: chipBg(kind), color: r.hues[kind] } }, icon(ICON_OF[kind], 'regular', 20)),
+        el('div', { class: 'name' }, el('b', null, name), el('span', { style: { color: t.text2 } }, meta)),
+        el('div', { class: 'actions' },
+          btn(ghost(t, r.doc.view), '', { icon: 'Eye', weight: r.w, iconSize: r.actionSize, aria: 'Ver ' + title }),
+          btn(ghost(t, r.doc.download), '', { icon: 'DownloadSimple', weight: r.w, iconSize: r.actionSize, aria: 'Baixar ' + title }),
+          btn(ghost(t, r.action), '', { icon: 'UploadSimple', weight: r.w, iconSize: r.actionSize, aria: 'Substituir ' + title }),
+          btn(ghost(t, r.danger), '', { icon: 'Trash', weight: r.w, iconSize: r.actionSize, aria: 'Excluir ' + title }))));
+    const empty = title => el('div', { class: 'slot', style: { border: '1px solid ' + t.line } },
+      el('div', { class: 'slot-title' }, title),
+      el('div', { class: 'empty' }, el('span', { style: { color: t.text2 } }, 'Não carregado'),
+        btn(r.upload, 'Subir arquivo', { sm: true, icon: 'UploadSimple', weight: r.w, iconSize: 18 })));
+    const docs = el('div', { class: 'card', style: { background: t.card, border: '1px solid ' + t.line } },
+      el('div', { class: 'card-head', style: { color: t.text2 } }, 'Documentos'),
+      el('div', { class: 'slots' },
+        filled('Título profissional', 'pdf', 'titulo-profesional.pdf', '12/11/2026 · 2,4 MB'),
+        filled('Currículo', 'docx', 'curriculo-juan.docx', '03/10/2026 · 88 KB'),
+        filled('Horas de experiência', 'xlsx', 'horas-2026.xlsx', '28/09/2026 · 41 KB'),
+        empty('Certificado de antecedentes')));
+    const fileWorst = Math.min.apply(null, ['pdf', 'xlsx', 'docx'].map(k => ratio(r.hues[k], chipBg(k))));
+
+    const body = el('div', { class: 'body' }, side, el('div', { class: 'content' }, list, docs));
+    const foot = el('div', { class: 'foot', vars: { '--focus': CELESTE } },
+      btn(r.navySecondary, 'Fechar', { sm: true }),
+      btn(r.primary, 'Editar', { sm: true, icon: 'PencilSimple', weight: r.w, iconSize: 18 }));
+    s.append(top, body, foot);
+
+    const meter = el('div', { class: 'meter' },
+      verdict('primário', worst(r.primary)),
+      verdict('secundário', worst(r.secondary)),
+      verdict('terciário', worst(r.tertiary)),
+      verdict('secundário no navy', worst(r.navySecondary)),
+      verdict('ícone de ação', ratio(r.action, t.card)),
+      verdict('excluir', ratio(r.danger, t.card)),
+      verdict('aba ativa', ratio(tabOn, t.card)),
+      el('span', null, 'tipo de arquivo (pior) ', el('b', { class: fileWorst >= 3 ? 'ok' : 'bad' }, fileWorst.toFixed(2) + ':1'), ' ≥ 3:1'));
+    return el('figure', null, el('figcaption', null, caption), s, meter);
+  }
+
+  // Lupa: os ícones de ação, regular 20 × bold 22, nas cores de cada tema.
+  function zoom(t) {
+    const dark = t.key === 'dark';
+    const color = dark ? 'rgba(255,255,255,0.92)' : TINTA;
+    const names = ['Eye', 'Envelope', 'Archive', 'PencilSimple', 'UserPlus', 'UploadSimple', 'DownloadSimple', 'Trash', 'SidebarSimple', 'Sun'];
+    const row = (lbl, w, sz) => el('div', { class: 'zoom-row' }, el('span', { style: { color: t.text2 } }, lbl),
+      el('div', { class: 'zoom-icons' }, names.map(n => el('span', null, icon(n, w, sz, n === 'Trash' ? t.danger : color)))));
+    return el('figure', null, el('figcaption', null, t.name + ' · de perto'),
+      el('div', { class: 'zoom', style: { background: t.card }, vars: { '--zl': t.line } }, row('hoje · regular 20', 'regular', 20), row('bold · 22', 'bold', 22)));
+  }
+
+  const root = document.getElementById('bands');
+  root.style.display = 'grid'; root.style.gap = '40px';
+  const band = (title, tag, note, ...figs) => el('section', { class: 'band' },
+    el('div', { class: 'band-head' }, el('h2', null, title), tag ? el('span', { class: 'tag' }, tag) : '', note ? el('p', null, note) : ''),
+    el('div', { class: 'pair' }, figs));
+
+  root.append(
+    band('Os ícones de perto', null, 'A mesma fila de ações nos dois pesos. O bold engrossa o traço de 16 para 24 unidades da grade do Phosphor; a 22px o ícone ocupa o mesmo botão de 40px.', zoom(T.dark), zoom(T.light)),
+    band('Tema escuro', 'direção A', null, scene(T.dark, rolesA(T.dark, false), 'A · ícone de hoje (regular)'), scene(T.dark, rolesA(T.dark, true), 'A · bold no clicável')),
+    band('Tema claro', 'direção A', null, scene(T.light, rolesA(T.light, false), 'A · ícone de hoje (regular)'), scene(T.light, rolesA(T.light, true), 'A · bold no clicável')),
+    band('Hoje na main', 'referência', 'Como está agora, para medir a distância.', scene(T.dark, rolesHoje(T.dark), 'Tema escuro'), scene(T.light, rolesHoje(T.light), 'Tema claro'))
+  );
+
+  // --- ícones Phosphor (mesma biblioteca do Lotus, 2.1.10) ----------------
+  function paintIcons() {
+    const P = window.Phosphor, R = window.React, D = window.ReactDOM;
+    document.querySelectorAll('.ico[data-icon]').forEach(n => {
+      const Comp = P && P[n.dataset.icon];
+      if (Comp && R && D && D.createRoot) D.createRoot(n).render(R.createElement(Comp, { size: '100%', weight: n.dataset.weight }));
+      else n.textContent = '•';
+    });
+  }
+  paintIcons();
+})();
+</script>

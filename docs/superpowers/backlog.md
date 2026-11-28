@@ -112,6 +112,9 @@
   O `46` nasceu em 2026-11-01, aberto pelo João para um lote de até cinco ajustes de interface
   ditados um a um. Entrou pela PR da própria lane, com o mesmo desvio da invariante 10 e a mesma
   cópia provisória do `42`.
+  O `68` e o `69` nasceram em 2026-11-28, abertos pelo João a partir da análise de botões, ícones e
+  diálogos feita com o `/impeccable` contra `main@c5c76ade`. Entraram pela PR da lane 68, com o mesmo
+  desvio da invariante 10 do `42` (D14 da spec do 68). O 69 depende do 68.
   **O `frontend-campo-de-formulario-liga-no-form` foi registrado como "item 24" na `lane-c` sem
   nunca ter ficha aqui**; o rótulo foi corrigido no fechamento da lane-a, por decisão do João, e
   **nenhum número foi reusado nem renumerado**. O `15` fica queimado, porque chegou a nomear o
@@ -146,6 +149,8 @@ posição 1 — a aceitação do **13** parou no smoke porque produção recusa 
 |---|---|---|---|
 | — | **56** `infra-deploy-gate-up` | Infra | Frente própria; pode correr a qualquer momento |
 | — | **57** `harness-pontas-e-politicas` | Harness | Frente própria; pode correr a qualquer momento |
+| 8 | **68** `frontend-botoes-e-iconografia` | Frontend | Base dos papéis de botão e da regra de ícone que o 69 herda |
+| 9 | **69** `frontend-dialogos-padronizados` | Frontend | Depende do 68: o rodapé herda os papéis de botão |
 | 10 | **58** `docs-sincronizacao-de-mapa` | Docs | Por último: a P-97 é coordenada de linha que os blocos 50 a 55 deslocam |
 | 11 | **9** `administracao-roles-permissoes-redesign` | Frontend | Exige Context Packet e brainstorming. A `D-34` e a `D-71` saíram dele em 2026-11-02 (para o 54 e o 49). A colisão com o 16 saiu com ele — ver a nota abaixo |
 
@@ -165,6 +170,10 @@ mesma razão das fichas 60 a 62: deslocam linhas que a P-97 coordena. A posiçã
 65). Ele divide o 8 com o 65 e corre em paralelo, porque a medição do planejamento mostrou que a
 correção cabe na configuração do build. A ficha entrou pela PR da própria lane, desvio da
 invariante 10 decidido pelo João, no molde do item 42.
+
+**Emendada em 2026-11-28, na PR da lane 68:** o 68 e o 69 entram na frente do 58, pela mesma razão
+das fichas 60 a 62, e o 69 vem atrás do 68, de quem herda os papéis de botão. A posição é uma
+proposta.
 
 **A colisão 16 × 9 saiu com o 16, em 2026-09-27.** O João levou a fatia 3 **inteira**, com a run de
 Administración dentro, aceitando que o 9 possa redesenhar a tela depois: o relatório
@@ -286,6 +295,43 @@ lição 13 passa a conferir classe, e não path (**P-32**).
 > `main@c6b06e2f`. O João pediu o menor número de blocos. Ficaram três porque duas divisões são
 > reais: a validação tem metade no repositório `Andred21/lotus-site`, e a Certificação precisa do
 > código de cotação novo (60) e do download público (61).
+
+---
+
+## 68. `frontend-botoes-e-iconografia`
+
+**Prioridade:** P2 · **Frente:** Frontend · **Contexto:** não · **Depende:** —
+**Fonte:** análise `/impeccable` do João em 2026-11-28; referência visual aprovada em
+`blocos/68-frontend-botoes-e-iconografia/visual/comparacao-botoes.html`.
+
+**Escopo:** os três papéis do `AppButton` com gradiente (primário, `secondary` novo, terciário), com
+a cor em variável do tema e o escopo navy pintando a versão translúcida sozinho. Os `outlined`
+migram para `secondary`, e `shell` e `iconToggle` saem. O peso do ícone segue o papel (clicável
+bold, selecionado fill, informativo regular) e é decidido no componente dono do controle. Só-ícone
+a 22px pela prop `icon`, com tinta de ação por tema. Ícone nas 14 abas; menu lateral com Comercial,
+Operação e Pessoas novos; colisões semânticas do registro resolvidas. Tipo de arquivo na cor do
+tipo; botão que entrega arquivo com o ícone do formato; Ativos com `CheckCircle`. DESIGN.md e
+`frontend-estilizacao.md` com as catracas novas.
+
+**DoD:** o §7 da spec do bloco: build, lint e test verdes, passada visual registrada nos dois temas e
+contraste medido.
+
+---
+
+## 69. `frontend-dialogos-padronizados`
+
+**Prioridade:** P2 · **Frente:** Frontend · **Contexto:** não · **Depende:** 68
+**Fonte:** inventário de diálogos da mesma análise de 2026-11-28; spec do 68, §8, D13 e D15.
+
+**Escopo:** um visualizador de certificado só (`IssuedDialog` × `CertificateViewDialog`). Uma família
+navy, inclusive o `ConfirmDialog`. Tamanho por conteúdo. Rodapé unificado: primário com ícone e
+carregando, Cancelar/Fechar em `secondary` (≈17 sítios, D15 do 68), diálogos sem rodapé e a ordem do
+`ImportDialog`. Guarda de fechamento durante o envio, uma grafia de aviso e erro, `FormSection`, e o
+cabeçalho com a gramática dos títulos nos três idiomas. Reescreve a linha "Secundária de diálogo
+(Cancelar/Cerrar) é `text`" da `frontend-estilizacao.md`.
+
+**DoD:** todo diálogo na família navy com o mesmo rodapé, provado por passada visual nos dois temas,
+e a rule descreve o rodapé com mecanismo.
 
 ---
 
