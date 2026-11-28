@@ -50,17 +50,11 @@ describe('tinta de marca sobre superfície clara (UI-01)', () => {
     expect(contraste(celeste, superficie)).toBeLessThan(3)
   })
 
-  it('o variant de marca lê a tinta, não o celeste, na camada clara', () => {
-    const camadaClara = variantDeMarca
-      .split('\n')
-      .filter((linha) => linha.includes('var(--brand'))
-      .join('\n')
-      .replace(/dark:\S+/g, '')
-
-    expect(camadaClara).toContain('text-[var(--brand-ink)]')
-    expect(camadaClara).toContain('border-[var(--brand-ink)]')
-    expect(camadaClara).not.toContain('text-[var(--brand)]')
-    expect(camadaClara).not.toContain('border-[var(--brand)]')
+  /** Desde o bloco 68 o primário é branco sobre degradê azul (`tests/button-roles.test.ts`
+   * mede o contraste), então o celeste nunca é primeiro plano nos variants de botão. */
+  it('nenhum variant de botão pinta rótulo ou traço de celeste', () => {
+    expect(variantDeMarca).not.toMatch(/var\(--brand\)/)
+    expect(variantDeMarca).not.toMatch(/\b(text|border)-\[var\(--brand/)
   })
 
   it('a camada de marca aponta --brand-ink para o degrau 700 no claro e para o celeste fora dele', () => {

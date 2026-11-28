@@ -11,21 +11,10 @@ import { appButtonStyles } from './style'
  * 2026-08-26). Nome que mente faz a próxima CTA nascer no variant errado.
  */
 describe('vocabulário de botão', () => {
-  it('as chaves são os cinco papéis, e os nomes velhos não voltam', () => {
+  it('as chaves são primary, secondary, compact e noSurface, e shell e iconToggle não voltam', () => {
     expect(Object.keys(appButtonStyles).sort()).toEqual(
-      ['compact', 'iconToggle', 'noSurface', 'primary', 'shell'],
+      ['compact', 'noSurface', 'primary', 'secondary'],
     )
-  })
-
-  /** B-5 (D4): o header é azul-poste nos dois temas (Fixed Dial Rule). Um
-   * controle com `dark:` troca de cara sobre uma superfície que não troca. */
-  it('variante shell não tem classe dark:', () => {
-    expect(appButtonStyles.shell).not.toContain('dark:')
-    // 50%, não 40%: a 40% a borda mede 2,80:1 sobre o navy (piso de controle 3:1);
-    // 50% mede 3,58:1 em repouso e 3,06:1 sobre o hover (branco a 10%).
-    expect(appButtonStyles.shell).toContain('border-[var(--shell-ink)]/50')
-    expect(appButtonStyles.shell).toContain('text-[var(--shell-ink)]')
-    expect(appButtonStyles.shell).toContain('hover:bg-white/10')
   })
 
   /**
@@ -40,16 +29,29 @@ describe('vocabulário de botão', () => {
     expect(appButtonStyles.primary).not.toMatch(/\btext-(xs|sm|base|lg|xl)\b/)
   })
 
-  /** `iconToggle` é a MESMA superfície de `primary`: o que os separa é o papel
-   * (toggle de tema e de colapso não têm rótulo), não a grafia. */
-  it('`iconToggle` e `primary` compartilham a grafia', () => {
-    expect(appButtonStyles.iconToggle).toBe(appButtonStyles.primary)
+  /** O secundário é o mesmo caso do primário: a geometria é do tema, não do papel. */
+  it('`secondary` não declara padding nem tamanho de fonte — herda o tema', () => {
+    expect(appButtonStyles.secondary).not.toMatch(/\b(p|px|py|pt|pb|pl|pr)-/)
+    expect(appButtonStyles.secondary).not.toMatch(/\btext-(xs|sm|base|lg|xl)\b/)
   })
 
-  /** `compact` é o único que aperta a geometria — é o seletor de idioma e o
-   * "Aprobar" dentro da linha de cotação, onde o botão do tema não cabe. */
+  /** A cor vem do CSS por classe de papel, não de utility: o escopo navy só consegue
+   * redefinir o papel porque nenhuma utility de cor o fixa no botão. */
+  it('primary, secondary e compact pintam por classe de papel, sem utility de cor', () => {
+    expect(appButtonStyles.primary).toContain('lotus-btn-primary')
+    expect(appButtonStyles.compact).toContain('lotus-btn-primary')
+    expect(appButtonStyles.secondary).toContain('lotus-btn-secondary')
+    for (const v of ['primary', 'secondary', 'compact'] as const) {
+      expect(appButtonStyles[v]).not.toMatch(/\b(bg|text|border)-\[/)
+    }
+  })
+
+  /** `compact` é o único que aperta a geometria — o "Aprobar" dentro da linha de
+   * cotação e o salvar do editor de importação, onde o botão do tema não cabe. */
   it('`compact` aperta padding e fonte, e só ele', () => {
     expect(appButtonStyles.compact).toContain('px-3 py-2.5 text-sm')
+    expect(appButtonStyles.primary).not.toContain('px-3 py-2.5 text-sm')
+    expect(appButtonStyles.secondary).not.toContain('px-3 py-2.5 text-sm')
   })
 })
 
@@ -116,6 +118,8 @@ describe('AppButton — peso e tamanho do ícone', () => {
     expect(container.querySelector('button')?.className).toContain('p-button-icon-only')
     expect(svg?.getAttribute('class')).toContain('animate-spin')
     expect(svg?.innerHTML).toBe(spinner.container.querySelector('svg')?.innerHTML)
+    // Sem pular de tamanho: o spinner herda os 22px do só-ícone.
+    expect(svg?.getAttribute('width')).toBe('22')
   })
 
   it('só-ícone disabled segue p-button-icon-only', () => {

@@ -149,6 +149,36 @@
    * nos dois temas (#e2e8f0 no claro, #334155 no escuro): trocar por
    * `--surface-border` mudaria o tom no claro sem ninguém ter pedido. */
   --divider-stroke: var(--surface-d);
+
+  /* Papéis de botão (bloco 68, spec §6.1). A COR de cada papel mora em variável,
+   * e a regra que a aplica (`.lotus-btn-*`, mais abaixo) só a lê: é o que deixa o
+   * escopo navy redefinir o papel sem tocar no botão. Os valores são o contrato
+   * da spec; a notação é hex porque o teste de contraste
+   * (`tests/button-roles.test.ts`) mede o que está escrito aqui.
+   *
+   * Este bloco é o ESCURO (o padrão); o claro redeclara o que muda em
+   * `html:not(.dark)`. O primário é o mesmo nos dois temas, exceto o traço: no
+   * escuro um fio branco translúcido, no claro um fio navy translúcido. O pior par
+   * é o branco sobre `#1d7db0` (hover), 4,55:1. */
+  --btn-primary-bg: linear-gradient(180deg, #1b78a6, #155d82);
+  --btn-primary-bg-hover: linear-gradient(180deg, #1d7db0, #186b94);
+  --btn-primary-bg-active: linear-gradient(180deg, #155d82, #124f6e);
+  --btn-primary-border: rgba(255, 255, 255, 0.1);
+  --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --btn-primary-ink: #ffffff;
+
+  --btn-secondary-bg: linear-gradient(180deg, #334155, #273548);
+  --btn-secondary-bg-hover: linear-gradient(180deg, #3b4a60, #2d3c52);
+  --btn-secondary-bg-active: linear-gradient(180deg, #273548, #223044);
+  --btn-secondary-border: rgba(255, 255, 255, 0.14);
+  --btn-secondary-ink: rgba(255, 255, 255, 0.92);
+  --btn-secondary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.25);
+
+  /* Terciário (`text` sem severidade): sem fundo, rótulo na tinta do tema, hover na
+   * superfície de hover. É `--text-color`, e não a secundária, porque a secundária
+   * reprova 4,5:1 sobre o hover no claro (4,34:1, medido no `ArchiveSwitch`). */
+  --btn-tertiary-ink: var(--text-color);
+  --btn-tertiary-bg-hover: var(--surface-hover);
 }
 
 /* Fundo claro = humo (spec §4). A var é consumida pelo shell (AppLayout);
@@ -230,6 +260,19 @@ html:not(.dark) {
    * toda a aplicação para consertar contraste. Lido do tema para haver UMA
    * fonte da tinta: `--primary-700` vale #186b94 nos dois temas gerados. */
   --brand-ink: var(--primary-700);
+
+  /* Papéis de botão no claro: o primário só troca o traço; o secundário é uma
+   * superfície clara com rótulo slate-800 (`#1e293b`, ≥ 4,5:1 sobre as paradas
+   * nos três estados). O terciário lê `--text-color` e `--surface-hover` do tema
+   * e não precisa de redeclaração. */
+  --btn-primary-border: rgba(15, 43, 61, 0.35);
+
+  --btn-secondary-bg: linear-gradient(180deg, #ffffff, #eef2f6);
+  --btn-secondary-bg-hover: linear-gradient(180deg, #ffffff, #e5ebf1);
+  --btn-secondary-bg-active: linear-gradient(180deg, #eef2f6, #e2e8f0);
+  --btn-secondary-border: #b8c4d2;
+  --btn-secondary-ink: #1e293b;
+  --btn-secondary-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(15, 43, 61, 0.08);
 }
 
 /* D-P9: o foco do Lara é só um box-shadow tingido (`#b2dff5`, ~1,4:1 sobre
@@ -391,9 +434,10 @@ html.dark
  * `ConfirmDialog` não a recebe e fica com a superfície do tema — as duas
  * famílias se distinguem à primeira vista. Fora de layer, como o resto desta
  * folha: vence o `@layer primereact` do Lara sem depender de especificidade, e
- * por isso a cor sem estado vale também no hover e no active. Só o FUNDO do
- * hover precisa de regra própria: o do Lara é um cinza claro sobre o qual a
- * tinta do shell some. */
+ * por isso a cor sem estado vale também no hover e no active. A cor dos BOTÕES
+ * de dentro não é pintada aqui: vem do escopo navy de variáveis mais abaixo. Só o
+ * FUNDO do hover do ícone de fechar precisa de regra própria: o do Lara é um cinza
+ * claro sobre o qual a tinta do shell some. */
 .lotus-dialog .p-dialog-header,
 .lotus-dialog .p-dialog-footer {
   background: var(--brand-navy);
@@ -415,26 +459,120 @@ html.dark
   color: var(--shell-ink);
 }
 
-.lotus-dialog .p-dialog-header .p-button.p-button-text,
-.lotus-dialog .p-dialog-header .p-button.p-button-link,
-.lotus-dialog .p-dialog-header .p-button.p-button-outlined,
-.lotus-dialog .p-dialog-footer .p-button.p-button-text,
-.lotus-dialog .p-dialog-footer .p-button.p-button-link,
-.lotus-dialog .p-dialog-footer .p-button.p-button-outlined {
-  color: var(--shell-ink);
-}
-
-/* O `outlined` do Lara pinta a borda com a cor da marca (navy sobre navy:
- * 2,18:1) — ela acompanha a tinta do shell, só um pouco mais discreta. */
-.lotus-dialog .p-dialog-header .p-button.p-button-outlined,
-.lotus-dialog .p-dialog-footer .p-button.p-button-outlined {
-  border-color: rgb(255 255 255 / 0.5);
-}
-
-.lotus-dialog .p-dialog-header .p-dialog-header-icon:enabled:hover,
-.lotus-dialog .p-dialog-header .p-button:is(.p-button-text, .p-button-link, .p-button-outlined):not(:disabled):hover,
-.lotus-dialog .p-dialog-header .p-button:is(.p-button-text, .p-button-link, .p-button-outlined):not(:disabled):active,
-.lotus-dialog .p-dialog-footer .p-button:is(.p-button-text, .p-button-link, .p-button-outlined):not(:disabled):hover,
-.lotus-dialog .p-dialog-footer .p-button:is(.p-button-text, .p-button-link, .p-button-outlined):not(:disabled):active {
+.lotus-dialog .p-dialog-header .p-dialog-header-icon:enabled:hover {
   background: rgb(255 255 255 / 0.1);
+}
+
+/* Escopo navy dos botões (bloco 68, spec §6.1). Três superfícies que são navy nos
+ * DOIS temas — o cabeçalho e o rodapé do diálogo padrão e o que recebe a classe
+ * `lotus-navy` (o topo e a sidebar) — redefinem as variáveis dos papéis, e todo
+ * botão dentro delas as herda. É o mesmo mecanismo do `--focus-stroke` e da
+ * tinta secundária acima: a superfície que não acompanha o tema troca a variável,
+ * nunca a regra do botão.
+ *
+ * O escopo NUNCA é a raiz do `.lotus-dialog` nem o `.p-dialog-content`: o corpo do
+ * diálogo pousa sobre a superfície do tema, e o secundário translúcido sumiria ali.
+ * O primário não é redefinido: é o mesmo de fora. O secundário vira translúcido
+ * (branco 10% → 4%, hover 16% → 8%) com rótulo branco, e o terciário vira branco
+ * com hover a 10%. O active do secundário é a escolha do executor: um degrau abaixo
+ * do repouso, na mesma lógica dos dois temas.
+ *
+ * O foco segue celeste: um traço navy sobre navy seria invisível. */
+.lotus-dialog .p-dialog-header,
+.lotus-dialog .p-dialog-footer,
+.lotus-navy {
+  --focus-stroke: var(--brand);
+  --btn-secondary-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  --btn-secondary-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
+  --btn-secondary-bg-active: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  --btn-secondary-border: rgba(255, 255, 255, 0.18);
+  --btn-secondary-ink: #ffffff;
+  --btn-secondary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --btn-tertiary-ink: #ffffff;
+  --btn-tertiary-bg-hover: rgba(255, 255, 255, 0.1);
+}
+
+/* As regras dos papéis. Fora de layer, como o resto desta folha: vencem o
+ * `@layer primereact` do Lara sem depender de especificidade, inclusive no hover e
+ * no active. Elas só LEEM variável (acima); nenhuma troca o contorno de foco, que
+ * é o global `:root :focus-visible` e lê `--focus-stroke`.
+ *
+ * `variant="compact"` leva a classe do primário (a geometria apertada é de
+ * Tailwind, a cor é a do papel). */
+.p-button.lotus-btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  border: 1px solid var(--btn-primary-border);
+  box-shadow: var(--btn-primary-shadow);
+}
+
+.p-button.lotus-btn-primary:not(:disabled):hover {
+  background: var(--btn-primary-bg-hover);
+  color: var(--btn-primary-ink);
+  border-color: var(--btn-primary-border);
+}
+
+.p-button.lotus-btn-primary:not(:disabled):active {
+  background: var(--btn-primary-bg-active);
+  color: var(--btn-primary-ink);
+  border-color: var(--btn-primary-border);
+}
+
+.p-button.lotus-btn-secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-ink);
+  border: 1px solid var(--btn-secondary-border);
+  box-shadow: var(--btn-secondary-shadow);
+}
+
+.p-button.lotus-btn-secondary:not(:disabled):hover {
+  background: var(--btn-secondary-bg-hover);
+  color: var(--btn-secondary-ink);
+  border-color: var(--btn-secondary-border);
+}
+
+.p-button.lotus-btn-secondary:not(:disabled):active {
+  background: var(--btn-secondary-bg-active);
+  color: var(--btn-secondary-ink);
+  border-color: var(--btn-secondary-border);
+}
+
+/* Terciário: o `text` SEM severidade. Quem tem severidade (o perigo, acima) segue o
+ * tom dela. O `link` só entra pelo escopo navy, onde o Lara o pintava de marca sobre
+ * navy; fora dele o `link` segue como o tema o dá. */
+.p-button.p-button-text:not(
+    .p-button-danger,
+    .p-button-warning,
+    .p-button-success,
+    .p-button-info,
+    .p-button-help,
+    .p-button-secondary,
+    .p-button-contrast
+  ),
+:is(.lotus-dialog .p-dialog-header, .lotus-dialog .p-dialog-footer, .lotus-navy) .p-button.p-button-link {
+  color: var(--btn-tertiary-ink);
+}
+
+.p-button.p-button-text:not(
+    .p-button-danger,
+    .p-button-warning,
+    .p-button-success,
+    .p-button-info,
+    .p-button-help,
+    .p-button-secondary,
+    .p-button-contrast
+  ):not(:disabled):hover,
+.p-button.p-button-text:not(
+    .p-button-danger,
+    .p-button-warning,
+    .p-button-success,
+    .p-button-info,
+    .p-button-help,
+    .p-button-secondary,
+    .p-button-contrast
+  ):not(:disabled):active,
+:is(.lotus-dialog .p-dialog-header, .lotus-dialog .p-dialog-footer, .lotus-navy) .p-button.p-button-link:not(:disabled):hover,
+:is(.lotus-dialog .p-dialog-header, .lotus-dialog .p-dialog-footer, .lotus-navy) .p-button.p-button-link:not(:disabled):active {
+  background: var(--btn-tertiary-bg-hover);
+  color: var(--btn-tertiary-ink);
 }

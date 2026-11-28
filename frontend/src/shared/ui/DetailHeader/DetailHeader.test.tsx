@@ -173,7 +173,7 @@ it('o "Voltar" não veste a marca — é ação terciária', () => {
   )
 
   const voltar = screen.getByRole('button', { name: /Volver/ })
-  expect(voltar.className).not.toContain('border-[var(--brand-ink)]')
+  expect(voltar.className).not.toContain('lotus-btn-primary')
   expect(voltar.className).toContain('p-button-text')
   expect(voltar.querySelector('svg')).not.toBeNull()
   // A tinta secundária sobe para a do corpo no hover. Por `className` com

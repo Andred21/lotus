@@ -28,7 +28,7 @@ describe('ConfirmDialog — botão de confirmar', () => {
     render(<ConfirmDialog {...base} confirmLabel="Aceptar" />)
 
     expect(screen.getByRole('button', { name: /Aceptar/ }).className)
-      .toContain('border-[var(--brand-ink)]')
+      .toContain('lotus-btn-primary')
   })
 
   /** Ação destrutiva NÃO veste marca: o preenchido de severidade é o sinal, e
@@ -38,7 +38,7 @@ describe('ConfirmDialog — botão de confirmar', () => {
 
     const botao = screen.getByRole('button', { name: /Eliminar/ })
     expect(botao.className).toContain('p-button-danger')
-    expect(botao.className).not.toContain('border-[var(--brand-ink)]')
+    expect(botao.className).not.toContain('lotus-btn-primary')
   })
 
   it('com `severity="warning"`, veste o preenchido de aviso', () => {
@@ -46,7 +46,7 @@ describe('ConfirmDialog — botão de confirmar', () => {
 
     const botao = screen.getByRole('button', { name: /Mover/ })
     expect(botao.className).toContain('p-button-warning')
-    expect(botao.className).not.toContain('border-[var(--brand-ink)]')
+    expect(botao.className).not.toContain('lotus-btn-primary')
   })
 
   it('confirmDisabled desliga só o confirmar', () => {
