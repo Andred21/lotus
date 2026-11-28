@@ -177,7 +177,8 @@ import {
  *   arquivo compactado            fileZip        FileZip
  *
  * Os nomes antigos (`briefcase`, `building`, `users`, `userAdd`, `checkCircle`,
- * `archive`, `file`) ficam: a migração dos sítios é das tasks seguintes.
+ * `archive`, `file`) ficam no registro; os sítios já migraram no bloco 68, e o que cada nome
+ * significa hoje está fechado por `shared/config/iconSemantics.test.ts`.
  *
  * Nenhum par de `pi-*` colapsou: os 56 têm sentidos distintos no código
  * (`refresh` repete a carga, `replay` reemite o certificado, `restore` tira

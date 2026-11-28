@@ -1,5 +1,4 @@
-import type { CSSProperties } from 'react'
-import { ICONS } from './icons'
+import { IconGlyph } from './IconGlyph'
 import type { IconName } from './icons'
 
 export interface AppIconProps {
@@ -11,23 +10,14 @@ export interface AppIconProps {
   /** Com `label` o ícone é uma imagem nomeada; sem ele é decorativo (`aria-hidden`). */
   label?: string
   className?: string
-  /** Cor própria do glifo, por variável de tema (`FILE_TYPE_HUE`). Ausente, vale o texto. */
-  color?: string
 }
-
-// Escala do Lotus (a passada de 2026-11 subiu um degrau: o 16px de antes ficou pequeno).
-const SIZES = { sm: 16, md: 20, action: 22, lg: 28 } as const
 
 /**
  * Ícone do Lotus: um Phosphor atrás do registro `IconName` (única porta;
  * feature nunca importa `@phosphor-icons/react`). A cor vem do texto
- * (`currentColor`, que o Phosphor já usa por padrão).
+ * (`currentColor`, que o Phosphor já usa por padrão); não há prop de cor — o
+ * matiz por tipo de arquivo entra por `renderIcon`/`primeIcon` (`fileHue`).
  */
-export function AppIcon({ name, weight = 'regular', size = 'md', label, className, color }: AppIconProps) {
-  const Glyph = ICONS[name]
-  const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true as const }
-
-  const style: CSSProperties | undefined = color ? { color } : undefined
-
-  return <Glyph weight={weight} size={SIZES[size]} className={className} style={style} {...a11y} />
+export function AppIcon({ name, weight, size, label, className }: AppIconProps) {
+  return <IconGlyph name={name} weight={weight} size={size} label={label} className={className} />
 }

@@ -93,3 +93,12 @@ describe('ICONS', () => {
     }
   })
 })
+
+describe('AppIcon — cor', () => {
+  it('a cor não é API pública: o tipo recusa e o runtime ignora', () => {
+    // @ts-expect-error -- `color` saiu do tipo: cor de ícone vem do texto ou do tipo de arquivo.
+    const { container } = render(<AppIcon name="close" color="#ff0000" />)
+
+    expect(svgOf(container).hasAttribute('style')).toBe(false)
+  })
+})

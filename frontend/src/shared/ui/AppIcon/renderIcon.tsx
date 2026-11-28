@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
-import { AppIcon } from './AppIcon'
 import type { AppIconProps } from './AppIcon'
+import { FILE_TYPE_HUE } from './fileType'
+import { IconGlyph } from './IconGlyph'
 import type { IconProps } from '@phosphor-icons/react'
 import { ICONS } from './icons'
 import type { IconName } from './icons'
@@ -12,13 +13,16 @@ interface RenderIconOptions {
   weight?: AppIconProps['weight']
   size?: AppIconProps['size']
   className?: string
-  color?: AppIconProps['color']
+  /** Pinta o glifo com o matiz do tipo de arquivo (`FILE_TYPE_HUE`, variável de tema),
+   * resolvido pelo nome. Nome sem matiz (zip, genérico) segue o texto. */
+  fileHue?: boolean
 }
 
 /** `IconName` vira `AppIcon`; `undefined` não renderiza nada. */
 export function renderIcon(icon: IconProp | undefined, opts: RenderIconOptions = {}): ReactNode {
   if (icon === undefined) return null
-  return <AppIcon name={icon} weight={opts.weight} size={opts.size} className={opts.className} color={opts.color} />
+  const color = opts.fileHue ? FILE_TYPE_HUE[icon] : undefined
+  return <IconGlyph name={icon} weight={opts.weight} size={opts.size} className={opts.className} color={color} />
 }
 
 interface PrimeSlotOptions {
@@ -37,7 +41,7 @@ interface PrimeSlotOptions {
 export function primeIcon(
   icon: IconProp | undefined,
   className?: string,
-  opts: { weight?: AppIconProps['weight']; size?: AppIconProps['size']; color?: AppIconProps['color'] } = {},
+  opts: { weight?: AppIconProps['weight']; size?: AppIconProps['size']; fileHue?: boolean } = {},
 ) {
   if (icon === undefined) return icon
   return (options: PrimeSlotOptions) =>

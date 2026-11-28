@@ -5,9 +5,10 @@
 // Os papéis de botão pintam por CLASSE (`lotus-btn-primary`, `lotus-btn-secondary`),
 // e a cor mora em variáveis do `brand-theme.css`, por tema. Nenhuma utility de cor
 // aqui, de propósito: é o que deixa o escopo navy (topo, sidebar, cabeçalho e rodapé
-// do diálogo) redefinir o papel sem tocar no botão (bloco 68, spec §6.1). O anel de
-// foco é o contorno global, que lê `--focus-stroke`; nenhuma classe o zera (UI-03 do
-// review de 2026-08-11).
+// do diálogo) redefinir o papel sem tocar no botão (bloco 68, spec §6.1). O foco
+// visível é o contorno global, que lê `--focus-stroke`; nenhuma classe o zera (UI-03 do
+// review de 2026-08-11). O anel do Lara, esse sim, o `box-shadow` do papel substitui
+// (`brand-theme.css`, bloco do D-P9).
 
 export const appButtonStyles = {
   /**
