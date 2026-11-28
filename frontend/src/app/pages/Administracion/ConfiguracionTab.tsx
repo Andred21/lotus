@@ -17,7 +17,7 @@ export function ConfiguracionTab() {
   return (
     <div className="grid gap-6 p-6 md:grid-cols-[14rem_minmax(0,1fr)]">
       <AppSubNav
-        items={[{ key: 'certificados', label: t('admin.configuracion.certificados') }]}
+        items={[{ key: 'certificados', label: t('admin.configuracion.certificados'), icon: 'certificate' }]}
         activeKey={activeKey}
         onSelect={setActiveKey}
         ariaLabel={t('admin.configuracion.navLabel')}

@@ -1,9 +1,12 @@
 import { AppButton } from '../AppButton'
+import type { IconProp } from '../AppIcon'
 
 export interface AppSubNavItem {
   key: string
   /** Já traduzido. */
   label: string
+  /** Ícone do registro, antes do rótulo: bold no item inativo, fill no atual. */
+  icon?: IconProp
 }
 
 export interface AppSubNavProps {
@@ -35,6 +38,8 @@ export function AppSubNav({ items, activeKey, onSelect, ariaLabel }: AppSubNavPr
                 type="button"
                 text
                 label={item.label}
+                icon={item.icon}
+                iconWeight={active ? 'fill' : 'bold'}
                 aria-current={active ? 'page' : undefined}
                 onClick={() => onSelect(item.key)}
                 className="w-full justify-start text-left text-[var(--text-color)]!"

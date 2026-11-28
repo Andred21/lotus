@@ -1,7 +1,10 @@
+import { Children, cloneElement, createElement, isValidElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { TabView, TabPanel } from 'primereact/tabview'
-import type { TabViewProps } from 'primereact/tabview'
+import type { TabPanelProps, TabViewProps } from 'primereact/tabview'
 import { useTranslation } from 'react-i18next'
-import { primeSlotIcon } from '../AppIcon'
+import { primeSlotIcon, renderIcon } from '../AppIcon'
+import type { IconProp } from '../AppIcon'
 import { mergePt } from '../mergePt'
 
 // Setas de rolagem da régua de abas: o Prime desenha o SVG; o botão é dele.
@@ -19,7 +22,60 @@ const appTabViewPt = {
   panelContainer: { className: 'p-0' },
 }
 
-export function AppTabView({ pt, ...props }: TabViewProps) {
+export interface AppTabPanelProps extends TabPanelProps {
+  /** Ícone do registro, à esquerda do rótulo: bold na aba inativa, fill na ativa. */
+  icon?: IconProp
+}
+
+/**
+ * Aba do `AppTabView`. O `TabView` do Prime NUNCA renderiza o `TabPanel`: ele lê as
+ * props do elemento filho e desenha o cabeçalho e o painel por conta própria.
+ * Por isso o `icon` não é tratado aqui (este componente não roda dentro do
+ * `TabView`), e sim no `AppTabView`, que o converte em `headerTemplate`. O que
+ * este wrapper garante é que o `TabView` ainda o reconheça como aba: ele compara
+ * `child.type.displayName` com `'TabPanel'` (`ObjectUtils.isValidChild`).
+ */
+export function AppTabPanel(props: AppTabPanelProps) {
+  const { icon, ...rest } = props
+  void icon
+  return <TabPanel {...rest} />
+}
+AppTabPanel.displayName = 'TabPanel'
+
+/**
+ * Cabeçalho com o glifo antes do rótulo. O `headerTemplate` do Prime SUBSTITUI o
+ * `<a role="tab">` inteiro, então em vez de reescrevê-lo (e perder o `role`, o
+ * `aria-selected`, o teclado e o `pt`) clona-se o `options.element` e põe o glifo
+ * como primeiro filho. O peso é daqui, não do sítio: a lei do ícone é que quem é
+ * dono do controle decide (`.claude/rules/frontend-estilizacao.md` §Ícone).
+ */
+function tabHeaderWithIcon(icon: IconProp) {
+  return (options: { element: ReactNode; selected: boolean }) => {
+    const element = options.element as ReactElement<{ children?: ReactNode }>
+    return cloneElement(
+      element,
+      undefined,
+      renderIcon(icon, { weight: options.selected ? 'fill' : 'bold', size: 'md', className: 'mr-2 shrink-0' }),
+      ...Children.toArray(element.props.children),
+    )
+  }
+}
+
+/**
+ * `Array.map`, não `Children.map`: o `Children.map` DESCARTA o que o callback devolve
+ * vazio, e o `{podeVer && <AppTabPanel/>}` que deixa um `false` na lista precisa seguir
+ * contando no índice (o Prime o conta). Lista aninhada desce recursivamente.
+ */
+function withTabIcons(children: ReactNode): ReactNode[] {
+  const lista = Array.isArray(children) ? children : [children]
+  return lista.map((child: ReactNode) => {
+    if (Array.isArray(child)) return withTabIcons(child)
+    if (!isValidElement<AppTabPanelProps>(child) || child.type !== AppTabPanel || !child.props.icon) return child
+    return cloneElement(child, { icon: undefined, headerTemplate: tabHeaderWithIcon(child.props.icon) })
+  })
+}
+
+export function AppTabView({ pt, children, ...props }: TabViewProps) {
   const { t } = useTranslation()
   // `scrollable` é do CHAMADOR, não default daqui. Sem ela a régua de abas
   // transborda sem seta, sombra ou qualquer sinal de que há mais aba fora da
@@ -49,16 +105,18 @@ export function AppTabView({ pt, ...props }: TabViewProps) {
   // desliga sem querer. O aninhamento de `mergePt` é o que mantém o default
   // daqui como PISO — até 2026-08-28 um `pt` qualquer do chamador SUBSTITUÍA o
   // default inteiro e o `p-0` do `panelContainer` sumia em silêncio (achado C3).
-  return (
-    <TabView
-      {...SCROLL_ICONS}
-      pt={mergePt(mergePt(appTabViewPt, pt), {
+  // `createElement` com os filhos espalhados: passar o array como UM filho faria o React
+  // cobrar `key` de cada aba, e as abas nascem como filhos estáticos do chamador.
+  return createElement(
+    TabView,
+    {
+      ...SCROLL_ICONS,
+      pt: mergePt<TabViewProps['pt']>(mergePt(appTabViewPt, pt), {
         prevButton: { 'aria-label': t('common.tabsScrollPrev') },
         nextButton: { 'aria-label': t('common.tabsScrollNext') },
-      })}
-      {...props}
-    />
+      }),
+      ...props,
+    },
+    ...withTabIcons(children),
   )
 }
-
-export { TabPanel as AppTabPanel }

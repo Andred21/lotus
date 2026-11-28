@@ -36,7 +36,7 @@ export function CommercialPage() {
     <ModulePage title={t('module.comercial.title')} description={t('module.comercial.description')}>
       <AppCard>
         <ModuleTabs activeIndex={index} onTabChange={(e) => setTab(e.index)}>
-          <ModuleTab header={t('budget.tab')}>
+          <ModuleTab header={t('budget.tab')} icon="document">
             <BudgetsTable
               budgets={fonteOrcamentos.items}
               loading={fonteOrcamentos.loading}
@@ -53,7 +53,7 @@ export function CommercialPage() {
               }
             />
           </ModuleTab>
-          <ModuleTab header={t('client.tabClients')}>
+          <ModuleTab header={t('client.tabClients')} icon="building">
             <ClientsTable
               clients={fonteClientes.items}
               loading={fonteClientes.loading}

@@ -21,11 +21,11 @@ export function PeoplePage() {
     <ModulePage title={t('module.personas.title')} description={t('module.personas.description')}>
       <AppCard>
         <ModuleTabs activeIndex={index} onTabChange={(e) => setTab(e.index)}>
-          <ModuleTab header={t('redator.tabRedatores')}>
+          <ModuleTab header={t('redator.tabRedatores')} icon="redator">
             <RedatoresTab />
           </ModuleTab>
 
-          <ModuleTab header={t('redator.tabStudents')}>
+          <ModuleTab header={t('redator.tabStudents')} icon="student">
             <StudentsTab />
           </ModuleTab>
         </ModuleTabs>
