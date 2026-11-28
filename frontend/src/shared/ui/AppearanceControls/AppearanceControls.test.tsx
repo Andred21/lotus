@@ -34,6 +34,15 @@ describe('AppearanceControls', () => {
     expect(screen.getByRole('button', { name: /common\.language/ }).className).not.toContain('p-button-icon-only')
   })
 
+  /** §7.4: ao lado do só-ícone quadrado, o gatilho de idioma (com rótulo) tem a MESMA altura, e
+   * a lê da variável do só-ícone em vez de repetir o número. Em jsdom não há layout; o que
+   * se guarda é a classe que a garante. */
+  it('o idioma tem a altura do só-ícone, lida da mesma variável', () => {
+    render(<AppearanceControls />)
+
+    expect(screen.getByRole('button', { name: /common\.language/ }).className).toContain('h-(--btn-icon-size)')
+  })
+
   it('toggle de tema expõe aria-pressed', () => {
     useUiStore.setState({ theme: 'light' })
     const { rerender } = render(<AppearanceControls />)

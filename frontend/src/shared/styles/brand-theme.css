@@ -185,6 +185,10 @@
    * `html:not(.dark)` com o `--brand-ink` (o celeste puro mede 2,77:1 sobre o card). */
   --action-ink: rgba(255, 255, 255, 0.92);
 
+  /* Lado do botão só-ícone (bloco 68, §6.1): quadrado. Quem pousa ao lado dele (o gatilho de
+   * idioma, com rótulo) lê esta variável para ter a mesma altura. */
+  --btn-icon-size: 3rem;
+
   /* Cor do tipo de arquivo (bloco 68, §6.7): o matiz do chip de documento e do ícone de
    * formato de um botão com rótulo. A fonte única do NOME mora em
    * `shared/ui/AppIcon/fileType.ts`; aqui moram os valores, por tema, medidos
@@ -615,6 +619,15 @@ html.dark
 :is(.lotus-dialog .p-dialog-header, .lotus-dialog .p-dialog-footer, .lotus-navy) .p-button.p-button-link:not(:disabled):active {
   background: var(--btn-tertiary-bg-hover);
   color: var(--btn-tertiary-ink-hover, var(--btn-tertiary-ink));
+}
+
+/* Geometria do só-ícone (§6.1, §7.4): QUADRADO. O Prime fixa só a largura (`3rem`) e deixa
+ * a altura vir do padding vertical, o que dava 48x46. Sem layer, vence o `.p-button-icon-only`
+ * do Lara; `sm` e `lg` ficam com a escala do tema. */
+.p-button.p-button-icon-only:not(.p-button-sm, .p-button-lg) {
+  width: var(--btn-icon-size);
+  height: var(--btn-icon-size);
+  padding: 0;
 }
 
 /* Tinta de ação (§6.3): TODO só-ícone `text` sem severidade pinta na tinta de ação,

@@ -418,3 +418,25 @@ describe('regras à mão do diálogo', () => {
     expect(resto).toEqual([])
   })
 })
+
+/**
+ * Geometria do só-ícone (§6.1, §7.4): o botão é QUADRADO. O Prime fixa só a largura
+ * (`3rem`) e deixa a altura vir do padding vertical (`.75rem` + a linha do ícone), o que
+ * media 48x46 e deixava o seletor de idioma, de altura própria, 4px mais baixo que o tema
+ * ao lado. Largura e altura saem da MESMA variável, e quem fica ao lado do só-ícone no
+ * topo (idioma) lê a mesma variável, em vez de repetir o número.
+ */
+describe('geometria do só-ícone (§6.1, §7.4)', () => {
+  const regra = blocos.find((b) => b.seletor === '.p-button.p-button-icon-only:not(.p-button-sm, .p-button-lg)')
+
+  it('declara largura e altura pela mesma variável e zera o padding', () => {
+    expect(regra).toBeDefined()
+    expect(regra!.corpo).toMatch(/width:\s*var\(--btn-icon-size\)/)
+    expect(regra!.corpo).toMatch(/height:\s*var\(--btn-icon-size\)/)
+    expect(regra!.corpo).toMatch(/padding:\s*0\s*;/)
+  })
+
+  it('a variável é declarada na raiz', () => {
+    expect(valor(ESCURO, '--btn-icon-size')).toMatch(/^\d+(\.\d+)?rem$/)
+  })
+})

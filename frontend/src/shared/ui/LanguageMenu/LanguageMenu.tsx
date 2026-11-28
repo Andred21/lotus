@@ -26,7 +26,8 @@ const Flag = ({ code, className }: { code: keyof typeof FLAGS; className?: strin
  *
  * O gatilho é `secondary` no topo e no login: quem muda a cara é a superfície onde
  * pousa (o escopo navy do `Header`), não uma prop. Aperta a geometria por `className`
- * porque cabe menos que o botão do tema.
+ * porque cabe menos que o botão do tema, mas tem a ALTURA do só-ícone ao lado (§7.4),
+ * lida da mesma variável.
  */
 export function LanguageMenu() {
   const { t, i18n } = useTranslation()
@@ -59,7 +60,7 @@ export function LanguageMenu() {
     <>
       <AppButton
         variant="secondary"
-        className="gap-1 px-3 py-2.5 text-sm"
+        className="h-(--btn-icon-size) gap-1 px-3 text-sm"
         aria-label={`${t('common.language')}: ${current.label}`}
         onClick={(e) => menuRef.current?.toggle(e)}
       >
