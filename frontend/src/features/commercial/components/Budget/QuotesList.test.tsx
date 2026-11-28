@@ -112,10 +112,10 @@ it('Rechazar e Aprobar dividem a geometria da linha', () => {
 
   const rechazar = screen.getByRole('button', { name: /quote\.reject/i })
   const aprobar = screen.getByRole('button', { name: /quote\.approve/i })
-
-  expect(rechazar.className).toContain('border-2 px-3 py-2.5 text-sm')
+  expect(rechazar.className).toContain('px-3 py-2.5 text-sm')
   expect(aprobar.className).toContain('px-3 py-2.5 text-sm')
-  // `p-button-sm` é a geometria de 40px do Prime: a que criava o degrau.
+  expect(rechazar.className).not.toContain('border-2') // 1px, como o compact do Aprobar
+  // `p-button-sm` (40px do Prime) criava o degrau.
   expect(rechazar.classList.contains('p-button-sm')).toBe(false)
 })
 
