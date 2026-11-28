@@ -135,3 +135,34 @@ describe('AppButton — peso e tamanho do ícone', () => {
     expect(container.querySelector('button svg')?.getAttribute('width')).toBe('20')
   })
 })
+
+/** D16/§6.7: o botão com rótulo que entrega um arquivo mostra o ícone do formato, na cor do
+ * tipo; o só-ícone fica na tinta de ação (vermelho na linha já quer dizer perigo). */
+describe('AppButton — cor do tipo de arquivo', () => {
+  it('botão com rótulo e ícone filePdf pinta o ícone com var(--file-pdf)', () => {
+    const { container } = render(<AppButton label="Manual PDF" icon="filePdf" variant="secondary" />)
+
+    expect(container.querySelector('button svg')?.getAttribute('style')).toContain('var(--file-pdf)')
+  })
+
+  it('cada formato lê a própria variável, e o rótulo não é pintado', () => {
+    const { container } = render(<AppButton label="Planilla" icon="fileSheet" />)
+
+    expect(container.querySelector('button svg')?.getAttribute('style')).toContain('var(--file-sheet)')
+    expect(container.querySelector('button')?.getAttribute('style') ?? '').not.toContain('--file-')
+  })
+
+  it('só-ícone filePdf não pinta o tipo', () => {
+    const { container } = render(<AppButton icon="filePdf" text aria-label="PDF" />)
+
+    expect(container.querySelector('button svg')?.getAttribute('style') ?? '').not.toContain('--file-')
+  })
+
+  it('ícone sem cor de tipo (ZIP, verbo) segue o rótulo', () => {
+    const zip = render(<AppButton label="ZIP" icon="fileZip" />).container.querySelector('button svg')
+    const verbo = render(<AppButton label="Guardar" icon="check" />).container.querySelector('button svg')
+
+    expect(zip?.getAttribute('style') ?? '').not.toContain('--file-')
+    expect(verbo?.getAttribute('style') ?? '').not.toContain('--file-')
+  })
+})

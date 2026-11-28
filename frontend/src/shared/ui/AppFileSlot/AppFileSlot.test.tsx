@@ -40,9 +40,30 @@ describe('AppFileSlot — vazio', () => {
     expect(screen.queryAllByRole('button')).toHaveLength(0)
   })
 
-  it('o disparador só-ícone tem dica traduzida, nunca "Choose"', async () => {
+  it('vazio mostra Subir arquivo com rótulo e classe do secundário', () => {
     render(<AppFileSlot file={null} onPreview={() => {}} onUpload={() => {}} />)
+
     const botao = screen.getByRole('button', { name: 'common.upload' })
+    expect(botao.textContent).toContain('common.uploadFile')
+    expect(botao.className).toContain('lotus-btn-secondary')
+    expect(botao.className).not.toContain('p-button-icon-only')
+  })
+})
+
+describe('AppFileSlot — com arquivo', () => {
+  it('mostra o nome e as quatro ações na ordem ver, baixar, substituir, excluir', () => {
+    render(<AppFileSlot file={arquivo} onPreview={() => {}} onUpload={() => {}} onRemove={() => {}} />)
+
+    expect(screen.getByText('cv-juan.pdf')).toBeTruthy()
+    expect(nomesDosBotoes()).toEqual(['common.preview', 'common.download', 'common.replace', 'common.delete'])
+  })
+
+  it('com arquivo, substituir é só-ícone, com dica traduzida e sem o secundário', async () => {
+    render(<AppFileSlot file={arquivo} onPreview={() => {}} onUpload={() => {}} />)
+    const botao = screen.getByRole('button', { name: 'common.replace' })
+
+    expect(botao.className).toContain('p-button-icon-only')
+    expect(botao.className).not.toContain('lotus-btn-secondary')
     expect(botao.textContent).not.toContain('Choose')
 
     // O invólucro é o `span` que carrega a dica: o `FileUpload` não tem prop dela.
@@ -53,17 +74,8 @@ describe('AppFileSlot — vazio', () => {
       expect(el).not.toBeNull()
       return el!
     })
-    expect(dica.textContent).toBe('common.upload')
+    expect(dica.textContent).toBe('common.replace')
     expect(dica.className).toContain('p-tooltip-left')
-  })
-})
-
-describe('AppFileSlot — com arquivo', () => {
-  it('mostra o nome e as quatro ações na ordem ver, baixar, substituir, excluir', () => {
-    render(<AppFileSlot file={arquivo} onPreview={() => {}} onUpload={() => {}} onRemove={() => {}} />)
-
-    expect(screen.getByText('cv-juan.pdf')).toBeTruthy()
-    expect(nomesDosBotoes()).toEqual(['common.preview', 'common.download', 'common.replace', 'common.delete'])
   })
 
   it('sem onUpload não há substituir', () => {

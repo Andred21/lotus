@@ -196,4 +196,13 @@ describe('AppFileUpload — dica do disparador só-ícone', () => {
     expect(document.querySelector('.p-tooltip')).toBeNull()
     expect(container.firstElementChild!.classList.contains('p-fileupload')).toBe(true)
   })
+
+  it('com rótulo o escolher veste o secundário; só-ícone não', () => {
+    // §6.7: o enviar com nome é o `secondary`; o só-ícone segue na tinta de ação.
+    const { container, rerender } = render(<AppFileUpload chooseLabel="Subir archivo" />)
+    expect(container.querySelector('.p-fileupload-choose')?.className).toContain('lotus-btn-secondary')
+
+    rerender(<AppFileUpload chooseLabel="" />)
+    expect(container.querySelector('.p-fileupload-choose')?.className).not.toContain('lotus-btn-secondary')
+  })
 })

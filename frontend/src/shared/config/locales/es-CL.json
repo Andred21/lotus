@@ -73,6 +73,7 @@
     "table": "Tabla",
     "moreActions": "Más acciones",
     "upload": "Subir documento",
+    "uploadFile": "Subir archivo",
     "replace": "Reemplazar",
     "uploadNamed": "Subir {{tipo}}",
     "replaceNamed": "Reemplazar {{tipo}}",

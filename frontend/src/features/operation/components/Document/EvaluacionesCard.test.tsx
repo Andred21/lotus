@@ -83,6 +83,14 @@ describe('EvaluacionesCard', () => {
     expect(screen.getByRole('button', { name: 'Subir Evaluación Cliente' })).toBeTruthy()
   })
 
+  it('o enviar de cada slot é Subir arquivo, secundário e com rótulo', () => {
+    montar()
+
+    const botoes = screen.getAllByText(esCL.common.uploadFile).map((el) => el.closest('[role="button"]')!)
+    expect(botoes).toHaveLength(3)
+    for (const b of botoes) expect(b.className).toContain('lotus-btn-secondary')
+  })
+
   it('a lixeira só aparece onde canRemove', () => {
     montar({
       byType: { ...vazio, EVALUACION_ALUNO: [doc(4, 'EVALUACION_ALUNO', 'alu-a.pdf')], EVALUACION_CLIENTE: [doc(3, 'EVALUACION_CLIENTE', 'cli.pdf')] },

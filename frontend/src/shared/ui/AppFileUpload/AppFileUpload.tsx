@@ -8,6 +8,7 @@ import { MAX_UPLOAD_BYTES, formatFileSize } from '@shared/lib/upload'
 import { DICA_ESQUERDA } from '../dicaEsquerda'
 import { mergePt } from '../mergePt'
 import { primeIcon, type IconProp } from '../AppIcon'
+import { appButtonStyles } from '../AppButton/style'
 
 /** Disparador só-ícone: enviar e substituir são o mesmo ícone. O default mora
  * aqui para que AppFileSlot, AppPhotoField e o cartão da turma não repitam. */
@@ -153,12 +154,18 @@ export function AppFileUpload({
         },
       }
 
-  // Sem rótulo o `soIcone` já entrega `chooseOptions` convertido; com rótulo o
-  // que o chamador passou segue, e só o `icon` precisa virar a forma do Prime.
-  const comRotulo =
-    soIcone || !props.chooseOptions
-      ? null
-      : { chooseOptions: { ...props.chooseOptions, icon: primeIcon(props.chooseOptions.icon, undefined, { weight: 'bold' }) } }
+  // Sem rótulo o `soIcone` já entrega `chooseOptions` convertido. Com rótulo o enviar tem
+  // nome e veste o `secondary` (§6.7); o que o chamador passou segue, e o `icon` vira a
+  // forma do Prime. O só-ícone não vai por aqui: fica na tinta de ação.
+  const comRotulo = soIcone
+    ? null
+    : {
+        chooseOptions: {
+          ...props.chooseOptions,
+          icon: primeIcon(props.chooseOptions?.icon, undefined, { weight: 'bold' }),
+          className: [appButtonStyles.secondary, props.chooseOptions?.className].filter(Boolean).join(' '),
+        },
+      }
 
   const upload = (
     <FileUpload

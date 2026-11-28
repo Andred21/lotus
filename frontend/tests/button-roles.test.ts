@@ -322,6 +322,75 @@ describe('tinta de ação (§6.3)', () => {
   })
 })
 
+/**
+ * Cor do tipo de arquivo (§6.7): quatro matizes por tema, medidos contra o chip tingido
+ * (claro 10%, escuro 16% sobre o card) e contra as paradas do secundário, onde o botão com
+ * rótulo e ícone de formato os pousa (Review Focus 5). Piso 3:1, o do ícone.
+ */
+describe('cor do tipo de arquivo (§6.7)', () => {
+  const TIPOS = ['pdf', 'sheet', 'doc', 'image'] as const
+  const mistura = (seletor: string) => Number.parseFloat(valor(seletor, '--file-chip-mix')) / 100
+  const sobre = (frente: Rgba, fundo: Rgba) => contraste(compor(frente, fundo), fundo)
+
+  it('os valores do contrato, por tema', () => {
+    expect(TIPOS.map((t) => valor(CLARO, `--file-${t}`))).toEqual(['#dc2626', '#15803d', '#2563eb', '#7c3aed'])
+    expect(TIPOS.map((t) => valor(ESCURO, `--file-${t}`))).toEqual(['#f87171', '#4ade80', '#60a5fa', '#a78bfa'])
+    expect(valor(CLARO, '--file-chip-mix')).toBe('10%')
+    expect(valor(ESCURO, '--file-chip-mix')).toBe('16%')
+  })
+
+  it('a imagem não é azul: o matiz próprio fica fora do azul do Word', () => {
+    for (const seletor of [CLARO, ESCURO]) expect(valor(seletor, '--file-image')).not.toBe(valor(seletor, '--file-doc'))
+  })
+
+  it.each([
+    ['claro', CLARO, temaClaro],
+    ['escuro', ESCURO, temaEscuro],
+  ])('matiz de tipo ≥ 3:1 sobre o chip, nos dois temas (%s)', (_n, seletor, css) => {
+    const card = cor(tema(css, '--surface-card'))
+    const m = mistura(seletor)
+
+    for (const t of TIPOS) {
+      const hue = cor(valor(seletor, `--file-${t}`))
+      const chip = [0, 1, 2].map((i) => hue[i] * m + card[i] * (1 - m)).concat(1) as Rgba
+      expect(contraste(hue, chip), `${t} sobre o chip ${_n}`).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it.each([
+    ['claro', CLARO],
+    ['escuro', ESCURO],
+  ])('matiz de tipo ≥ 3:1 sobre as paradas do secundário, nos dois temas (%s)', (_n, seletor) => {
+    for (const estado of ESTADOS) {
+      const ps = paradas(valor(seletor, `--btn-secondary-bg${estado}`))
+      expect(ps).toHaveLength(2)
+      for (const p of ps) {
+        for (const t of TIPOS) {
+          expect(
+            contraste(cor(valor(seletor, `--file-${t}`)), cor(p)),
+            `${t} sobre ${p} (${_n}${estado})`,
+          ).toBeGreaterThanOrEqual(3)
+        }
+      }
+    }
+  })
+
+  /** O navy é o mesmo nos dois temas: o escopo redeclara os matizes escuros, senão o
+   * vermelho do claro (#dc2626) mediria ~2:1 sobre o navy de um cabeçalho de diálogo. */
+  it('no escopo navy o matiz é o do escuro e passa ≥ 3:1 sobre o secundário composto', () => {
+    const NAVY = cor('#0f2b3d')
+    for (const t of TIPOS) expect(valor(ESCOPO_NAVY, `--file-${t}`)).toBe(valor(ESCURO, `--file-${t}`))
+    for (const estado of ESTADOS) {
+      for (const p of paradas(valor(ESCOPO_NAVY, `--btn-secondary-bg${estado}`))) {
+        const fundo = compor(cor(p), NAVY)
+        for (const t of TIPOS) {
+          expect(sobre(cor(valor(ESCOPO_NAVY, `--file-${t}`)), fundo), `${t} navy${estado}`).toBeGreaterThanOrEqual(3)
+        }
+      }
+    }
+  })
+})
+
 describe('foco (Review Focus 3)', () => {
   it('o foco lê --focus-stroke e nenhuma regra de botão o troca por cor literal', () => {
     const global = blocos.find((b) => b.seletor === ':root :focus-visible')

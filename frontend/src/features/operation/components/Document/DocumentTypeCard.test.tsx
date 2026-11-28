@@ -82,13 +82,15 @@ function montarComArquivos(files: TurmaDocumentData[], canSubmit: boolean) {
   )
 }
 
-describe('DocumentTypeCard — ações só ícone', () => {
+describe('DocumentTypeCard — ações da linha e enviar do cartão', () => {
   const segundo = { ...file, id: 4, original_name: 'guia.pdf' } as TurmaDocumentData
 
-  it('canSubmit mostra o ícone de enviar com nome acessível, sem botão de texto', () => {
+  it('canSubmit mostra Subir arquivo, secundário e com rótulo, e o nome acessível leva o tipo', () => {
     montarComArquivos([file], true)
 
-    expect(screen.getByRole('button', { name: ENVIAR })).toBeTruthy()
+    const enviar = screen.getByRole('button', { name: ENVIAR })
+    expect(enviar.textContent).toContain('common.uploadFile')
+    expect(enviar.className).toContain('lotus-btn-secondary')
     expect(screen.queryByText(ENVIAR)).toBeNull()
     expect(screen.getByText('operation.documents.uploadHint')).toBeTruthy()
   })

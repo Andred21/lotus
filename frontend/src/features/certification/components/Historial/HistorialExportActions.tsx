@@ -31,7 +31,7 @@ export function HistorialExportActions({ filters }: { filters: CertificateExport
         <span className="inline-flex" title={zipReason ?? undefined}>
           <AppButton
             variant="secondary"
-            icon="package"
+            icon="fileZip"
             label={t('certificate.exportZip')}
             disabled={zipReason !== null}
             aria-describedby={zipReason ? reasonId : undefined}

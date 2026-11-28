@@ -1,6 +1,6 @@
 import { Button as PrimeButton } from 'primereact/button'
 import type { ButtonProps } from 'primereact/button'
-import { primeIcon, type IconProp } from '../AppIcon'
+import { FILE_TYPE_HUE, primeIcon, type IconProp } from '../AppIcon'
 import { appButtonStyles, type AppButtonVariant } from './style'
 
 export interface AppButtonProps extends Omit<ButtonProps, 'icon' | 'loadingIcon'> {
@@ -36,6 +36,9 @@ export function AppButton({
 }: AppButtonProps) {
   const soIcone = !props.label && !props.children
   const size = soIcone ? 'action' : 'md'
+  // D16: o botão COM RÓTULO que entrega um arquivo pinta o ícone na cor do tipo; o
+  // só-ícone fica na tinta de ação (na linha, vermelho já quer dizer perigo).
+  const color = !soIcone && icon ? FILE_TYPE_HUE[icon] : undefined
   const merged = [variant ? appButtonStyles[variant] : '', className]
     .filter(Boolean)
     .join(' ')
@@ -45,7 +48,7 @@ export function AppButton({
       className={merged || undefined}
       type={type}
       {...props}
-      icon={primeIcon(icon, '-my-0.5', { weight: iconWeight, size })}
+      icon={primeIcon(icon, '-my-0.5', { weight: iconWeight, size, color })}
       loadingIcon={
         loadingIcon
           ? primeIcon(loadingIcon, '-my-0.5', { weight: 'regular', size })

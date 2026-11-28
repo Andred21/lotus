@@ -12,12 +12,13 @@ interface RenderIconOptions {
   weight?: AppIconProps['weight']
   size?: AppIconProps['size']
   className?: string
+  color?: AppIconProps['color']
 }
 
 /** `IconName` vira `AppIcon`; `undefined` não renderiza nada. */
 export function renderIcon(icon: IconProp | undefined, opts: RenderIconOptions = {}): ReactNode {
   if (icon === undefined) return null
-  return <AppIcon name={icon} weight={opts.weight} size={opts.size} className={opts.className} />
+  return <AppIcon name={icon} weight={opts.weight} size={opts.size} className={opts.className} color={opts.color} />
 }
 
 interface PrimeSlotOptions {
@@ -36,7 +37,7 @@ interface PrimeSlotOptions {
 export function primeIcon(
   icon: IconProp | undefined,
   className?: string,
-  opts: { weight?: AppIconProps['weight']; size?: AppIconProps['size'] } = {},
+  opts: { weight?: AppIconProps['weight']; size?: AppIconProps['size']; color?: AppIconProps['color'] } = {},
 ) {
   if (icon === undefined) return icon
   return (options: PrimeSlotOptions) =>

@@ -184,6 +184,19 @@
    * marca "isto é clicável". Escuro quase branco; o claro redeclara em
    * `html:not(.dark)` com o `--brand-ink` (o celeste puro mede 2,77:1 sobre o card). */
   --action-ink: rgba(255, 255, 255, 0.92);
+
+  /* Cor do tipo de arquivo (bloco 68, §6.7): o matiz do chip de documento e do ícone de
+   * formato de um botão com rótulo. A fonte única do NOME mora em
+   * `shared/ui/AppIcon/fileType.ts`; aqui moram os valores, por tema, medidos
+   * (`tests/button-roles.test.ts`) contra o chip tingido e contra as paradas do
+   * secundário. Escuro: a rampa 400; o claro redeclara a 600/700 em `html:not(.dark)`.
+   * A imagem é violeta, fora do azul do Word. `--file-chip-mix` é a parte do matiz que
+   * tinge o chip sobre `--surface-card` (escuro 16%, claro 10%). */
+  --file-pdf: #f87171;
+  --file-sheet: #4ade80;
+  --file-doc: #60a5fa;
+  --file-image: #a78bfa;
+  --file-chip-mix: 16%;
 }
 
 /* Fundo claro = humo (spec §4). A var é consumida pelo shell (AppLayout);
@@ -194,6 +207,11 @@
 html:not(.dark) {
   --surface-ground: #f1f5f9;
   --action-ink: #186b94;
+  --file-pdf: #dc2626;
+  --file-sheet: #15803d;
+  --file-doc: #2563eb;
+  --file-image: #7c3aed;
+  --file-chip-mix: 10%;
 
   /* Xadrez da assinatura no claro: o par de superfícies de hoje. */
   --signature-bg-a: var(--surface-border);
@@ -498,6 +516,12 @@ html.dark
   --btn-secondary-border: rgba(255, 255, 255, 0.18);
   --btn-secondary-ink: #ffffff;
   --btn-secondary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  /* O navy é o mesmo nos dois temas: o matiz de tipo é o do escuro aqui também, senão o
+   * vermelho do claro (#dc2626) não se leria sobre ele. */
+  --file-pdf: #f87171;
+  --file-sheet: #4ade80;
+  --file-doc: #60a5fa;
+  --file-image: #a78bfa;
   --btn-tertiary-ink: #ffffff;
   --btn-tertiary-bg-hover: rgba(255, 255, 255, 0.1);
 }
