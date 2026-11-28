@@ -41,7 +41,7 @@ export function EnrollmentSection({ turma }: { turma: TurmaData }) {
               <AppButton
                 label={t('operation.enrollment.addStudent')}
                 icon="userAdd"
-                outlined
+                variant="secondary"
                 onClick={() => setAddOpen(true)}
               />
             </>

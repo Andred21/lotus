@@ -52,7 +52,7 @@ export function ImportDialog({ turmaId, visible, onHide, turmaLabel, clientName 
     ) : f.step === 'result' ? (
       <div className="flex justify-end gap-2">
         {(f.result?.errors.length ?? 0) > 0 && (
-          <AppButton label={k('reviewRefused')} outlined onClick={f.reviewRefused} />
+          <AppButton label={k('reviewRefused')} variant="secondary" onClick={f.reviewRefused} />
         )}
         <AppButton label={k('close')} text onClick={close} />
       </div>
@@ -81,11 +81,11 @@ export function ImportDialog({ turmaId, visible, onHide, turmaLabel, clientName 
                 uploadHandler={(e) => f.upload(e.files)}
                 disabled={f.pending}
               />
-              {/* Mesmo papel dos botões de arquivo do manual: contornado, com o ícone do tipo. */}
+              {/* Mesmo papel dos botões de arquivo do manual: secundário, com o ícone do tipo. */}
               <AppButton
                 label={k('template')}
                 icon="fileSheet"
-                outlined
+                variant="secondary"
                 loading={f.templatePending}
                 disabled={f.pending}
                 onClick={f.downloadTemplate}

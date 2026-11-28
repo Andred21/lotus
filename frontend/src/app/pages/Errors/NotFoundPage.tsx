@@ -10,7 +10,7 @@ export function NotFoundPage() {
   return (
     <>
       <PageHeader title={t('errors.notFoundTitle')} description={t('errors.notFoundBody')} />
-      <AppButton label={t('errors.backHome')} icon="arrowLeft" outlined onClick={() => navigate('/')} />
+      <AppButton label={t('errors.backHome')} icon="arrowLeft" variant="secondary" onClick={() => navigate('/')} />
     </>
   )
 }

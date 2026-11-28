@@ -10,7 +10,7 @@ export function ForbiddenPage() {
   return (
     <>
       <PageHeader title={t('errors.forbiddenTitle')} description={t('errors.forbiddenBody')} />
-      <AppButton label={t('errors.backHome')} icon="arrowLeft" outlined onClick={() => navigate('/')} />
+      <AppButton label={t('errors.backHome')} icon="arrowLeft" variant="secondary" onClick={() => navigate('/')} />
     </>
   )
 }

@@ -361,20 +361,23 @@ const DROPDOWN_SEM_NOME = {
 }
 // Item 19 (R1): `AppButton` sem papel cai no `.p-button` preenchido do Lara —
 // celeste com rótulo navy —, que NÃO é papel deste produto: a ação primária é
-// o contorno de marca (`variant="primary"`), a secundária é `text`, a
-// destrutiva passa `severity`. Foi assim que os seis diálogos de certificação
+// o contorno de marca (`variant="primary"`), a secundária é `variant="secondary"`,
+// a terciária é `text`, a destrutiva passa `severity`. Foi assim que os seis diálogos de certificação
 // (CTA cru), o alvo do `AppSelectableCard` (card de redator selecionado
 // idêntico ao não selecionado — o C da fase 4) e o `ArchiveSwitch` (filtro
 // disputando com a CTA) escaparam da varredura do item 18. Medido com o próprio
 // seletor antes de valer: 13 sítios, classificados na Task 6 do plano de
 // 2026-08-29. `rounded` sozinho não é papel — sem `text` o botão segue
-// preenchido.
+// preenchido. Bloco 68 (spec §6.9): `outlined` deixou de ser papel e só vale com
+// `severity` (o tom é o papel; `severity` já satisfaz o seletor). Medido com o
+// próprio seletor antes da migração (2026-11-28): 14 sítios sob lint (o 15º,
+// `AppErrorState`, mora em `shared/ui`, fora desta régua, e migrou junto).
 const BOTAO_SEM_PAPEL = {
   selector:
     'JSXOpeningElement[name.name="AppButton"]' +
-    ':not(:has(> JSXAttribute[name.name=/^(variant|text|outlined|link|severity)$/]))',
+    ':not(:has(> JSXAttribute[name.name=/^(variant|text|link|severity)$/]))',
   message:
-    'AppButton sem papel cai no preenchido cru do Lara: passe variant="primary" (ação primária), text (secundária), outlined, link ou severity (destrutiva) — .claude/rules/frontend-estilizacao.md §Botão.',
+    'AppButton sem papel cai no preenchido cru do Lara: passe variant ("primary" é a ação primária, "secondary" a secundária), text (terciária), link ou severity (destrutiva). `outlined` só vale junto de severity: sozinho não é papel — .claude/rules/frontend-estilizacao.md §Botão.',
 }
 // Bloco 68 (spec §6.9). O só-ícone é montado pela PROP `icon`, não por um `AppIcon`
 // como filho: é a prop que passa pelo `primeIcon`, e é lá que o `AppButton` decide

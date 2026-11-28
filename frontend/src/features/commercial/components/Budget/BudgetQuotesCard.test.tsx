@@ -94,13 +94,13 @@ describe('BudgetQuotesCard — alternador no cabeçalho (D-59)', () => {
     expect(quotesArchived.setMode).toHaveBeenCalledWith('archived')
   })
 
-  it('(c) com mode "archived", o switch reflete o valor — Archivados contornado, Activos texto', () => {
+  it('(c) com mode "archived", o switch reflete o valor — Archivados secundário, Activos texto', () => {
     renderCard({ mode: 'archived' })
 
     const ativos = screen.getByRole('button', { name: /archive\.active/i })
     const arquivados = screen.getByRole('button', { name: /archive\.archived/i })
 
-    expect(arquivados.className).toContain('p-button-outlined')
+    expect(arquivados.className).toContain('lotus-btn-secondary')
     expect(ativos.className).toContain('p-button-text')
   })
 })

@@ -78,7 +78,7 @@ export function RedatorDesignation({ turma }: { turma: TurmaData }) {
         <AppButton
           label={turma.redatores.length > 0 ? t('operation.redator.change') : t('operation.redator.designate')}
           icon="userAdd"
-          outlined
+          variant="secondary"
           onClick={() => setOpen(true)}
         />
       )}

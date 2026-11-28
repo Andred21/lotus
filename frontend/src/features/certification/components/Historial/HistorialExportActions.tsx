@@ -23,14 +23,14 @@ export function HistorialExportActions({ filters }: { filters: CertificateExport
     <>
       <div className="flex flex-wrap items-center gap-2">
         <AppButton
-          outlined
+          variant="secondary"
           icon="fileSheet"
           label={t('certificate.exportPlanilla')}
           onClick={() => exportState.open('planilha')}
         />
         <span className="inline-flex" title={zipReason ?? undefined}>
           <AppButton
-            outlined
+            variant="secondary"
             icon="package"
             label={t('certificate.exportZip')}
             disabled={zipReason !== null}

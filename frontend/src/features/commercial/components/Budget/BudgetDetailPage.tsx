@@ -90,7 +90,7 @@ export function BudgetDetailPage() {
               onClick={() => d.openWizard(null)}
             />
             {/* Único caminho de edição: o backend só deixa payment_terms mudar. */}
-            <AppButton label={t('common.edit')} icon="edit" outlined onClick={d.openEdit} />
+            <AppButton label={t('common.edit')} icon="edit" variant="secondary" onClick={d.openEdit} />
             {/* Abre a confirmação de ARQUIVAR (as cotações vão junto, Restaurar
               * desfaz): o rótulo e o tom são os do arquivamento, não de uma
               * eliminação que não acontece (C-4). */}

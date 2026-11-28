@@ -45,7 +45,7 @@ export function AppErrorState({ title, detail, retryLabel, onRetry }: AppErrorSt
           <AppButton
             label={retryLabel}
             icon="refresh"
-            outlined
+            variant="secondary"
             loading={retry.pending}
             disabled={retry.pending}
             onClick={retry.run}

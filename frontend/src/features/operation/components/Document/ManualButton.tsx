@@ -13,14 +13,14 @@ export function ManualButton({ turmaId }: { turmaId: number }) {
         <AppButton
           label={t('operation.documents.manualPdf')}
           icon="filePdf"
-          outlined
+          variant="secondary"
           loading={manual.pdfPending}
           onClick={manual.openPdf}
         />
         <AppButton
           label={t('operation.documents.manualDocx')}
           icon="fileDoc"
-          outlined
+          variant="secondary"
           loading={manual.docxPending}
           onClick={manual.downloadDocx}
         />
