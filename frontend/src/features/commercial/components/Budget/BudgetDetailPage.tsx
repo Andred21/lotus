@@ -86,7 +86,7 @@ export function BudgetDetailPage() {
             <AppButton
               variant="primary"
               label={t('budget.addQuote')}
-              icon='file'
+              icon='documentAdd'
               onClick={() => d.openWizard(null)}
             />
             {/* Único caminho de edição: o backend só deixa payment_terms mudar. */}

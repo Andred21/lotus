@@ -48,7 +48,7 @@ export function CommercialPage() {
               busy={budgetsArchived.restoring}
               actions={
                 can('commercial.budget.create')
-                  ? <AppButton variant="primary" label={t('budget.new')} icon='file' onClick={budgets.openCreate} />
+                  ? <AppButton variant="primary" label={t('budget.new')} icon='documentAdd' onClick={budgets.openCreate} />
                   : undefined
               }
             />
@@ -67,7 +67,7 @@ export function CommercialPage() {
               onView={clients.openView}
               actions={
                 can('commercial.client.create')
-                  ? <AppButton variant="primary" label={t('client.new')} icon="userAdd" onClick={clients.openCreate} />
+                  ? <AppButton variant="primary" label={t('client.new')} icon="add" onClick={clients.openCreate} />
                   : undefined
               }
             />

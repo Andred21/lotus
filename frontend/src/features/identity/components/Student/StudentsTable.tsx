@@ -30,7 +30,7 @@ export function StudentsTable({
       onSort={table.onSort}
       searchPlaceholder={t('student.searchPlaceholder')}
       emptyState={
-        <AppEmptyState icon="user" title={t('student.empty')} description={t('student.emptyHint')} action={actions} />
+        <AppEmptyState icon="student" title={t('student.empty')} description={t('student.emptyHint')} action={actions} />
       }
       footerCount={t('student.count', { count: table.totalRecords })}
       actions={actions}

@@ -18,10 +18,10 @@ export interface NavModule {
  */
 export const NAV_MODULES: NavModule[] = [
   { key: 'dashboard',      labelKey: 'nav.dashboard',      shortLabelKey: 'nav.short.dashboard',      icon: 'dashboard',   path: '/' },
-  { key: 'comercial',      labelKey: 'nav.comercial',      shortLabelKey: 'nav.short.comercial',      icon: 'file',        path: '/comercial',      permission: 'commercial.quote.view' },
-  { key: 'operacion',      labelKey: 'nav.operacion',      shortLabelKey: 'nav.short.operacion',      icon: 'briefcase',   path: '/operacion',      permission: 'operation.turma.view' },
+  { key: 'comercial',      labelKey: 'nav.comercial',      shortLabelKey: 'nav.short.comercial',      icon: 'briefcase',   path: '/comercial',      permission: 'commercial.quote.view' },
+  { key: 'operacion',      labelKey: 'nav.operacion',      shortLabelKey: 'nav.short.operacion',      icon: 'turma',       path: '/operacion',      permission: 'operation.turma.view' },
   { key: 'cursos',         labelKey: 'nav.cursos',         shortLabelKey: 'nav.short.cursos',         icon: 'book',        path: '/cursos',         permission: 'catalog.course.view' },
   { key: 'certificados',   labelKey: 'nav.certificados',   shortLabelKey: 'nav.short.certificados',   icon: 'certificate', path: '/certificados',   permission: 'certification.certificate.view' },
-  { key: 'personas',       labelKey: 'nav.personas',       shortLabelKey: 'nav.short.personas',       icon: 'idCard',      path: '/personas',       permission: 'identity.user.view' },
+  { key: 'personas',       labelKey: 'nav.personas',       shortLabelKey: 'nav.short.personas',       icon: 'people',      path: '/personas',       permission: 'identity.user.view' },
   { key: 'administracion', labelKey: 'nav.administracion', shortLabelKey: 'nav.short.administracion', icon: 'settings',    path: '/administracion', permission: 'identity.user.view' },
 ]

@@ -57,7 +57,7 @@ export function RedatoresTable({
       searchPlaceholder={t('redator.searchPlaceholder')}
       emptyState={
         <AppEmptyState
-          icon={archived ? 'archive' : 'users'}
+          icon={archived ? 'archive' : 'redator'}
           title={archived ? t('archive.empty') : t('redator.empty')}
           description={archived ? t('archive.emptyHint') : t('redator.emptyHint')}
           action={archived ? undefined : actions}

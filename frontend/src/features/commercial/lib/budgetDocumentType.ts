@@ -11,8 +11,8 @@ type DocumentTag = TagStyle & { labelKey: string }
  * fecha. */
 const TAG: Record<BudgetDocumentType, TagStyle> = {
   purchase_order: { severity: 'info', icon: 'cart' },
-  invoice: { tone: 'accent', icon: 'receipt' },
-  receipt: { severity: 'success', icon: 'money' },
+  invoice: { tone: 'accent', icon: 'money' },
+  receipt: { severity: 'success', icon: 'receipt' },
 }
 
 /** Os tipos de documento do orçamento, na ordem dos slots do cartão (bloco 47),

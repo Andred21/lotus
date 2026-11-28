@@ -33,12 +33,12 @@ export function EnrollmentRowActions({
 
   const actions: RowAction[] = []
   if (canResult) {
-    actions.push({ label: t('certificate.result.action'), icon: 'edit', onClick: onResult })
+    actions.push({ label: t('certificate.result.action'), icon: 'exam', onClick: onResult })
   }
   if (canRemove) {
     actions.push({
       label: t('operation.enrollment.remove'),
-      icon: 'close',
+      icon: 'userRemove',
       severity: 'danger',
       disabled: removing,
       onClick: onRemove,

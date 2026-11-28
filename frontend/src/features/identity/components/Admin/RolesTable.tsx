@@ -29,7 +29,7 @@ export function RolesTable({
 
   // Sem busca nesta aba: só um vazio possível, o de "sem dado".
   const empty = (
-    <AppEmptyState icon="shield" title={t('role.empty')} description={t('role.emptyHint')} action={actions} />
+    <AppEmptyState icon="roles" title={t('role.empty')} description={t('role.emptyHint')} action={actions} />
   )
 
   return (

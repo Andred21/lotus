@@ -86,7 +86,7 @@ export function ImportTriageTable({ rows, canUpdateRegistration, clientName, onE
   const actionsColumn = useCollapsibleActionsColumn('7rem')
 
   if (rows.length === 0) {
-    return <AppEmptyState icon="archive" title={t('operation.enrollment.import.empty')} />
+    return <AppEmptyState icon="fileSheet" title={t('operation.enrollment.import.empty')} />
   }
 
   const actions = (r: TriageRow): RowAction[] => [
