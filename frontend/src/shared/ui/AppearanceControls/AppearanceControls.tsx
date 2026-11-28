@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useUiStore } from '@shared/stores/uiStore'
 import { AppButton } from '../AppButton'
-import { AppIcon } from '../AppIcon'
 import { LanguageMenu } from '../LanguageMenu'
 
 /** Seletor de idioma + toggle de tema — o par tem UM dono. Consomem-no o
@@ -41,9 +40,8 @@ export function AppearanceControls({
         onClick={toggleTheme}
         aria-label={t('common.toggleTheme')}
         aria-pressed={theme === 'dark'}
-      >
-        <AppIcon name={theme === 'dark' ? 'sun' : 'moon'} className="-my-0.5" />
-      </AppButton>
+        icon={theme === 'dark' ? 'sun' : 'moon'}
+      />
     </div>
   )
 }

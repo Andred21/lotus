@@ -376,6 +376,48 @@ const BOTAO_SEM_PAPEL = {
   message:
     'AppButton sem papel cai no preenchido cru do Lara: passe variant="primary" (ação primária), text (secundária), outlined, link ou severity (destrutiva) — .claude/rules/frontend-estilizacao.md §Botão.',
 }
+// Bloco 68 (spec §6.9). O só-ícone é montado pela PROP `icon`, não por um `AppIcon`
+// como filho: é a prop que passa pelo `primeIcon`, e é lá que o `AppButton` decide
+// peso (bold) e tamanho (22px). Um `AppIcon` filho escapa dos dois e o Prime ainda
+// o trata como conteúdo (sem `p-button-icon-only`). Reprova o `AppButton` cujo ÚNICO
+// filho elemento é `AppIcon`. O gatilho composto (avatar + nome + seta, o do
+// `UserMenu`) tem outros filhos e passa: o Prime só põe `p-button-icon-right` com
+// `label`, então a seta à direita de conteúdo continua filho legítimo.
+// População medida com o PRÓPRIO seletor antes da migração (2026-11-28): 2 sítios, o
+// recolher da sidebar (camada de tela, migrado nesta task) e o toggle de tema do
+// `AppearanceControls` (mora em `shared/ui`, fora das camadas, e migrou mesmo assim).
+const BOTAO_ICONE_FILHO = {
+  selector:
+    'JSXElement[openingElement.name.name="AppButton"]' +
+    ':has(> JSXElement[openingElement.name.name="AppIcon"])' +
+    ':not(:has(> JSXElement:not([openingElement.name.name="AppIcon"])))',
+  message:
+    'AppButton só-ícone usa a prop `icon`, não um AppIcon como filho: é a prop que recebe o peso bold e os 22px do AppButton — .claude/rules/frontend-estilizacao.md §Ícone.',
+}
+// Bloco 68 (spec §6.2/§6.9). O peso do ícone é decidido pelo componente DONO do
+// controle (`AppButton`, `AppMenu`, `RowActions`, abas), nunca pelo sítio que o
+// usa: um `weight` solto numa tela faz o mesmo papel sair com dois pesos. Reprova
+// `weight` em `AppIcon` e `iconWeight` em `AppButton` (a prop é de `shared/ui`: o
+// alternador que pinta o selecionado em `fill` mora lá).
+//
+// Entra nos três arrays de `src/features/**` e NÃO em `src/app/**`, por razão
+// escrita (spec §6.9): ali moram os três componentes de shell que são donos do
+// próprio controle e decidem o peso — `SidebarItem` (`fill` ativo / `bold` inativo),
+// a seta do gatilho do `UserMenu` e a da linha-link do `DashboardItemRow`. Medido
+// com o próprio seletor (2026-11-28): 0 sítios em `src/features/**`, 3 em
+// `src/app/**`, todos esses.
+const PESO_DE_ICONE_NO_SITIO = [
+  {
+    selector: 'JSXOpeningElement[name.name="AppIcon"] > JSXAttribute[name.name="weight"]',
+    message:
+      'O peso do ícone é do componente dono do controle (AppButton, AppMenu, RowActions…), não do sítio: tire o `weight` — .claude/rules/frontend-estilizacao.md §Ícone.',
+  },
+  {
+    selector: 'JSXOpeningElement[name.name="AppButton"] > JSXAttribute[name.name="iconWeight"]',
+    message:
+      '`iconWeight` é só de shared/ui (o alternador que pinta o selecionado em fill): em feature o botão fica no peso bold do AppButton — .claude/rules/frontend-estilizacao.md §Ícone.',
+  },
+]
 // Grafia tipográfica escrita LITERAL no sítio, em vez de vir de
 // `shared/ui/typography.ts`. A rule de estilização já mandava não fazer isso e
 // nomeava `typography.test.ts` como mecanismo — mas aquele teste congela o VALOR
@@ -657,7 +699,7 @@ export default defineConfig([
     files: ['src/features/*/components/**/*.{ts,tsx}'],
     ignores: [...FORA_DO_CAMPO_LIGADO],
     rules: {
-      'no-restricted-syntax': ['error', ...LISTA_SEM_SEMANTICA, ...REGRAS_COMPONENTE_FEATURE, COR_HARDCODED, ...COR_LITERAL_EM_STYLE, DISABLED_READONLY, DISABLED_READONLY_ESTATICO, ...COLUNA_SEM_LARGURA, ACAO_SEM_ANCORA, ACAO_SEM_COLAPSO, DROPDOWN_SEM_NOME, BOTAO_SEM_PAPEL, ...GRAFIA_LITERAL, ...MONO_LITERAL, ...RAIO_LITERAL, ERRO_DE_CAMPO_A_MAO, CLEANUP_A_MAO, QUERY_CLIENT_A_MAO],
+      'no-restricted-syntax': ['error', ...LISTA_SEM_SEMANTICA, ...REGRAS_COMPONENTE_FEATURE, COR_HARDCODED, ...COR_LITERAL_EM_STYLE, DISABLED_READONLY, DISABLED_READONLY_ESTATICO, ...COLUNA_SEM_LARGURA, ACAO_SEM_ANCORA, ACAO_SEM_COLAPSO, DROPDOWN_SEM_NOME, BOTAO_SEM_PAPEL, BOTAO_ICONE_FILHO, ...PESO_DE_ICONE_NO_SITIO, ...GRAFIA_LITERAL, ...MONO_LITERAL, ...RAIO_LITERAL, ERRO_DE_CAMPO_A_MAO, CLEANUP_A_MAO, QUERY_CLIENT_A_MAO],
     },
   },
   // Gêmeo do bloco acima para os arquivos fora do item 24: MESMO array, menos
@@ -668,7 +710,7 @@ export default defineConfig([
   {
     files: FORA_DO_CAMPO_LIGADO,
     rules: {
-      'no-restricted-syntax': ['error', ...LISTA_SEM_SEMANTICA, ...REGRAS_COMPONENTE_FEATURE, COR_HARDCODED, ...COR_LITERAL_EM_STYLE, DISABLED_READONLY, DISABLED_READONLY_ESTATICO, ...COLUNA_SEM_LARGURA, ACAO_SEM_ANCORA, ACAO_SEM_COLAPSO, DROPDOWN_SEM_NOME, BOTAO_SEM_PAPEL, ...GRAFIA_LITERAL, ...MONO_LITERAL, ...RAIO_LITERAL, CLEANUP_A_MAO, QUERY_CLIENT_A_MAO],
+      'no-restricted-syntax': ['error', ...LISTA_SEM_SEMANTICA, ...REGRAS_COMPONENTE_FEATURE, COR_HARDCODED, ...COR_LITERAL_EM_STYLE, DISABLED_READONLY, DISABLED_READONLY_ESTATICO, ...COLUNA_SEM_LARGURA, ACAO_SEM_ANCORA, ACAO_SEM_COLAPSO, DROPDOWN_SEM_NOME, BOTAO_SEM_PAPEL, BOTAO_ICONE_FILHO, ...PESO_DE_ICONE_NO_SITIO, ...GRAFIA_LITERAL, ...MONO_LITERAL, ...RAIO_LITERAL, CLEANUP_A_MAO, QUERY_CLIENT_A_MAO],
     },
   },
   // O resto da feature: `api/`, `hooks/`, `pages/` — onde os 6 pontos adotantes
@@ -689,7 +731,7 @@ export default defineConfig([
       'src/features/identity/hooks/useRedatorForm.ts',
     ],
     rules: {
-      'no-restricted-syntax': ['error', ...LISTA_SEM_SEMANTICA, FORMDATA_FORA_DO_HELPER, COR_HARDCODED, ...COR_LITERAL_EM_STYLE, DISABLED_READONLY, DISABLED_READONLY_ESTATICO, ...COLUNA_SEM_LARGURA, ACAO_SEM_ANCORA, ACAO_SEM_COLAPSO, DROPDOWN_SEM_NOME, BOTAO_SEM_PAPEL, ...GRAFIA_LITERAL, ...MONO_LITERAL, ...RAIO_LITERAL, ERRO_DE_CAMPO_A_MAO, CLEANUP_A_MAO, QUERY_CLIENT_A_MAO],
+      'no-restricted-syntax': ['error', ...LISTA_SEM_SEMANTICA, FORMDATA_FORA_DO_HELPER, COR_HARDCODED, ...COR_LITERAL_EM_STYLE, DISABLED_READONLY, DISABLED_READONLY_ESTATICO, ...COLUNA_SEM_LARGURA, ACAO_SEM_ANCORA, ACAO_SEM_COLAPSO, DROPDOWN_SEM_NOME, BOTAO_SEM_PAPEL, BOTAO_ICONE_FILHO, ...PESO_DE_ICONE_NO_SITIO, ...GRAFIA_LITERAL, ...MONO_LITERAL, ...RAIO_LITERAL, ERRO_DE_CAMPO_A_MAO, CLEANUP_A_MAO, QUERY_CLIENT_A_MAO],
     },
   },
   // A régua de tamanho vira mecanismo (lição 14). Ela era citada como se
@@ -993,7 +1035,7 @@ export default defineConfig([
     files: ['src/app/**/*.tsx'],
     ignores: [...CONSTROEM_QUERY_CLIENT],
     rules: {
-      'no-restricted-syntax': ['error', ...LISTA_SEM_SEMANTICA, COR_HARDCODED, ...COR_LITERAL_EM_STYLE, ...COLUNA_SEM_LARGURA, ACAO_SEM_ANCORA, ACAO_SEM_COLAPSO, DROPDOWN_SEM_NOME, BOTAO_SEM_PAPEL, ...GRAFIA_LITERAL, ...MONO_LITERAL, ...RAIO_LITERAL, CLEANUP_A_MAO, QUERY_CLIENT_A_MAO],
+      'no-restricted-syntax': ['error', ...LISTA_SEM_SEMANTICA, COR_HARDCODED, ...COR_LITERAL_EM_STYLE, ...COLUNA_SEM_LARGURA, ACAO_SEM_ANCORA, ACAO_SEM_COLAPSO, DROPDOWN_SEM_NOME, BOTAO_SEM_PAPEL, BOTAO_ICONE_FILHO, ...GRAFIA_LITERAL, ...MONO_LITERAL, ...RAIO_LITERAL, CLEANUP_A_MAO, QUERY_CLIENT_A_MAO],
     },
   },
   // O `.ts` de `shared/` e `app/`, que NENHUM bloco de `no-restricted-syntax`
@@ -1018,7 +1060,7 @@ export default defineConfig([
   {
     files: ['src/app/providers/AppProviders.tsx'],
     rules: {
-      'no-restricted-syntax': ['error', ...LISTA_SEM_SEMANTICA, COR_HARDCODED, ...COR_LITERAL_EM_STYLE, ...COLUNA_SEM_LARGURA, ACAO_SEM_ANCORA, ACAO_SEM_COLAPSO, DROPDOWN_SEM_NOME, BOTAO_SEM_PAPEL, ...GRAFIA_LITERAL, ...MONO_LITERAL, ...RAIO_LITERAL, CLEANUP_A_MAO],
+      'no-restricted-syntax': ['error', ...LISTA_SEM_SEMANTICA, COR_HARDCODED, ...COR_LITERAL_EM_STYLE, ...COLUNA_SEM_LARGURA, ACAO_SEM_ANCORA, ACAO_SEM_COLAPSO, DROPDOWN_SEM_NOME, BOTAO_SEM_PAPEL, BOTAO_ICONE_FILHO, ...GRAFIA_LITERAL, ...MONO_LITERAL, ...RAIO_LITERAL, CLEANUP_A_MAO],
     },
   },
 ])

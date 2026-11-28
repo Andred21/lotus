@@ -100,7 +100,7 @@ export function DashboardItemRow({
           style={{ color: 'var(--text-color)' }}
         >
           {corpo}
-          <AppIcon name="chevronRight" className="order-2 shrink-0 sm:order-0" />
+          <AppIcon name="chevronRight" weight="bold" className="order-2 shrink-0 sm:order-0" />
         </Link>
       )}
     </li>

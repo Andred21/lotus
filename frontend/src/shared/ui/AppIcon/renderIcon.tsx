@@ -30,11 +30,20 @@ interface PrimeSlotOptions {
  * `Menu`, `FileUpload`) aceitam.
  * `IconName` vira função: nó solto perderia a classe do slot (`p-button-icon-left`,
  * que dá o espaço entre ícone e rótulo), e a função recebe `iconProps` para devolvê-la.
+ * `opts` leva peso e tamanho: quem é dono do controle (`AppButton`, `AppMenu`,
+ * `AppFileUpload`) decide, o sítio não.
  */
-export function primeIcon(icon: IconProp | undefined, className?: string) {
+export function primeIcon(
+  icon: IconProp | undefined,
+  className?: string,
+  opts: { weight?: AppIconProps['weight']; size?: AppIconProps['size'] } = {},
+) {
   if (icon === undefined) return icon
   return (options: PrimeSlotOptions) =>
-    renderIcon(icon, { className: [options.iconProps?.className, className].filter(Boolean).join(' ') || undefined })
+    renderIcon(icon, {
+      ...opts,
+      className: [options.iconProps?.className, className].filter(Boolean).join(' ') || undefined,
+    })
 }
 
 /**

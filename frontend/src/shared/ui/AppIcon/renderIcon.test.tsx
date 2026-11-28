@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { render } from '@testing-library/react'
 import { AppButton } from '../AppButton'
 import { AppTag } from '../AppTag'
+import { AppIcon } from './AppIcon'
 import { primeIcon, primeSlotIcon, renderIcon } from './renderIcon'
 
 function montar(node: ReturnType<typeof renderIcon>) {
@@ -41,6 +42,17 @@ describe('primeIcon', () => {
     ).querySelector('svg')
 
     expect(svg?.getAttribute('class')).toContain('p-button-icon')
+  })
+
+  it('primeIcon repassa peso e tamanho', () => {
+    const slot = primeIcon('check', undefined, { weight: 'bold', size: 'action' })
+    if (typeof slot !== 'function') throw new Error('esperava função')
+
+    const svg = montar(slot({ iconProps: { className: 'p-button-icon' }, element: null, props: {} })).querySelector('svg')
+    const referencia = montar(<AppIcon name="check" weight="bold" size="action" />).querySelector('svg')
+
+    expect(svg?.getAttribute('width')).toBe('22')
+    expect(svg?.innerHTML).toBe(referencia?.innerHTML)
   })
 
   it('classe extra soma à do slot', () => {

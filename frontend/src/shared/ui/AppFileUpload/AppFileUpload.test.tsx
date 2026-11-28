@@ -3,9 +3,10 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { AppIcon, type IconName } from '../AppIcon'
 import { AppFileUpload } from './AppFileUpload'
 
-/** O desenho de um ícone do registro, para comparar com o que o wrapper montou. */
+/** O desenho de um ícone do registro, para comparar com o que o wrapper montou.
+ * O disparador só-ícone é bold e mede 22px (bloco 68, D3). */
 function desenho(name: IconName) {
-  return render(<AppIcon name={name} />).container.querySelector('svg')?.innerHTML
+  return render(<AppIcon name={name} weight="bold" size="action" />).container.querySelector('svg')?.innerHTML
 }
 
 /** Conta ativacoes no `<input type="file">`, que e onde TODO caminho de

@@ -31,6 +31,21 @@ describe('AppIcon', () => {
     expect(svgOf(fill.container).innerHTML).not.toBe(svgOf(regular.container).innerHTML)
   })
 
+  it('weight bold repassa ao Phosphor', () => {
+    const regular = render(<AppIcon name="check" />)
+    const bold = render(<AppIcon name="check" weight="bold" />)
+    const fill = render(<AppIcon name="check" weight="fill" />)
+
+    expect(svgOf(bold.container).innerHTML).not.toBe(svgOf(regular.container).innerHTML)
+    expect(svgOf(bold.container).innerHTML).not.toBe(svgOf(fill.container).innerHTML)
+  })
+
+  it('size action mede 22px', () => {
+    const { container } = render(<AppIcon name="close" size="action" />)
+
+    expect(svgOf(container).getAttribute('width')).toBe('22')
+  })
+
   it('size md (padrão) mede 20px', () => {
     const { container } = render(<AppIcon name="close" />)
 
@@ -59,6 +74,15 @@ describe('AppIcon', () => {
 })
 
 describe('ICONS', () => {
+  it('os nomes novos do bloco 68 estão no registro', () => {
+    const novos = [
+      'sidebarToggle', 'turma', 'people', 'document', 'documentAdd', 'student', 'redator', 'roles',
+      'sliders', 'stamp', 'history', 'files', 'finish', 'exam', 'userRemove', 'fileZip',
+    ]
+
+    for (const nome of novos) expect(Object.keys(ICONS), nome).toContain(nome)
+  })
+
   it('todo IconName resolve um componente', () => {
     const componentes = Object.values(ICONS)
 

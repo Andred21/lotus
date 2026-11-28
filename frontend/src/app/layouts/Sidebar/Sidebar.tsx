@@ -4,7 +4,7 @@ import { useUiStore } from '@shared/stores/uiStore'
 import { usePermissions, useIsCompactViewport } from '@shared/hooks'
 import { NAV_MODULES } from '@shared/config/navigation'
 import { APP_VERSION } from '@shared/config/brand'
-import { AppButton, AppIcon, AppSidebar, AppLogo, sectionLabelClass, technicalDataClass } from '@shared/ui'
+import { AppButton, AppSidebar, AppLogo, sectionLabelClass, technicalDataClass } from '@shared/ui'
 import { roleSectionLabel } from '@shared/lib'
 import { SidebarItem } from './SidebarItem'
 
@@ -58,9 +58,8 @@ export function Sidebar() {
             aria-label={t('common.toggleMenu')}
             aria-expanded={!collapsed}
             aria-controls={navId}
-          >
-            <AppIcon name={collapsed ? 'chevronRight' : 'chevronLeft'} className="-my-0.5" />
-          </AppButton>
+            icon="sidebarToggle"
+          />
         )}
       </div>
 

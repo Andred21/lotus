@@ -143,7 +143,7 @@ export function AppFileUpload({
     : {
         chooseOptions: {
           ...props.chooseOptions,
-          icon: primeIcon(props.chooseOptions?.icon ?? UPLOAD_ICON_OPTIONS.icon),
+          icon: primeIcon(props.chooseOptions?.icon ?? UPLOAD_ICON_OPTIONS.icon, undefined, { weight: 'bold', size: 'action' }),
           className: props.chooseOptions?.className ?? UPLOAD_ICON_OPTIONS.className,
           iconOnly: true,
         },
@@ -154,7 +154,7 @@ export function AppFileUpload({
   const comRotulo =
     soIcone || !props.chooseOptions
       ? null
-      : { chooseOptions: { ...props.chooseOptions, icon: primeIcon(props.chooseOptions.icon) } }
+      : { chooseOptions: { ...props.chooseOptions, icon: primeIcon(props.chooseOptions.icon, undefined, { weight: 'bold' }) } }
 
   const upload = (
     <FileUpload

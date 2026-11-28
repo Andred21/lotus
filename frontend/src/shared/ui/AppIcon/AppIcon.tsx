@@ -3,15 +3,17 @@ import type { IconName } from './icons'
 
 export interface AppIconProps {
   name: IconName
-  weight?: 'regular' | 'fill'
-  size?: 'sm' | 'md' | 'lg'
+  /** `regular` informa; `bold` é o peso de ação (decidido por quem é dono do controle); `fill` marca o selecionado. */
+  weight?: 'regular' | 'bold' | 'fill'
+  /** `action` (22px) é o só-ícone; `md` (20px) acompanha rótulo, aba e menu lateral. */
+  size?: 'sm' | 'md' | 'action' | 'lg'
   /** Com `label` o ícone é uma imagem nomeada; sem ele é decorativo (`aria-hidden`). */
   label?: string
   className?: string
 }
 
 // Escala do Lotus (a passada de 2026-11 subiu um degrau: o 16px de antes ficou pequeno).
-const SIZES = { sm: 16, md: 20, lg: 28 } as const
+const SIZES = { sm: 16, md: 20, action: 22, lg: 28 } as const
 
 /**
  * Ícone do Lotus: um Phosphor atrás do registro `IconName` (única porta;

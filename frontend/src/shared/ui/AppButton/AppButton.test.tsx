@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { AppButton } from './AppButton'
+import { AppIcon } from '../AppIcon'
 import { appButtonStyles } from './style'
 
 /**
@@ -76,5 +77,57 @@ describe('AppButton — tipo do botão', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Guardar' }))
     expect(enviar).toHaveBeenCalledTimes(1)
+  })
+})
+
+/** D3/D4 do bloco 68: o ícone de botão é bold (peso de ação); só-ícone mede 22px. */
+describe('AppButton — peso e tamanho do ícone', () => {
+  const desenho = (weight: 'regular' | 'bold' | 'fill', size: 'md' | 'action' = 'md') =>
+    render(<AppIcon name="check" weight={weight} size={size} />).container.querySelector('svg')?.innerHTML
+
+  it('ícone de botão com rótulo sai bold e 20px', () => {
+    const { container } = render(<AppButton label="Guardar" icon="check" />)
+    const svg = container.querySelector('button svg')
+
+    expect(svg?.getAttribute('width')).toBe('20')
+    expect(svg?.innerHTML).toBe(desenho('bold'))
+  })
+
+  it('só-ícone sai bold, 22px e com p-button-icon-only', () => {
+    const { container } = render(<AppButton icon="check" aria-label="Aprobar" />)
+    const svg = container.querySelector('button svg')
+
+    expect(container.querySelector('button')?.className).toContain('p-button-icon-only')
+    expect(svg?.getAttribute('width')).toBe('22')
+    expect(svg?.innerHTML).toBe(desenho('bold', 'action'))
+  })
+
+  it('iconWeight fill pinta o selecionado de um alternador', () => {
+    const { container } = render(<AppButton label="Activos" icon="check" iconWeight="fill" />)
+
+    expect(container.querySelector('button svg')?.innerHTML).toBe(desenho('fill'))
+  })
+
+  it('só-ícone em loading segue p-button-icon-only e o spinner sai regular', () => {
+    const { container } = render(<AppButton icon="check" aria-label="Aprobar" loading />)
+    const svg = container.querySelector('button svg')
+    const spinner = render(<AppIcon name="spinner" weight="regular" size="action" className="animate-spin -my-0.5" />)
+
+    expect(container.querySelector('button')?.className).toContain('p-button-icon-only')
+    expect(svg?.getAttribute('class')).toContain('animate-spin')
+    expect(svg?.innerHTML).toBe(spinner.container.querySelector('svg')?.innerHTML)
+  })
+
+  it('só-ícone disabled segue p-button-icon-only', () => {
+    const { container } = render(<AppButton icon="check" aria-label="Aprobar" disabled />)
+
+    expect(container.querySelector('button')?.className).toContain('p-button-icon-only')
+    expect(container.querySelector('button svg')?.getAttribute('width')).toBe('22')
+  })
+
+  it('filho elemento é conteúdo, não só-ícone: o ícone da prop fica a 20px', () => {
+    const { container } = render(<AppButton icon="check"><span>Algo</span></AppButton>)
+
+    expect(container.querySelector('button svg')?.getAttribute('width')).toBe('20')
   })
 })
