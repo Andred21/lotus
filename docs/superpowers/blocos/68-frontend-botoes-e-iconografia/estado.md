@@ -2,9 +2,9 @@
 schema_version: 3
 id: 68
 slug: 68-frontend-botoes-e-iconografia
-workflow_state: executing
+workflow_state: ready_for_review
 next_owner: claude
-next_action: continue_active_plan
+next_action: request_code_review
 resume_state: null
 active_spec: docs/superpowers/blocos/68-frontend-botoes-e-iconografia/spec.md
 active_plan: docs/superpowers/blocos/68-frontend-botoes-e-iconografia/plano.md
@@ -17,10 +17,10 @@ branch: feat/68-frontend-botoes-e-iconografia
 worktree: ../lotus-68-frontend-botoes-e-iconografia
 offset: 1
 lane_base: c5c76ade
-commit: 288276c8
+commit: 0b53c731
 blocker: null
-updated_at: 2026-11-28T16:49:35-03:00
-updated_by: jvbat@DESKTOP-U9PVHKH / sonnet
+updated_at: 2026-11-28T20:55:01-03:00
+updated_by: jvbat@DESKTOP-U9PVHKH / opus
 ---
 
 # Bloco 68 — estado

@@ -148,13 +148,13 @@ Levado em 2026-11-28, na execução:
 
 ## Gate final
 
-No HEAD 87fb1988, de `frontend/`:
+No HEAD 0b53c731, depois da rodada de correção da revisão final da branch (`ed8cd3f2..0b53c731`, re-revisão com todos os achados ADDRESSED), de `frontend/`:
 
 ```
 lint exit 0
  Test Files  322 passed (322)
-      Tests  2735 passed (2735)
+      Tests  2740 passed (2740)
 test exit 0
-✓ built in 1.54s
+✓ built in 1.37s
 build exit 0
 ```
