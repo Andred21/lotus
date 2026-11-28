@@ -16,7 +16,7 @@ vi.mock('react-i18next', async (importOriginal) => {
 })
 
 const TIPO = 'documentType.curriculum'
-const ENVIAR = `common.uploadNamed:${TIPO}`
+const ENVIAR = `common.uploadFileNamed:${TIPO}`
 const SUBSTITUIR = `common.replaceNamed:${TIPO}`
 const EXCLUIR = `common.deleteNamed:${TIPO}`
 

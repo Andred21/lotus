@@ -92,7 +92,7 @@ export function BudgetDocumentsCard({
               file={current}
               onPreview={preview.open}
               onUpload={(e) => send(type, e)}
-              uploadLabel={t('common.uploadNamed', { tipo: label })}
+              uploadLabel={t('common.uploadFileNamed', { tipo: label })}
               replaceLabel={t('common.replaceNamed', { tipo: label })}
               removeLabel={t('common.deleteNamed', { tipo: label })}
               uploading={upload.isPending}

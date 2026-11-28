@@ -50,7 +50,7 @@ describe('ProfileSignatureSlot', () => {
     const { onUpload, container } = montar()
 
     expect(screen.queryByText(/profile\.docStatus|documentStatus/)).toBeNull()
-    expect(nomesDosIcones()).toEqual(['profile.documents.sendSignature'])
+    expect(nomesDosIcones()).toEqual(['common.uploadFileNamed'])
     await escolherImagem(container)
     fireEvent.click(screen.getByRole('button', { name: 'signature.confirm' }))
 

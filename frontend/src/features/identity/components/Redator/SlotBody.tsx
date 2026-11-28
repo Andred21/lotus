@@ -53,7 +53,7 @@ export function SlotBody({
     title,
     onPreview,
     onSizeReject,
-    uploadLabel: t('common.uploadNamed', { tipo }),
+    uploadLabel: t('common.uploadFileNamed', { tipo }),
     replaceLabel: t('common.replaceNamed', { tipo }),
     removeLabel: t('common.deleteNamed', { tipo }),
   }

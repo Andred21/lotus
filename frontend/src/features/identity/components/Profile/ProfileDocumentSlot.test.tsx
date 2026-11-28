@@ -66,7 +66,7 @@ describe('ProfileDocumentSlot', () => {
     montar({ status: 'ausente', original_name: null, download_url: null, size: null })
 
     expect(screen.getByText('profile.docStatus.ausente')).toBeTruthy()
-    expect(nomesDosIcones()).toEqual(['common.uploadNamed:documentType.CV'])
+    expect(nomesDosIcones()).toEqual(['common.uploadFileNamed:documentType.CV'])
     expect(screen.queryByText('common.upload')).toBeNull()
     expect(screen.queryByText('profile.documents.managedByAdmin')).toBeNull()
   })

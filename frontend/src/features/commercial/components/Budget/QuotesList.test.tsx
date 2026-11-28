@@ -145,6 +145,6 @@ describe('QuotesList: um slot de documento por cotação', () => {
     render(<QuotesList quotes={[COTACAO]} {...PROPS_ARQUIVADOS} />)
 
     expect(screen.getByText('common.notLoaded')).toBeTruthy()
-    expect(screen.getByLabelText('common.uploadNamed')).toBeTruthy()
+    expect(screen.getByLabelText('common.uploadFileNamed')).toBeTruthy()
   })
 })

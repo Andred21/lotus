@@ -27,7 +27,7 @@ export function ProfileSignatureSlot({ doc, uploading, onUpload, onPreview }: Pr
       file={profileFile(doc)}
       onPreview={onPreview}
       onConfirm={doc.self_service ? onUpload : undefined}
-      uploadLabel={t('profile.documents.sendSignature')}
+      uploadLabel={t('common.uploadFileNamed', { tipo: t(`documentType.${doc.type}`) })}
       replaceLabel={t('profile.documents.replaceSignature')}
       uploading={uploading}
     >

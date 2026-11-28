@@ -16,7 +16,7 @@ vi.mock('react-i18next', async (importOriginal) => {
 })
 
 const LIXEIRA = 'common.deleteNamed:operation.documents.type.MANUAL'
-const ENVIAR = 'common.uploadNamed:operation.documents.type.MANUAL'
+const ENVIAR = 'common.uploadFileNamed:operation.documents.type.MANUAL'
 
 const file = {
   id: 3,

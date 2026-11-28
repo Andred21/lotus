@@ -24,7 +24,8 @@ export type AppFileSlotProps<T extends SlotFile> = RemovalProps<T> & {
   onPreview: (file: T) => void
   /** Ausente = sem enviar nem substituir (só leitura). */
   onUpload?: (e: FileUploadHandlerEvent) => void
-  /** Nome acessível e dica do enviar. Default `common.upload`. */
+  /** Nome acessível do enviar. Default `common.uploadFile`, o próprio texto visível. Se a tela
+   * passar o seu (com o tipo), ele COMEÇA pelo texto visível (WCAG 2.5.3): `common.uploadFileNamed`. */
   uploadLabel?: string
   /** Nome acessível e dica do substituir. Default `common.replace`. Onde a tela
    * repete o verbo para vários documentos, o nome leva o tipo (D-23). */
@@ -123,7 +124,7 @@ export function AppFileSlot<T extends SlotFile>({
     body = (
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs" style={{ color: 'var(--text-color-secondary)' }}>{t('common.notLoaded')}</p>
-        {picker(uploadLabel ?? t('common.upload'), true)}
+        {picker(uploadLabel ?? t('common.uploadFile'), true)}
       </div>
     )
   }

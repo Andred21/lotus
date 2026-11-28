@@ -112,7 +112,7 @@ export function QuoteRow({
           file={current}
           onPreview={preview.open}
           onUpload={onUpload}
-          uploadLabel={t('common.uploadNamed', { tipo: documento })}
+          uploadLabel={t('common.uploadFileNamed', { tipo: documento })}
           replaceLabel={t('common.replaceNamed', { tipo: documento })}
           removeLabel={t('common.deleteNamed', { tipo: documento })}
           uploading={uploading}

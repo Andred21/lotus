@@ -46,7 +46,7 @@ export function RedatorSignatureSlot({
       onUnstage={onUnstage}
       onPreview={onPreview}
       onConfirm={canPick ? confirm : undefined}
-      uploadLabel={t('redator.signatureChoose')}
+      uploadLabel={t('common.uploadFileNamed', { tipo: t('documentType.FIRMA') })}
       replaceLabel={t('redator.signatureReplace')}
       uploading={uploading}
       onRemove={mode === 'edit' && doc && onRemoveDoc ? () => onRemoveDoc(doc.id) : undefined}

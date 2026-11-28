@@ -81,7 +81,7 @@ export function EvaluacionesCard({
                     accept="application/pdf"
                     chooseLabel={t('common.uploadFile')}
                     chooseOptions={{ icon: 'upload' }}
-                    accessibleName={t('common.uploadNamed', { tipo })}
+                    accessibleName={t('common.uploadFileNamed', { tipo })}
                     disabled={uploading}
                     onSizeReject={setSizeError}
                     uploadHandler={(e) => send(type, e)}

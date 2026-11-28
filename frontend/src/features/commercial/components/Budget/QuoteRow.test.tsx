@@ -50,7 +50,7 @@ describe('QuoteRow — nome acessível do arquivo', () => {
   it('sem arquivo, o enviar leva o curso da linha', () => {
     montar([])
 
-    expect(screen.getByRole('button', { name: 'common.uploadNamed:quote.documentOf:Alta tensión' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'common.uploadFileNamed:quote.documentOf:Alta tensión' })).toBeTruthy()
   })
 
   it('com arquivo, substituir e excluir levam o curso; a lixeira da cotação segue com o nome simples', () => {

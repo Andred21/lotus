@@ -20,17 +20,17 @@ const arquivo = {
 const nomesDosBotoes = () => screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'))
 
 describe('AppFileSlot — vazio', () => {
-  it('mostra "não carregado" e só o enviar, com o nome common.upload', () => {
+  it('mostra "não carregado" e só o enviar, com o nome do texto visível (common.uploadFile)', () => {
     render(<AppFileSlot file={null} onPreview={() => {}} onUpload={() => {}} />)
 
     expect(screen.getByText('common.notLoaded')).toBeTruthy()
-    expect(nomesDosBotoes()).toEqual(['common.upload'])
+    expect(nomesDosBotoes()).toEqual(['common.uploadFile'])
   })
 
   it('o rótulo da tela vence o padrão', () => {
-    render(<AppFileSlot file={null} onPreview={() => {}} onUpload={() => {}} uploadLabel="Subir CV" />)
+    render(<AppFileSlot file={null} onPreview={() => {}} onUpload={() => {}} uploadLabel="common.uploadFile: CV" />)
 
-    expect(nomesDosBotoes()).toEqual(['Subir CV'])
+    expect(nomesDosBotoes()).toEqual(['common.uploadFile: CV'])
   })
 
   it('sem onUpload não há enviar (só leitura)', () => {
@@ -43,7 +43,7 @@ describe('AppFileSlot — vazio', () => {
   it('vazio mostra Subir arquivo com rótulo e classe do secundário', () => {
     render(<AppFileSlot file={null} onPreview={() => {}} onUpload={() => {}} />)
 
-    const botao = screen.getByRole('button', { name: 'common.upload' })
+    const botao = screen.getByRole('button', { name: 'common.uploadFile' })
     expect(botao.textContent).toContain('common.uploadFile')
     expect(botao.className).toContain('lotus-btn-secondary')
     expect(botao.className).not.toContain('p-button-icon-only')

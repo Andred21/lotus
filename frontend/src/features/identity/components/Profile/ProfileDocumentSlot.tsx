@@ -46,7 +46,7 @@ export function ProfileDocumentSlot({
       file={profileFile(doc)}
       onPreview={onPreview}
       onUpload={doc.self_service ? (e) => onUpload(doc.type, e) : undefined}
-      uploadLabel={t('common.uploadNamed', { tipo })}
+      uploadLabel={t('common.uploadFileNamed', { tipo })}
       replaceLabel={t('common.replaceNamed', { tipo })}
       uploading={uploading}
       onSizeReject={onSizeReject}
