@@ -58,9 +58,15 @@ export function primeIcon(
  *
  * `className` soma à classe do slot (o `animate-spin` do spinner). `px` é o
  * tamanho do ícone no slot (20 por padrão, o `md` do `AppIcon`; 16 no check):
- * o Phosphor não responde a `font-size`.
+ * o Phosphor não responde a `font-size`. `weight` é `regular` (informativo) por
+ * padrão; slot clicável, como o olho do `AppPassword`, passa `bold`.
  */
-export function primeSlotIcon(name: IconName, px = 20, className?: string) {
+export function primeSlotIcon(
+  name: IconName,
+  px = 20,
+  className?: string,
+  weight: AppIconProps['weight'] = 'regular',
+) {
   const Glyph = ICONS[name]
   return (options: { iconProps?: object }) => {
     const props = (options.iconProps ?? {}) as IconProps
@@ -69,6 +75,6 @@ export function primeSlotIcon(name: IconName, px = 20, className?: string) {
     // `aria-hidden` num `role="button"` o tira da árvore de acessibilidade.
     const decorative = props.role === undefined && props['aria-label'] === undefined
     const merged = [props.className, className].filter(Boolean).join(' ') || undefined
-    return <Glyph weight="regular" size={px} aria-hidden={decorative || undefined} {...props} className={merged} />
+    return <Glyph weight={weight} size={px} aria-hidden={decorative || undefined} {...props} className={merged} />
   }
 }

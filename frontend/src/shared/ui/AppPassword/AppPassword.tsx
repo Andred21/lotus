@@ -13,9 +13,9 @@ import { primeSlotIcon, renderIcon, type IconProp } from '../AppIcon'
 // O olho. Função, e não nó: o `iconProps` que o Prime entrega carrega o `role`,
 // o `aria-label`, o `tabIndex` e os handlers do toggle (`togglePt` abaixo), e
 // `primeSlotIcon` os espalha no `svg` que substitui o do Prime. O glifo mede 20px
-// (o default do `primeSlotIcon`); a folga de 6px do alvo é `style` do `pt`.
-const SHOW_ICON = primeSlotIcon('view')
-const HIDE_ICON = primeSlotIcon('viewOff')
+// (o default do `primeSlotIcon`) e sai em bold: é clicável (spec D3, §7.5); a folga de 6px do alvo é `style` do `pt`.
+const SHOW_ICON = primeSlotIcon('view', 20, undefined, 'bold')
+const HIDE_ICON = primeSlotIcon('viewOff', 20, undefined, 'bold')
 
 export interface AppPasswordProps extends PasswordProps {
   /** Ícone à esquerda: `IconName` do registro, ex.: "lock". */

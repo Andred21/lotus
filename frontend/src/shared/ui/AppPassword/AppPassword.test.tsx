@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { AppPassword } from './AppPassword'
+import { AppIcon } from '../AppIcon'
 
 /**
  * A largura deste componente já custou QUATRO achados — C-2 (2026-08-12), UI-01
@@ -212,5 +213,24 @@ describe('AppPassword — ícones internos', () => {
     fireEvent.click(screen.getByRole('button', { name: 'common.showPassword' }))
     expect(input().getAttribute('type')).toBe('text')
     phosphor(screen.getByRole('button', { name: 'common.hidePassword' }))
+  })
+})
+
+describe('AppPassword — o olho é clicável, então sai em bold (spec D3, §7.5)', () => {
+  const caminho = (el: Element | null) => el?.querySelector('path')?.getAttribute('d')
+
+  it('mostrar e ocultar renderizam o glifo bold, não o regular', () => {
+    const bold = (name: 'view' | 'viewOff', weight: 'bold' | 'regular') =>
+      caminho(render(<AppIcon name={name} weight={weight} />).container)
+
+    render(<AppPassword aria-label="senha" />)
+    const mostrar = screen.getByRole('button', { name: 'common.showPassword' })
+    expect(caminho(mostrar)).toBe(bold('view', 'bold'))
+    expect(caminho(mostrar)).not.toBe(bold('view', 'regular'))
+
+    fireEvent.click(mostrar)
+    const ocultar = screen.getByRole('button', { name: 'common.hidePassword' })
+    expect(caminho(ocultar)).toBe(bold('viewOff', 'bold'))
+    expect(caminho(ocultar)).not.toBe(bold('viewOff', 'regular'))
   })
 })

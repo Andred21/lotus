@@ -78,6 +78,16 @@ describe('primeSlotIcon', () => {
     expect(slot()?.getAttribute('width')).toBe('20')
   })
 
+  it('weight explícito vale; sem ele segue regular', () => {
+    const d = (fn: ReturnType<typeof primeSlotIcon>) =>
+      montar(fn({ iconProps: {} })).querySelector('path')?.getAttribute('d')
+    const regular = d(primeSlotIcon('check'))
+    const bold = d(primeSlotIcon('check', 20, undefined, 'bold'))
+
+    expect(bold).not.toBe(regular)
+    expect(d(primeSlotIcon('check', 20, undefined, 'regular'))).toBe(regular)
+  })
+
   it('px explícito vale (o 32 do cabeçalho de diálogo segue em 32)', () => {
     expect(slot(32)?.getAttribute('width')).toBe('32')
   })
