@@ -7,13 +7,14 @@ import { primeSlotIcon, renderIcon } from '../AppIcon'
 import type { IconProp } from '../AppIcon'
 import { mergePt } from '../mergePt'
 
-// Setas de rolagem da régua de abas: o Prime desenha o SVG; o botão é dele.
+// Setas de rolagem da régua de abas: o Prime desenha o SVG; o botão é dele. Clicáveis,
+// então em bold (§7.5).
 // `prevButton`/`nextButton` existem em runtime (`tabview.cjs.js:772,794`) e faltam
 // no `TabViewProps` do pacote; por isso vão num objeto à parte, espalhado, e não
 // como atributo JSX (que o tsc recusaria).
 const SCROLL_ICONS = {
-  prevButton: primeSlotIcon('chevronLeft'),
-  nextButton: primeSlotIcon('chevronRight'),
+  prevButton: primeSlotIcon('chevronLeft', 20, undefined, 'bold'),
+  nextButton: primeSlotIcon('chevronRight', 20, undefined, 'bold'),
 }
 
 export type { TabViewProps as AppTabViewProps } from 'primereact/tabview'

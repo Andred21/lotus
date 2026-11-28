@@ -5,11 +5,12 @@ import { useTranslation } from 'react-i18next'
 import { primeSlotIcon } from '../AppIcon'
 import { mergePt } from '../mergePt'
 
-// Ícones do cabeçalho: o Prime os desenha em SVG próprio; aqui vão no `md` (20px).
+// Ícones do cabeçalho: o Prime os desenha em SVG próprio; aqui vão no `md` (20px)
+// e em bold, porque os três são clicáveis (§7.5: nenhum ícone clicável em regular).
 // Module-level: função estável entre renders.
-const CLOSE_ICON = primeSlotIcon('close')
-const MAXIMIZE_ICON = primeSlotIcon('maximize')
-const MINIMIZE_ICON = primeSlotIcon('minimize')
+const CLOSE_ICON = primeSlotIcon('close', 20, undefined, 'bold')
+const MAXIMIZE_ICON = primeSlotIcon('maximize', 20, undefined, 'bold')
+const MINIMIZE_ICON = primeSlotIcon('minimize', 20, undefined, 'bold')
 
 /** O que TODO diálogo do produto faz, qualquer que seja a casca: devolve o foco
  * ao disparador, nomeia o fechar e o maximizar no idioma da interface e não

@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import i18n from '@shared/config/i18n'
+import { AppIcon } from '../AppIcon'
 import { AppDialog } from './AppDialog'
 
 // O idioma da INTERFACE, nao o do runtime: em jsdom o detector resolve pelo
@@ -60,6 +61,30 @@ describe('AppDialog — ícones internos', () => {
     phosphor(screen.getByRole('button', { name: 'Maximizar diálogo' }))
     fireEvent.click(screen.getByRole('button', { name: 'Maximizar diálogo' }))
     phosphor(screen.getByRole('button', { name: 'Restaurar diálogo' }))
+  })
+})
+
+/** §7.5: o ícone do cabeçalho é clicável, então sai em bold — nunca no regular. */
+describe('AppDialog — peso dos ícones do cabeçalho', () => {
+  const caminho = (el: Element | null) => el?.querySelector('path')?.getAttribute('d')
+  const glifo = (name: 'close' | 'maximize' | 'minimize', weight: 'bold' | 'regular') =>
+    caminho(render(<AppIcon name={name} weight={weight} />).container)
+
+  it('fechar, maximizar e restaurar renderizam o glifo bold', () => {
+    render(<AppDialog size="lg" visible header="Diálogo" onHide={() => {}} />)
+
+    const fechar = screen.getByRole('button', { name: 'Cerrar' })
+    expect(caminho(fechar)).toBe(glifo('close', 'bold'))
+    expect(caminho(fechar)).not.toBe(glifo('close', 'regular'))
+
+    const maximizar = screen.getByRole('button', { name: 'Maximizar diálogo' })
+    expect(caminho(maximizar)).toBe(glifo('maximize', 'bold'))
+    expect(caminho(maximizar)).not.toBe(glifo('maximize', 'regular'))
+
+    fireEvent.click(maximizar)
+    const restaurar = screen.getByRole('button', { name: 'Restaurar diálogo' })
+    expect(caminho(restaurar)).toBe(glifo('minimize', 'bold'))
+    expect(caminho(restaurar)).not.toBe(glifo('minimize', 'regular'))
   })
 })
 

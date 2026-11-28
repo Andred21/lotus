@@ -186,3 +186,22 @@ describe('AppTabView', () => {
     })
   })
 })
+
+describe('AppTabView — peso das setas de rolagem', () => {
+  it('as setas são clicáveis, então renderizam o glifo bold (§7.5), não o regular', () => {
+    const { container } = render(
+      <AppTabView scrollable>
+        <AppTabPanel header="Um">a</AppTabPanel>
+        <AppTabPanel header="Dois">b</AppTabPanel>
+      </AppTabView>,
+    )
+
+    const caminho = (el: Element | null) => el?.querySelector('path')?.getAttribute('d')
+    const glifo = (name: 'chevronLeft' | 'chevronRight', weight: 'bold' | 'regular') =>
+      caminho(render(<AppIcon name={name} weight={weight} />).container)
+    const direita = container.querySelector('.p-tabview-nav-next')
+    expect(direita).not.toBeNull()
+    expect(caminho(direita)).toBe(glifo('chevronRight', 'bold'))
+    expect(caminho(direita)).not.toBe(glifo('chevronRight', 'regular'))
+  })
+})
