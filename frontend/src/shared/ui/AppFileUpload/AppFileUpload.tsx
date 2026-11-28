@@ -156,14 +156,15 @@ export function AppFileUpload({
 
   // Sem rótulo o `soIcone` já entrega `chooseOptions` convertido. Com rótulo o enviar tem
   // nome e veste o `secondary` (§6.7); o que o chamador passou segue, e o `icon` vira a
-  // forma do Prime. O só-ícone não vai por aqui: fica na tinta de ação.
+  // forma do Prime. O só-ícone não vai por aqui: fica na tinta de ação. `whitespace-nowrap`: o
+  // rótulo é uma ação curta e não quebra em "Subir / archivo"; o PAI é quem cede (flex-wrap).
   const comRotulo = soIcone
     ? null
     : {
         chooseOptions: {
           ...props.chooseOptions,
           icon: primeIcon(props.chooseOptions?.icon, undefined, { weight: 'bold' }),
-          className: [appButtonStyles.secondary, props.chooseOptions?.className].filter(Boolean).join(' '),
+          className: [appButtonStyles.secondary, 'whitespace-nowrap', props.chooseOptions?.className].filter(Boolean).join(' '),
         },
       }
 

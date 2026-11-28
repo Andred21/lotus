@@ -122,7 +122,7 @@ export function AppFileSlot<T extends SlotFile>({
     )
   } else {
     body = (
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs" style={{ color: 'var(--text-color-secondary)' }}>{t('common.notLoaded')}</p>
         {picker(uploadLabel ?? t('common.uploadFile'), true)}
       </div>

@@ -205,4 +205,13 @@ describe('AppFileUpload — dica do disparador só-ícone', () => {
     rerender(<AppFileUpload chooseLabel="" />)
     expect(container.querySelector('.p-fileupload-choose')?.className).not.toContain('lotus-btn-secondary')
   })
+
+  /** UI-01 da passada da Task 9: o rótulo "Subir archivo" quebrava em duas linhas ("Subir /
+   * archivo", 127x66) quando o pai apertava. O rótulo do enviar é uma palavra de ação, não
+   * texto corrido: não quebra, e é o PAI que cede (descendo o botão para a linha de baixo). */
+  it('o escolher com rótulo não quebra o rótulo em duas linhas', () => {
+    const { container } = render(<AppFileUpload chooseLabel="Subir archivo" />)
+
+    expect(container.querySelector('.p-fileupload-choose')?.className).toContain('whitespace-nowrap')
+  })
 })

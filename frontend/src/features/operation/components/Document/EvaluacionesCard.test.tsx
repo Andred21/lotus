@@ -101,6 +101,15 @@ describe('EvaluacionesCard', () => {
     for (const b of botoes) expect(b.className).toContain('lotus-btn-secondary')
   })
 
+  /** UI-01 da passada da Task 9: a 390 o cabeçalho do slot (tag e "Subir archivo") não cabia em
+   * linha única e o botão saía do cartão. Em jsdom não há layout; guarda-se a classe. */
+  it('o cabeçalho de cada slot quebra linha, e o enviar fica dentro do cartão', () => {
+    montar()
+
+    const botoes = screen.getAllByText(esCL.common.uploadFile).map((el) => el.closest('[role="button"]')!)
+    for (const b of botoes) expect(b.closest('header')!.className.split(/\s+/)).toContain('flex-wrap')
+  })
+
   it('a lixeira só aparece onde canRemove', () => {
     montar({
       byType: { ...vazio, EVALUACION_ALUNO: [doc(4, 'EVALUACION_ALUNO', 'alu-a.pdf')], EVALUACION_CLIENTE: [doc(3, 'EVALUACION_CLIENTE', 'cli.pdf')] },

@@ -48,6 +48,14 @@ describe('AppFileSlot — vazio', () => {
     expect(botao.className).toContain('lotus-btn-secondary')
     expect(botao.className).not.toContain('p-button-icon-only')
   })
+
+  /** UI-01 da passada da Task 9: o rótulo não quebra de linha, então a linha do slot vazio é
+   * quem cede, descendo o botão quando o "não carregado" e ele não cabem lado a lado. */
+  it('vazio, a linha do enviar quebra em vez de empurrar o botão para fora do cartão', () => {
+    render(<AppFileSlot file={null} onPreview={() => {}} onUpload={() => {}} />)
+
+    expect(screen.getByText('common.notLoaded').parentElement!.className).toContain('flex-wrap')
+  })
 })
 
 describe('AppFileSlot — com arquivo', () => {

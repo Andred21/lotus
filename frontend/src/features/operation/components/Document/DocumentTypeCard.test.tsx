@@ -119,3 +119,15 @@ describe('DocumentTypeCard — ações da linha e enviar do cartão', () => {
     expect(screen.queryByText('operation.documents.uploadHint')).toBeNull()
   })
 })
+
+/** UI-01 da passada da Task 9: a 390 o cabeçalho (título, selo e "Subir archivo") não cabia em
+ * linha única, e o botão saía do cartão (termo x=418 contra 325 do cabeçalho). Em jsdom não há
+ * layout; o que se guarda é a classe que deixa o cabeçalho descer o botão. */
+describe('DocumentTypeCard — cabeçalho a 390', () => {
+  it('o cabeçalho quebra linha e o enviar fica dentro do cartão', () => {
+    montar(() => {})
+
+    const header = screen.getByRole('button', { name: ENVIAR }).closest('header')!
+    expect(header.className.split(/\s+/)).toContain('flex-wrap')
+  })
+})
