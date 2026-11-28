@@ -15,8 +15,10 @@ type Mode = 'active' | 'archived'
 export function ArchiveSwitch({ value, onChange }: { value: Mode; onChange: (mode: Mode) => void }) {
   const { t } = useTranslation()
 
+  // `max-w-full flex-wrap`: com o ícone os dois botões somam 262px e a 390 o pai dá 229. Sem
+  // isto o grupo não encolhe nem quebra e, num pai `justify-end`, vaza para a ESQUERDA.
   return (
-    <div className="inline-flex gap-1" role="group" aria-label={t('archive.groupLabel')}>
+    <div className="inline-flex max-w-full flex-wrap gap-1" role="group" aria-label={t('archive.groupLabel')}>
       {/* Selecionado é o secundário, com o ícone em fill; o outro é o terciário
         * (`text`), com o ícone em bold. Sem papel o lado corrente caía no
         * `.p-button` preenchido do Lara e disputava com a CTA da mesma barra

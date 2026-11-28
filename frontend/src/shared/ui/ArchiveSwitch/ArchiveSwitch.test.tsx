@@ -92,4 +92,17 @@ describe('ArchiveSwitch', () => {
     expect(ativos().getAttribute('aria-pressed')).toBe('false')
     expect(arquivados().getAttribute('aria-pressed')).toBe('true')
   })
+
+  /** UI-02 da passada da Task 9: com o ícone os dois botões somam 262px (Activos 116, Archivados
+   * 142) e o espaço do slot `end` da toolbar, a 390, é 229. O grupo não quebrava nem encolhia e,
+   * num contêiner `justify-end`, vazava 17px para a ESQUERDA, cortando a borda do primeiro botão.
+   * Em jsdom não há layout; o que se guarda é a classe que o prende ao espaço do pai e o deixa
+   * quebrar linha. */
+  it('o grupo respeita a largura do pai e quebra linha em vez de vazar', () => {
+    render(<ArchiveSwitch value="active" onChange={() => {}} />)
+
+    const classes = screen.getByRole('group').className.split(/\s+/)
+    expect(classes).toContain('flex-wrap')
+    expect(classes).toContain('max-w-full')
+  })
 })
