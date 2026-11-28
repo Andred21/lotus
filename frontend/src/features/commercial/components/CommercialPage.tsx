@@ -35,7 +35,7 @@ export function CommercialPage() {
   return (
     <ModulePage title={t('module.comercial.title')} description={t('module.comercial.description')}>
       <AppCard>
-        <ModuleTabs activeIndex={index} onTabChange={(e) => setTab(e.index)}>
+        <ModuleTabs scrollable activeIndex={index} onTabChange={(e) => setTab(e.index)}>
           <ModuleTab header={t('budget.tab')} icon="document">
             <BudgetsTable
               budgets={fonteOrcamentos.items}
