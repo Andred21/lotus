@@ -64,10 +64,11 @@ export function AppSelectableCard({
           disabled={disabled}
           onClick={onToggle}
           /* `text` tira fundo e borda pelo tema; o hover do `.p-button-text` e
-           * a tinta de marca dele saem por classe — quem pinta hover e estado é
+           * a tinta de marca dele saem por classe (a tinta é a do terciário, `--text-color`,
+           * que já era a que este botão pedia) — quem pinta hover e estado é
            * o `<div>` externo, que já sabe o `selected`. O padding do `.p-button`
            * FICA: é a geometria medida do alvo (442px em 468px de card). */
-          className="flex min-w-0 flex-1 items-center gap-3 bg-transparent! text-left text-[var(--text-color)] hover:bg-transparent! hover:text-[var(--text-color)] disabled:opacity-60"
+          className="flex min-w-0 flex-1 items-center gap-3 bg-transparent! text-left hover:bg-transparent! disabled:opacity-60"
         >
           {children}
         </AppButton>

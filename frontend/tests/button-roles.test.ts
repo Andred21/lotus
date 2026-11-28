@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 /**
@@ -220,6 +220,54 @@ describe('terciário (§6.1)', () => {
     const regra = blocos.find((b) => /:not\(\s*\.p-button-danger/.test(b.seletor) && b.seletor.includes('.p-button-text'))
     expect(regra?.seletor).toContain('.p-button-danger')
     expect(regra?.corpo).toContain('var(--btn-tertiary-ink)')
+  })
+})
+
+/**
+ * A folha de marca é SEM layer e as utilities do Tailwind ficam em `@layer utilities`:
+ * a regra do terciário vence qualquer `text-[...]` sem `!` num botão `text` (o jsdom
+ * não resolve a cascata, então a guarda é por leitura). Quem quer tinta própria usa
+ * as variáveis do terciário, que o elemento pode sobrescrever.
+ */
+describe('terciário: tinta sobrescrevível por elemento', () => {
+  const regraDaCor = (estado: 'repouso' | 'hover') =>
+    blocos.find(
+      (b) =>
+        /:not\(\s*\.p-button-danger/.test(b.seletor) &&
+        (estado === 'hover' ? b.seletor.includes(':hover') : !b.seletor.includes(':hover') && !b.seletor.includes(':active')),
+    )
+
+  it('o repouso lê --btn-tertiary-ink e o hover lê --btn-tertiary-ink-hover com queda para a do repouso', () => {
+    expect(regraDaCor('repouso')?.corpo).toMatch(/color:\s*var\(--btn-tertiary-ink\)/)
+    expect(regraDaCor('hover')?.corpo).toMatch(
+      /color:\s*var\(--btn-tertiary-ink-hover,\s*var\(--btn-tertiary-ink\)\)/,
+    )
+  })
+
+  it('a variável de hover não é declarada na raiz: um default lá congelaria a do repouso', () => {
+    expect(blocos.some((b) => /^\s*--btn-tertiary-ink-hover:/m.test(b.corpo))).toBe(false)
+  })
+
+  const arquivos = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? arquivos(resolve(dir, e.name)) : /\.tsx$/.test(e.name) && !/\.test\./.test(e.name) ? [resolve(dir, e.name)] : [],
+    )
+
+  it('nenhum AppButton `text` pinta a cor por utility sem `!` — ela perde para a regra do papel', () => {
+    const culpados: string[] = []
+    for (const arq of arquivos(resolve(root, 'src'))) {
+      const src = readFileSync(arq, 'utf8')
+      for (const m of src.matchAll(/<AppButton\b([\s\S]*?)\/?>(?=\s*[<{\n]|$)/g)) {
+        const el = m[1]
+        if (!/(^|\s)text(\s|$)/.test(el)) continue
+        const cn = el.match(/className=(?:"([^"]*)"|\{([^}]*)\})/)
+        const classes = (cn?.[1] ?? cn?.[2] ?? '').split(/\s+/)
+        // `text-left` etc. são alinhamento/tamanho, não cor: só `text-[...]` e `text-(...)`.
+        const cor = classes.filter((c) => /^(?:[a-z-]+:)*text-[[(]/.test(c) && !c.endsWith('!') && !/text-\[(?:length|size)/.test(c))
+        if (cor.length) culpados.push(`${arq.replace(root + '/', '')}: ${cor.join(' ')}`)
+      }
+    }
+    expect(culpados).toEqual([])
   })
 })
 

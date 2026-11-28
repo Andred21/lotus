@@ -53,7 +53,7 @@ export function EmissionPanel() {
               * como o do `DetailHeader`. Limpa a MESMA `turmaId` do combo, então
               * o período escolhido não é tocado. */}
             <AppButton
-              className="text-[var(--text-color-secondary)] hover:text-[var(--text-color)]"
+              className="[--btn-tertiary-ink:var(--text-color-secondary)] [--btn-tertiary-ink-hover:var(--text-color)]"
               text
               icon="arrowLeft"
               label={t('certificate.backToTurmas')}

@@ -281,6 +281,10 @@ html:not(.dark) {
  * substituí-lo, e `:focus-visible` mantém a regra no teclado (clique de mouse
  * não acende).
  *
+ * Exceção desde o bloco 68: nos botões de papel (`.lotus-btn-*`, abaixo) o
+ * `box-shadow` do papel SUBSTITUI o anel do Lara, que também é `box-shadow`. Neles
+ * o foco visível é só este outline.
+ *
  * `:root ` na frente é especificidade, não escopo: o Lara zera o outline em 79
  * regras da forma `.p-button:focus { outline: 0 none }` (0,2,0), e `*:focus-
  * visible` (0,1,0) perderia. Com 0,2,0 empatamos e a ordem de origem decide —
@@ -539,7 +543,13 @@ html.dark
 
 /* Terciário: o `text` SEM severidade. Quem tem severidade (o perigo, acima) segue o
  * tom dela. O `link` só entra pelo escopo navy, onde o Lara o pintava de marca sobre
- * navy; fora dele o `link` segue como o tema o dá. */
+ * navy; fora dele o `link` segue como o tema o dá.
+ *
+ * Esta folha é SEM layer e as utilities do Tailwind vivem em `@layer utilities`: a
+ * regra vence qualquer `text-[...]` sem `!` no botão. Por isso a tinta é variável, e
+ * quem quer uma tinta própria (o "Voltar": atenuada, subindo no hover) a declara por
+ * `className` — `[--btn-tertiary-ink:...]` e, se o hover muda, `[--btn-tertiary-ink-hover:...]`.
+ * Sem a variável de hover, o hover mantém a tinta do repouso. */
 .p-button.p-button-text:not(
     .p-button-danger,
     .p-button-warning,
@@ -574,5 +584,5 @@ html.dark
 :is(.lotus-dialog .p-dialog-header, .lotus-dialog .p-dialog-footer, .lotus-navy) .p-button.p-button-link:not(:disabled):hover,
 :is(.lotus-dialog .p-dialog-header, .lotus-dialog .p-dialog-footer, .lotus-navy) .p-button.p-button-link:not(:disabled):active {
   background: var(--btn-tertiary-bg-hover);
-  color: var(--btn-tertiary-ink);
+  color: var(--btn-tertiary-ink-hover, var(--btn-tertiary-ink));
 }

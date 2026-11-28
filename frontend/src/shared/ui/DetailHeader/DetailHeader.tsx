@@ -42,10 +42,12 @@ export function DetailHeader({ back, title, titleHidden, subtitle, tags, actions
       {/* Ação terciária, não de marca: este botão ANTECEDE a ação primária da
         * página, e vestir a mesma marca dizia que sair e agir pesam igual
         * (achado B2 do audit de 2026-08-26). `text` do tema, com a tinta
-        * secundária subindo para a do corpo no hover. */}
+        * secundária subindo para a do corpo no hover. A tinta é por variável do
+        * terciário (`brand-theme.css`), e não por `text-[...]`: a regra do papel é sem
+        * layer e vence utility de cor. */}
       {back && (
         <AppButton
-          className="w-fit text-[var(--text-color-secondary)] hover:text-[var(--text-color)]"
+          className="w-fit [--btn-tertiary-ink:var(--text-color-secondary)] [--btn-tertiary-ink-hover:var(--text-color)]"
           text
           icon="arrowLeft"
           label={back.label}

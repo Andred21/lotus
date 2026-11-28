@@ -17,7 +17,9 @@ describe('AppSelectableCard', () => {
     const alvo = screen.getByRole('button', { pressed: true })
     expect(alvo.className).toContain('p-button-text')
     expect(alvo.className).toContain('bg-transparent!')
-    expect(alvo.className).toContain('text-[var(--text-color)]')
+    // A tinta é a do terciário (`--text-color`, `brand-theme.css`): a regra do papel é
+    // sem layer e vence `text-[...]`, então utility de cor aqui seria letra morta.
+    expect(alvo.className).not.toMatch(/(^|\s)(hover:)?text-\[/)
   })
 
   it('sem `onToggle` é leitura: nenhum botão', () => {
