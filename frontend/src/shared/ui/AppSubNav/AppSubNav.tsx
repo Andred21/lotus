@@ -42,7 +42,7 @@ export function AppSubNav({ items, activeKey, onSelect, ariaLabel }: AppSubNavPr
                 iconWeight={active ? 'fill' : 'bold'}
                 aria-current={active ? 'page' : undefined}
                 onClick={() => onSelect(item.key)}
-                className="w-full justify-start text-left text-[var(--text-color)]!"
+                className="w-full justify-start text-left"
                 style={{
                   // Borda de 2px nos DOIS estados (transparente no inativo): o
                   // item atual não desloca a lista. O tinte sozinho não chega a

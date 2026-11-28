@@ -427,13 +427,20 @@ describe('regras à mão do diálogo', () => {
  * topo (idioma) lê a mesma variável, em vez de repetir o número.
  */
 describe('geometria do só-ícone (§6.1, §7.4)', () => {
-  const regra = blocos.find((b) => b.seletor === '.p-button.p-button-icon-only:not(.p-button-sm, .p-button-lg)')
+  const regra = blocos.find((b) => b.seletor.startsWith('.p-button.p-button-icon-only:not('))
 
   it('declara largura e altura pela mesma variável e zera o padding', () => {
     expect(regra).toBeDefined()
     expect(regra!.corpo).toMatch(/width:\s*var\(--btn-icon-size\)/)
     expect(regra!.corpo).toMatch(/height:\s*var\(--btn-icon-size\)/)
     expect(regra!.corpo).toMatch(/padding:\s*0\s*;/)
+  })
+
+  it('exclui sm e lg (escala do tema) e o gatilho do calendário, que segue a altura do input', () => {
+    expect(regra).toBeDefined()
+    expect(regra!.seletor).toContain('.p-button-sm')
+    expect(regra!.seletor).toContain('.p-button-lg')
+    expect(regra!.seletor).toContain('.p-datepicker-trigger')
   })
 
   it('a variável é declarada na raiz', () => {

@@ -623,8 +623,10 @@ html.dark
 
 /* Geometria do só-ícone (§6.1, §7.4): QUADRADO. O Prime fixa só a largura (`3rem`) e deixa
  * a altura vir do padding vertical, o que dava 48x46. Sem layer, vence o `.p-button-icon-only`
- * do Lara; `sm` e `lg` ficam com a escala do tema. */
-.p-button.p-button-icon-only:not(.p-button-sm, .p-button-lg) {
+ * do Lara; `sm` e `lg` ficam com a escala do tema. O gatilho do `AppDatePicker`
+ * (`.p-datepicker-trigger`) também sai: ele é parte do campo e segue a altura do
+ * input, e o 48x48 o esticava. */
+.p-button.p-button-icon-only:not(.p-button-sm, .p-button-lg, .p-datepicker-trigger) {
   width: var(--btn-icon-size);
   height: var(--btn-icon-size);
   padding: 0;
