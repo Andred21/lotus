@@ -179,6 +179,11 @@
    * reprova 4,5:1 sobre o hover no claro (4,34:1, medido no `ArchiveSwitch`). */
   --btn-tertiary-ink: var(--text-color);
   --btn-tertiary-bg-hover: var(--surface-hover);
+
+  /* Tinta de ação (bloco 68, §6.3): a cor do botão só-ícone sem severidade, o que
+   * marca "isto é clicável". Escuro quase branco; o claro redeclara em
+   * `html:not(.dark)` com o `--brand-ink` (o celeste puro mede 2,77:1 sobre o card). */
+  --action-ink: rgba(255, 255, 255, 0.92);
 }
 
 /* Fundo claro = humo (spec §4). A var é consumida pelo shell (AppLayout);
@@ -188,6 +193,7 @@
  * traço vale por especificidade, não por ordem. */
 html:not(.dark) {
   --surface-ground: #f1f5f9;
+  --action-ink: #186b94;
 
   /* Xadrez da assinatura no claro: o par de superfícies de hoje. */
   --signature-bg-a: var(--surface-border);
@@ -585,4 +591,47 @@ html.dark
 :is(.lotus-dialog .p-dialog-header, .lotus-dialog .p-dialog-footer, .lotus-navy) .p-button.p-button-link:not(:disabled):active {
   background: var(--btn-tertiary-bg-hover);
   color: var(--btn-tertiary-ink-hover, var(--btn-tertiary-ink));
+}
+
+/* Tinta de ação (§6.3): TODO só-ícone `text` sem severidade pinta na tinta de ação,
+ * numa regra só — o `AppButton` já emite `p-button-icon-only`, então nenhum botão
+ * leva cor própria. Fica DEPOIS do terciário e o vence por especificidade (o
+ * `:not()` do escopo conta como a do seu seletor mais forte), também no hover e no
+ * active, onde o terciário relê a própria variável.
+ *
+ * Fora dela ficam o perigo (e as demais severidades), que seguem o tom delas, e as
+ * superfícies navy (sidebar, topo, cabeçalho e rodapé do diálogo), onde o só-ícone
+ * é branco pelo mecanismo do terciário (`--btn-tertiary-ink` do escopo): a tinta
+ * escura do claro sobre o navy não se leria. */
+.p-button.p-button-text.p-button-icon-only:not(
+    .p-button-danger,
+    .p-button-warning,
+    .p-button-success,
+    .p-button-info,
+    .p-button-help,
+    .p-button-secondary,
+    .p-button-contrast
+  ):not(.lotus-dialog .p-dialog-header *, .lotus-dialog .p-dialog-footer *, .lotus-navy *) {
+  color: var(--action-ink);
+}
+
+.p-button.p-button-text.p-button-icon-only:not(
+    .p-button-danger,
+    .p-button-warning,
+    .p-button-success,
+    .p-button-info,
+    .p-button-help,
+    .p-button-secondary,
+    .p-button-contrast
+  ):not(.lotus-dialog .p-dialog-header *, .lotus-dialog .p-dialog-footer *, .lotus-navy *):not(:disabled):hover,
+.p-button.p-button-text.p-button-icon-only:not(
+    .p-button-danger,
+    .p-button-warning,
+    .p-button-success,
+    .p-button-info,
+    .p-button-help,
+    .p-button-secondary,
+    .p-button-contrast
+  ):not(.lotus-dialog .p-dialog-header *, .lotus-dialog .p-dialog-footer *, .lotus-navy *):not(:disabled):active {
+  color: var(--action-ink);
 }

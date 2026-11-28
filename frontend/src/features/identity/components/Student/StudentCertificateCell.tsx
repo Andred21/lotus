@@ -61,6 +61,7 @@ export function StudentCertificateCell({ turma }: { turma: StudentTurmaData }) {
           icon="filePdf"
           text
           aria-label={t('certificate.downloadPdf')}
+          tooltip={t('certificate.downloadPdf')}
           loading={pdf.pending}
           onClick={() => pdf.open(certificate.id)}
         />

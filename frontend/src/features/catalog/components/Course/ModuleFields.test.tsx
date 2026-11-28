@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { CourseModuleData } from '@shared/types/generated'
 import { ModuleFields } from './ModuleFields'
 
@@ -96,5 +96,33 @@ describe('ModuleFields — foco ao reordenar', () => {
 
     expect(nomes()).toEqual(['A'])
     expect(document.activeElement).toBe(document.querySelector('[data-move-index="0"][data-move="remove"]'))
+  })
+})
+
+/** A dica do Prime abre no `mouseEnter` do botão; o texto é o do próprio rótulo. */
+const dicaAoPassar = async (botao: HTMLElement) => {
+  fireEvent.mouseEnter(botao)
+  return waitFor(() => {
+    const el = document.querySelector<HTMLElement>('.p-tooltip')
+    expect(el).not.toBeNull()
+    return el!
+  })
+}
+
+describe('ModuleCard — excluir (bloco 68, §6.3)', () => {
+  it('excluir módulo tem p-button-danger e o mover não', () => {
+    render(<Harness nomes={['A', 'B']} />)
+
+    expect(screen.getAllByRole('button', { name: 'courseModule.remove' })[0].className).toContain('p-button-danger')
+    expect(screen.getAllByRole('button', { name: 'courseModule.moveUp' })[0].className).not.toContain('p-button-danger')
+  })
+
+  it('a dica do excluir é o próprio rótulo e abre à esquerda', async () => {
+    render(<Harness nomes={['A', 'B']} />)
+
+    const dica = await dicaAoPassar(screen.getAllByRole('button', { name: 'courseModule.remove' })[0])
+
+    expect(dica.textContent).toBe('courseModule.remove')
+    expect(dica.className).toContain('p-tooltip-left')
   })
 })

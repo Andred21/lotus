@@ -16,6 +16,10 @@ const UPLOAD_ICON_OPTIONS = {
   className: 'p-button-text',
 }
 
+/** O modo básico do Prime NÃO emite `p-button-icon-only` (só o avançado emite): sem ele o
+ * disparador não cai na regra da tinta de ação nem ganha a geometria quadrada. */
+const SO_ICONE = 'p-button-icon-only'
+
 export type { FileUploadHandlerEvent } from 'primereact/fileupload'
 export type { FileUploadProps as AppFileUploadProps } from 'primereact/fileupload'
 
@@ -144,7 +148,7 @@ export function AppFileUpload({
         chooseOptions: {
           ...props.chooseOptions,
           icon: primeIcon(props.chooseOptions?.icon ?? UPLOAD_ICON_OPTIONS.icon, undefined, { weight: 'bold', size: 'action' }),
-          className: props.chooseOptions?.className ?? UPLOAD_ICON_OPTIONS.className,
+          className: `${props.chooseOptions?.className ?? UPLOAD_ICON_OPTIONS.className} ${SO_ICONE}`,
           iconOnly: true,
         },
       }

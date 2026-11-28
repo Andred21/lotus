@@ -99,10 +99,10 @@ export function QuoteRow({
 
       <div className="flex items-center gap-1">
         {(quote.status !== 'approved' || canManageApproved) && onEdit && (
-          <AppButton icon="edit" text aria-label={t('common.edit')} onClick={onEdit} />
+          <AppButton icon="edit" text aria-label={t('common.edit')} tooltip={t('common.edit')} tooltipOptions={{ position: 'left' }} onClick={onEdit} />
         )}
         {quote.status !== 'approved' && onRemove && (
-          <AppButton icon="delete" text severity="danger" aria-label={t('common.delete')} onClick={onRemove} />
+          <AppButton icon="delete" text severity="danger" aria-label={t('common.delete')} tooltip={t('common.delete')} tooltipOptions={{ position: 'left' }} onClick={onRemove} />
         )}
       </div>
 

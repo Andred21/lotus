@@ -29,27 +29,35 @@ const acao = (label: string, over: Partial<RowAction> = {}): RowAction => ({
 })
 
 describe('RowActions', () => {
-  /** B-2 (D7): a ação comum da linha é `text plain` (neutra). O `.p-button-text`
-   * sem papel pintava de celeste uma coluna inteira de ícones. A destrutiva
-   * segue `danger`, que é o sinal. */
-  it('ação comum de linha não usa celeste: é `text plain`, sem severity', () => {
-    render(<RowActions collapsed={false} actions={[acao('Ver'), acao('Quitar', { severity: 'danger' })]} />)
+  /** Bloco 68, §6.3: a ação de linha deixa de ser neutra. Sem `plain` e sem severidade,
+   * o botão cai na regra da tinta de ação (`brand-theme.css`); a destrutiva segue
+   * `danger`, que é o sinal. */
+  it('ação comum sem p-button-plain e com p-button-icon-only', () => {
+    render(<RowActions collapsed={false} actions={[acao('Ver')]} />)
 
     const ver = screen.getByRole('button', { name: 'Ver' })
     expect(ver.className).toContain('p-button-text')
-    expect(ver.className).toContain('p-button-plain')
+    expect(ver.className).toContain('p-button-icon-only')
+    expect(ver.className).not.toContain('p-button-plain')
     expect(ver.className).not.toMatch(/p-button-(danger|secondary|info|success|warning|help|contrast)/)
+  })
+
+  /** Review Focus 4: o `more` é o único controle da linha a 390px. */
+  it('gatilho more sem p-button-plain', () => {
+    render(<RowActions collapsed actions={[acao('Reenviar'), acao('Ver')]} />)
+
+    const gatilho = screen.getByRole('button', { name: 'common.moreActions' })
+    expect(gatilho.className).toContain('p-button-text')
+    expect(gatilho.className).toContain('p-button-icon-only')
+    expect(gatilho.className).not.toContain('p-button-plain')
+  })
+
+  it('ação destrutiva segue p-button-danger', () => {
+    render(<RowActions collapsed={false} actions={[acao('Quitar', { severity: 'danger' })]} />)
 
     const quitar = screen.getByRole('button', { name: 'Quitar' })
     expect(quitar.className).toContain('p-button-danger')
     expect(quitar.className).not.toContain('p-button-plain')
-  })
-
-  it('o gatilho do menu colapsado também é `text plain`', () => {
-    render(<RowActions collapsed actions={[acao('Reenviar'), acao('Ver')]} />)
-
-    const gatilho = screen.getByRole('button', { name: 'common.moreActions' })
-    expect(gatilho.className).toContain('p-button-plain')
   })
 
   it('botão só-ícone mantém o nome acessível após a troca', () => {

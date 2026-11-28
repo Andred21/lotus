@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { RedatorData } from '@shared/types/generated'
 import { RedatorCard } from './RedatorCard'
 
@@ -31,5 +31,26 @@ describe('RedatorCard — célula de identidade e controle interativo', () => {
     render(<RedatorCard redator={REDATOR} />)
 
     expect(screen.getByRole('group', { name: 'Ana Silva' }).tabIndex).toBe(0)
+  })
+})
+
+/** A dica do Prime abre no `mouseEnter` do botão; o texto é o do próprio rótulo. */
+const dicaAoPassar = async (botao: HTMLElement) => {
+  fireEvent.mouseEnter(botao)
+  return waitFor(() => {
+    const el = document.querySelector<HTMLElement>('.p-tooltip')
+    expect(el).not.toBeNull()
+    return el!
+  })
+}
+
+describe('RedatorCard — dica do ver (bloco 68, §6.3)', () => {
+  it('o ver mostra o próprio rótulo como dica, à esquerda', async () => {
+    render(<RedatorCard redator={REDATOR} onView={() => {}} />)
+
+    const dica = await dicaAoPassar(screen.getByRole('button', { name: 'common.view' }))
+
+    expect(dica.textContent).toBe('common.view')
+    expect(dica.className).toContain('p-tooltip-left')
   })
 })

@@ -131,6 +131,16 @@ describe('AppFileUpload — convenção do só-ícone', () => {
     expect(botao.querySelector('svg')?.innerHTML).toBe(desenho('upload'))
   })
 
+  /** Bloco 68, §6.3: sem cor própria — `text` + `icon-only` sem severidade é o que a
+   * regra da tinta de ação do tema pinta. */
+  it('o só-ícone cai na regra da tinta de ação: text, icon-only, sem severidade nem plain', () => {
+    render(<AppFileUpload accessibleName="Subir currículum" />)
+
+    const classes = screen.getByRole('button', { name: 'Subir currículum' }).className
+    expect(classes).toContain('p-button-icon-only')
+    expect(classes).not.toMatch(/p-button-(plain|danger|secondary|info|success|warning|help|contrast)/)
+  })
+
   it('o chooseOptions do chamador vence o default, campo a campo', () => {
     render(<AppFileUpload accessibleName="Subir" chooseOptions={{ icon: 'file', className: 'marcador' }} />)
 

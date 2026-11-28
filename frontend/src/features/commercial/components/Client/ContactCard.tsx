@@ -48,13 +48,15 @@ export function ContactCard({
           </label>
 
           {!readOnly && (
-            <span title={isLast ? t('client.lastContactHint') : t('client.removeContact')}>
+            <span title={isLast ? t('client.lastContactHint') : undefined}>
               <AppButton
                 icon="delete"
                 text
                 severity="danger"
                 disabled={isLast}
                 aria-label={t('client.removeContact')}
+                tooltip={isLast ? undefined : t('client.removeContact')}
+                tooltipOptions={{ position: 'left' }}
                 onClick={onRemove}
               />
             </span>

@@ -271,6 +271,57 @@ describe('terciário: tinta sobrescrevível por elemento', () => {
   })
 })
 
+/**
+ * Tinta de ação (§6.3): o só-ícone sem severidade, fora do escopo navy, lê `--action-ink`.
+ * Duas variáveis por tema (escuro `rgba(255,255,255,.92)`, claro `#186b94`); a regra é UMA,
+ * pelo `.p-button-icon-only` que o `AppButton` já emite — nenhum botão leva cor própria.
+ */
+describe('tinta de ação (§6.3)', () => {
+  const SEVERIDADES = ['danger', 'warning', 'success', 'info', 'help', 'secondary', 'contrast']
+  const regras = blocos.filter(
+    (b) => b.seletor.includes('.p-button-icon-only') && /color:\s*var\(--action-ink\)/.test(b.corpo),
+  )
+
+  it('os valores do contrato: escuro quase branco, claro --brand-ink', () => {
+    expect(valor(ESCURO, '--action-ink')).toBe('rgba(255, 255, 255, 0.92)')
+    expect(valor(CLARO, '--action-ink')).toBe('#186b94')
+  })
+
+  it.each([
+    ['claro', CLARO, temaClaro, '#f1f5f9'],
+    ['escuro', ESCURO, temaEscuro, '#0b1220'],
+  ])('--action-ink ≥ 3:1 sobre --surface-card e --surface-hover no %s (também sobre o fundo)', (_n, seletor, css, ground) => {
+    const tinta = cor(valor(seletor, '--action-ink'))
+    const hover = cor(tema(css, '--surface-hover'))
+
+    for (const base of [cor(tema(css, '--surface-card')), cor(ground)]) {
+      const card = compor(hover, base)
+      expect(contraste(compor(tinta, base), base)).toBeGreaterThanOrEqual(3)
+      expect(contraste(compor(tinta, card), card)).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it('a regra da tinta exclui severidade e o escopo navy', () => {
+    expect(regras.length).toBeGreaterThanOrEqual(2) // repouso e hover/active
+    for (const r of regras) {
+      expect(r.seletor).toContain('.p-button-text')
+      for (const sev of SEVERIDADES) expect(r.seletor).toContain(`.p-button-${sev}`)
+      for (const escopo of ESCOPO_NAVY.split(', ')) expect(r.seletor).toContain(`${escopo} *`)
+    }
+    expect(regras.some((r) => r.seletor.includes(':hover'))).toBe(true)
+  })
+
+  it('a regra do só-ícone vem DEPOIS da do terciário (e a vence por especificidade)', () => {
+    const terciario = blocos.find(
+      (b) => /:not\(\s*\.p-button-danger/.test(b.seletor) && !b.seletor.includes(':hover') && b.corpo.includes('--btn-tertiary-ink'),
+    )
+    expect(terciario).toBeDefined()
+    const repouso = regras.find((r) => !r.seletor.includes(':hover'))
+    expect(repouso).toBeDefined()
+    expect(blocos.indexOf(repouso!)).toBeGreaterThan(blocos.indexOf(terciario!))
+  })
+})
+
 describe('foco (Review Focus 3)', () => {
   it('o foco lê --focus-stroke e nenhuma regra de botão o troca por cor literal', () => {
     const global = blocos.find((b) => b.seletor === ':root :focus-visible')

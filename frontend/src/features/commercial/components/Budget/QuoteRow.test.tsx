@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { QuoteData } from '@shared/types/generated'
 import { QuoteRow } from './QuoteRow'
 
@@ -119,5 +119,30 @@ describe('QuoteRow — ações seguem a matriz da turma', () => {
   it('a lixeira continua escondida na aprovada, mesmo com canManageApproved', () => {
     renderizar({ status: 'approved' }, true)
     expect(screen.queryByRole('button', { name: 'common.delete' })).toBeNull()
+  })
+})
+
+/** A dica do Prime abre no `mouseEnter` do botão; o texto é o do próprio rótulo. */
+const dicaAoPassar = async (botao: HTMLElement) => {
+  fireEvent.mouseEnter(botao)
+  return waitFor(() => {
+    const el = document.querySelector<HTMLElement>('.p-tooltip')
+    expect(el).not.toBeNull()
+    return el!
+  })
+}
+
+describe('QuoteRow — dica das ações da cotação (bloco 68, §6.3)', () => {
+  it.each(['common.edit', 'common.delete'])('%s mostra o próprio rótulo como dica, à esquerda', async (rotulo) => {
+    const quote = { id: 1, course_id: 7, status: 'pending', value_uf: '10', student_count: 2, files: [] } as unknown as QuoteData
+    render(
+      <QuoteRow quote={quote} striped={false} courseName="Alta tensión" uploading={false} canManageApproved={false}
+        onEdit={() => {}} onRemove={() => {}} onUpload={() => {}} onRemoveFile={() => {}} onSizeReject={() => {}} />,
+    )
+
+    const dica = await dicaAoPassar(screen.getByRole('button', { name: rotulo }))
+
+    expect(dica.textContent).toBe(rotulo)
+    expect(dica.className).toContain('p-tooltip-left')
   })
 })
