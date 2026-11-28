@@ -66,7 +66,7 @@ O que esta seção decide é **peso, tamanho, tinta, cor de tipo e significado**
 
 - Vale para botão com ou sem rótulo, ação de linha, ação de arquivo, aba, sub-navegação, item do
   menu lateral e item de menu suspenso. Informativo continua regular: lupa da busca, chip de tipo de
-  arquivo, estado vazio, toast, ícone dentro de campo. Selecionado: item ativo do menu, aba ativa,
+  arquivo, estado vazio, ícone da mensagem do toast, ícone dentro de campo. Selecionado: item ativo do menu, aba ativa,
   opção marcada do `ArchiveSwitch` (`iconWeight`).
 - **O peso é decidido no componente DONO do controle, nunca no sítio que o usa.** Em `shared/ui`:
   `AppButton` (via `primeIcon`; `iconWeight` é `bold` por padrão e `fill` no selecionado),
@@ -74,8 +74,10 @@ O que esta seção decide é **peso, tamanho, tinta, cor de tipo e significado**
   `AppSubNav` e `ArchiveSwitch`. No shell, os três componentes que montam o próprio controle:
   `SidebarItem` (`fill` ativo, `bold` inativo), a seta do gatilho do `UserMenu` e a seta da
   linha-link do `DashboardItemRow` (ambas `bold`, por serem parte de algo clicável).
-- Os ícones internos do Prime (`primeSlotIcon`: chevron e limpar do dropdown, olho da senha,
-  calendário, paginador) ficam `regular`: são a moldura do campo, não ação.
+- Os ícones internos do Prime (`primeSlotIcon`) seguem o mesmo critério. **Clicáveis vão em `bold`**
+  (4º argumento do `primeSlotIcon`): olho da senha, fechar e maximizar/restaurar do diálogo, setas de
+  rolagem das abas, fechar do toast. **Isentos, em `regular`** (spec §6.2): chevron e limpar do
+  dropdown, calendário e paginador — são a moldura do campo, não ação própria.
 - Mecanismo: `PESO_DE_ICONE_NO_SITIO` em `frontend/eslint.config.js` reprova `weight` em `AppIcon` e
   `iconWeight` em `AppButton` nos três arrays de `src/features/**`. Fica **fora de `src/app/**`** por
   razão escrita: é lá que moram os três componentes de shell acima.
@@ -85,8 +87,10 @@ O que esta seção decide é **peso, tamanho, tinta, cor de tipo e significado**
 `text-*`. Só-ícone é o `AppButton` **sem `label` e sem filhos**, e o ícone entra pela **prop `icon`**
 — é ela que passa pelo `primeIcon`, onde o `AppButton` decide peso e tamanho, e o Prime põe
 `p-button-icon-only` (botão quadrado). Mecanismo: `BOTAO_ICONE_FILHO` em `frontend/eslint.config.js`
-reprova `AppButton` cujo único filho é `AppIcon`, em `src/features/**` e `src/app/**`; o gatilho composto
-(avatar, nome e seta, o do `UserMenu`) tem outros filhos e passa.
+reprova `AppButton` cujos filhos-elemento diretos são só `AppIcon` (inclui `AppIcon` mais texto solto),
+em `src/features/**` e `src/app/**`; o gatilho composto (avatar, nome e seta, o do `UserMenu`) tem
+outro elemento filho e passa. É um seletor sintático, não uma garantia: `{cond && <AppIcon />}` e
+fragmento escapam dele, e a prop `icon` segue sendo a única forma de ter o peso e os 22px.
 
 **Tinta de ação:** todo só-ícone `text` sem severidade pinta em `--action-ink` — quase branca no
 escuro (`rgba(255,255,255,.92)`), `--brand-ink` (`#186b94`) no claro. É o que marca "isto é
@@ -130,8 +134,9 @@ sentidos faz o leitor desaprender o glifo. O que cada nome quer dizer está no c
 Dois ícones para um sentido não violam o critério (emitir certificado: aba `stamp`, botões
 `certificate`); um ícone para dois sentidos sim. Mecanismo:
 `frontend/src/shared/config/iconSemantics.test.ts` fecha, por nome, os arquivos onde ele pode
-aparecer — nome novo no registro ou sítio novo de um nome já fechado derruba o teste, e quem mexe
-amplia o significado de propósito ou escolhe outro nome. Ícone novo entra em
+aparecer — sítio novo de um nome já fechado derruba o teste (ele itera só o `SIGNIFICADO`; nome novo
+no registro, sem entrada ali, não é pego), e quem mexe amplia o significado de propósito ou escolhe
+outro nome. Ícone novo entra em
 `shared/ui/AppIcon/icons.ts`, com o significado escrito.
 
 **Mecanismos desta seção:** `BOTAO_ICONE_FILHO` e `PESO_DE_ICONE_NO_SITIO` (`frontend/eslint.config.js`),

@@ -17,7 +17,7 @@ colors:
   cartao-claro: "#ffffff"
   noche: "#0b1220"
   cartao-noche: "#1e293b"
-  tinta-noche: "rgba(255, 255, 255, 0.87)"
+  tinta-noche: "rgba(255, 255, 255, 0.92)"
   apoio-noche: "rgba(255, 255, 255, 0.6)"
   linha-noche: "rgba(255, 255, 255, 0.1)"
   tinta-painel: "oklch(86.9% 0.022 252.894)"
@@ -165,7 +165,7 @@ Uma paleta de instrumento: um celeste vivo como acento único, navy como carcaç
   preenchimento do botão** (bloco 68): o primário é um gradiente mais fundo (`botao-topo` →
   `botao-base`, ver Buttons). Texto sobre o celeste é sempre azul-poste (5,29:1), nunca branco (2,77:1).
 - **Celeste Tinta** (`celeste-tinta`, degrau 700): o celeste quando vira TEXTO ou borda sobre
-  superfície clara. A tinta de ação no claro (ícone do só-ícone), links e o `outlined` com tom.
+  superfície clara. A tinta de ação no claro (ícone do só-ícone) e links.
   Existe porque o celeste puro mede 2,77:1 sobre branco e reprova.
 - **Azul-poste** (`azul-poste`): o navy do wordmark. Carcaça do shell (sidebar e header nos dois
   temas), texto sobre o celeste, traço de foco no tema claro (13,37:1 sobre humo).
@@ -326,15 +326,18 @@ Contidos e precisos. Nada se infla no hover; o estado muda por tom e por traço.
   tinta `--yellow-900`) e CLAREIA no hover; `text` de perigo usa `--tone-danger-ink`. `outlined` só
   vale com tom (nunca como papel sozinho): remover redator (`danger`), Arquivar do orçamento
   (`warning`) e o Rechazar da linha de cotação (`danger`, `outlined` por decisão do bloco 68).
-- **Só-ícone:** quadrado, 22px, ícone pela prop `icon` (o Prime põe `p-button-icon-only`); nunca um
-  ícone como filho. O recolher da sidebar é `text` só-ícone (`SidebarSimple`), branco sobre o navy.
+- **Só-ícone:** quadrado, 22px, ícone pela prop `icon` (o Prime põe `p-button-icon-only`); não passe
+  um `AppIcon` como filho (o lint reprova o `AppButton` cujos filhos-elemento são só `AppIcon`;
+  `{cond && <AppIcon />}` e fragmento escapam do seletor, então a regra é de revisão também). O recolher da sidebar é `text` só-ícone (`SidebarSimple`), branco sobre o navy.
 - **Tinta de ação (D4):** todo só-ícone sem severidade pinta em `--action-ink` — quase branca no
   escuro (`rgba(255,255,255,.92)`), `celeste-tinta` (`#186b94`) no claro. É o que marca "isto é
   clicável". **Isto revoga a regra antiga "ação de linha `text plain` neutra"** e **restringe o
   "celeste raro"**: a tinta da marca marca o clicável; o celeste vivo segue só com o foco, o item
   ativo e o selecionado. Perigo segue vermelho.
-- **Focus:** anel do tema (`0 0 0 0.2rem #b2dff5` / celeste a 20%) SOMADO a `outline: 2px solid
-  var(--focus-stroke)` com offset 2px, só em `:focus-visible`. Nunca zerar o anel.
+- **Focus:** `outline: 2px solid var(--focus-stroke)` com offset 2px, só em `:focus-visible`. Nos
+  controles que não são botão de papel, o anel do tema (`0 0 0 0.2rem #b2dff5` / celeste a 20%) soma
+  ao outline; nos botões de papel (`.lotus-btn-*`) o `box-shadow` do papel SUBSTITUI esse anel e o
+  foco visível é só o outline.
 - **`noSurface`:** sem fundo nem padding; só área de clique e anel. O gatilho do menu do usuário.
 - `shell` e `iconToggle` saíram do vocabulário e não voltam.
 
@@ -391,9 +394,11 @@ reprova em qualquer outro lugar), e a tela chama `<AppIcon name="..." />` ou pas
 
 - **Peso por papel (D3): clicável é `bold`, selecionado é `fill`, informativo é `regular`.** Vale
   para botão com ou sem rótulo, ação de linha e de arquivo, aba, sub-navegação, item do menu lateral
-  e item de menu suspenso. Informativo (lupa, chip de tipo, estado vazio, toast, ícone dentro de
-  campo) e os ícones internos do Prime (chevron do dropdown, olho da senha, calendário, paginador)
-  ficam regulares. O peso é decidido no componente dono do controle, nunca na tela que o usa
+  e item de menu suspenso. Informativo (lupa, chip de tipo, estado vazio, ícone da mensagem do
+  toast, ícone dentro de campo) fica regular. Os ícones internos do Prime que são CLICÁVEIS vão em
+  bold (`primeSlotIcon` com peso): olho da senha, fechar e maximizar do diálogo, setas de rolagem
+  das abas, fechar do toast. Só os da spec §6.2 ficam regulares: chevron e limpar do dropdown,
+  calendário e paginador (moldura do campo). O peso é decidido no componente dono do controle, nunca na tela que o usa
   (`PESO_DE_ICONE_NO_SITIO` reprova `weight` em `features/**`).
 - **Tamanho:** só-ícone 22px (`action`); ao lado de rótulo, aba e menu lateral 20px (`md`); `sm` 16
   e `lg` 28. O SVG não responde a `font-size`: dimensione por `size`, nunca por `text-*`.
