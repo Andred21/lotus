@@ -34,3 +34,6 @@
 # Revisão UI/UX assistida — evidências locais, sessões e credenciais efêmeras
 .playwright-cli/
 .artifacts/ui-review/
+
+# Capturas da passada visual do bloco 68: ficam só no disco (pedido do João, 2026-11-28)
+docs/superpowers/blocos/68-frontend-botoes-e-iconografia/visual/*.png

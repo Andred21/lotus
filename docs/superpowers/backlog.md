@@ -328,7 +328,9 @@ navy, inclusive o `ConfirmDialog`. Tamanho por conteúdo. Rodapé unificado: pri
 carregando, Cancelar/Fechar em `secondary` (≈17 sítios, D15 do 68), diálogos sem rodapé e a ordem do
 `ImportDialog`. Guarda de fechamento durante o envio, uma grafia de aviso e erro, `FormSection`, e o
 cabeçalho com a gramática dos títulos nos três idiomas. Reescreve a linha "Secundária de diálogo
-(Cancelar/Cerrar) é `text`" da `frontend-estilizacao.md`.
+(Cancelar/Cerrar) é `text`" da `frontend-estilizacao.md`. Herdado da passada visual do 68: o
+Maximizar e o Cerrar do cabeçalho saem do Prime em peso regular (a §7.5 do 68 pede bold em
+clicável), e o formulário de edição do redator transborda na horizontal a 390.
 
 **DoD:** todo diálogo na família navy com o mesmo rodapé, provado por passada visual nos dois temas,
 e a rule descreve o rodapé com mecanismo.
