@@ -361,11 +361,12 @@ const DROPDOWN_SEM_NOME = {
 }
 // Item 19 (R1): `AppButton` sem papel cai no `.p-button` preenchido do Lara —
 // celeste com rótulo navy —, que NÃO é papel deste produto: a ação primária é
-// o contorno de marca (`variant="primary"`), a secundária é `variant="secondary"`,
-// a terciária é `text`, a destrutiva passa `severity`. Foi assim que os seis diálogos de certificação
-// (CTA cru), o alvo do `AppSelectableCard` (card de redator selecionado
-// idêntico ao não selecionado — o C da fase 4) e o `ArchiveSwitch` (filtro
-// disputando com a CTA) escaparam da varredura do item 18. Medido com o próprio
+// o gradiente de marca (`variant="primary"`), a secundária é `variant="secondary"`,
+// a terciária é `text`, a destrutiva passa `severity`. Foi assim que os seis
+// diálogos de certificação (CTA cru), o alvo do `AppSelectableCard` (card de redator
+// selecionado idêntico ao não selecionado — o C da fase 4) e o `ArchiveSwitch`
+// (filtro disputando com a CTA) escaparam da varredura do item 18; o `ArchiveSwitch`
+// hoje tem papel (`secondary` no selecionado, `text` no outro) e ícone. Medido com o próprio
 // seletor antes de valer: 13 sítios, classificados na Task 6 do plano de
 // 2026-08-29. `rounded` sozinho não é papel — sem `text` o botão segue
 // preenchido. Bloco 68 (spec §6.9): `outlined` deixou de ser papel e só vale com

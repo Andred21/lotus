@@ -11,24 +11,133 @@ sustenta, porque regra sem catraca é recomendação solta.
 
 ## Botão — o variant nomeia papel, não aparência
 
+Três papéis, com uma receita só cada (bloco 68). A cor mora em variáveis do
+`frontend/src/shared/styles/brand-theme.css`, por tema; o `AppButton` pinta por classe de papel
+(`lotus-btn-primary`, `lotus-btn-secondary`) e **nenhuma utility de cor** entra em
+`src/shared/ui/AppButton/style.ts`.
+
+| Papel | Grafia | O que é |
+|---|---|---|
+| Primário | `variant="primary"` | gradiente vertical azul (`#1b78a6 → #155d82`), rótulo branco, traço de 1px e brilho de 1px no topo; igual nos dois temas |
+| Secundário | `variant="secondary"` | gradiente neutro com traço e brilho: claro `#ffffff → #eef2f6`, escuro `#334155 → #273548` |
+| Terciário | `text` (sem `variant`) | sem fundo, rótulo `--text-color`, fundo só no hover (`--surface-hover`) |
+
 | Variant | Papel | Geometria |
 |---|---|---|
 | `primary` | ação primária: abre módulo, salva diálogo, confirma emissão | herda o `.p-button` do tema |
-| `compact` | marca apertada para ação dentro de linha (Aprobar da linha de cotação, salvar do editor de importação); no login, também o gatilho do idioma (`surface="page"`) | `px-3 py-2.5 text-sm` |
-| `iconToggle` | só-ícone: colapso da sidebar; no login, também o toggle de tema (`surface="page"`) | herda o `.p-button` do tema |
-| `shell` | controle do header sobre o shell fixo (idioma, tema; `AppearanceControls` com `surface="shell"`, o default): idêntico nos dois temas, sem `dark:` | herda o `.p-button` do tema (idioma aperta por `className`) |
+| `secondary` | ação secundária; o selecionado de um alternador (`ArchiveSwitch`); idioma e tema, no topo e no login; o enviar com rótulo do cartão de documento | herda o `.p-button` do tema |
+| `compact` | a geometria apertada com as **cores do primário**: Aprobar da linha de cotação, salvar do editor de importação | `px-3 py-2.5 text-sm` |
 | `noSurface` | gatilho que embrulha um bloco (avatar + identidade no header) | fundo, padding e hover zerados |
 
+`shell` e `iconToggle` **saíram** e não voltam (guarda: `src/shared/ui/AppButton/AppButton.test.tsx`).
+Idioma e tema são `secondary`; o recolher da sidebar é `text` só-ícone.
+
+- **Escopo navy:** o topo e a sidebar (classe `lotus-navy`) e o cabeçalho e rodapé do `.lotus-dialog`
+  são navy nos dois temas e **redefinem as variáveis dos papéis**: o secundário sai translúcido
+  (branco 10% → 4%), o terciário branco com hover a 10%, o primário é o de fora. O mesmo botão, sem
+  variant própria: quem pousa no navy não escreve cor, herda. O escopo nunca é a raiz do
+  `.lotus-dialog` nem o corpo dele, que pousam na superfície do tema.
 - **Ação destrutiva não veste marca:** passa `severity`, e o preenchido de severidade é o sinal.
 - **Navegação de volta é terciária:** botão `text`, nunca variant de marca. Ela ANTECEDE a ação
   primária da página; vestir a mesma marca diz que sair e agir pesam igual.
-- `primary` **não declara padding nem tamanho de fonte**. Declarar encolhe os 17 call sites de
-  uma vez. Mecanismo: `src/shared/ui/AppButton/AppButton.test.tsx`.
-- **Todo `AppButton` de tela declara papel** — `variant`, `text`, `outlined`, `link` ou `severity`.
-  Sem papel ele cai no `.p-button` preenchido do Lara, que não é papel deste produto: foi assim que
-  os seis diálogos de certificação, o alvo do `AppSelectableCard` e o `ArchiveSwitch` escaparam do
-  item 18 (triagem de 2026-08-29). Secundária de diálogo (Cancelar/Cerrar) é `text`, como o
-  `CrudDialog`. Mecanismo: `BOTAO_SEM_PAPEL` em `frontend/eslint.config.js`, nas duas camadas.
+- `primary` e `secondary` **não declaram padding nem tamanho de fonte**. Declarar encolhe os 17 call
+  sites de uma vez. Mecanismo: `src/shared/ui/AppButton/AppButton.test.tsx`.
+- **Todo `AppButton` de tela declara papel** — `variant`, `text`, `link` ou `severity`. Sem papel ele
+  cai no `.p-button` preenchido do Lara, que não é papel deste produto: foi assim que os seis
+  diálogos de certificação, o alvo do `AppSelectableCard` e o `ArchiveSwitch` escaparam do item 18
+  (triagem de 2026-08-29). O `ArchiveSwitch` hoje tem papel (`secondary` no selecionado, `text` no
+  outro) e ícone. Mecanismo: `BOTAO_SEM_PAPEL` em `frontend/eslint.config.js`, nas duas camadas.
+- **`outlined` só vale com tom (`severity`).** Sozinho não é papel: o secundário é `variant="secondary"`.
+  O seletor aceita qualquer `severity`, então `severity="secondary"` também passa — e também não é
+  tom; quem quer secundário usa o variant. Os três sítios que mantêm `outlined` com tom, por decisão:
+  remover redator da turma (`RedatorDesignation.tsx`, `danger`); Arquivar do orçamento
+  (`BudgetDetailPage.tsx`, `warning`, decisão C-4 escrita ali); e **Rechazar da `QuoteRow`**
+  (`severity="danger" outlined`), que fica `outlined` por ruling do bloco 68 — tem tom, e a spec só
+  migra o `outlined` sem tom. Sítio novo com `outlined` + tom pede a mesma justificativa escrita.
+- Secundária de diálogo (Cancelar/Cerrar) é `text`, como o `CrudDialog`. (Vira `secondary` no bloco
+  69, que reescreve todo rodapé; esta linha é reescrita lá.)
+
+## Ícone
+
+Phosphor atrás de `shared/ui/AppIcon` (única porta; feature nunca importa `@phosphor-icons/react`).
+O que esta seção decide é **peso, tamanho, tinta, cor de tipo e significado** — e QUEM decide cada um.
+
+**Peso por papel: clicável é `bold`, selecionado é `fill`, informativo é `regular`.**
+
+- Vale para botão com ou sem rótulo, ação de linha, ação de arquivo, aba, sub-navegação, item do
+  menu lateral e item de menu suspenso. Informativo continua regular: lupa da busca, chip de tipo de
+  arquivo, estado vazio, toast, ícone dentro de campo. Selecionado: item ativo do menu, aba ativa,
+  opção marcada do `ArchiveSwitch` (`iconWeight`).
+- **O peso é decidido no componente DONO do controle, nunca no sítio que o usa.** Em `shared/ui`:
+  `AppButton` (via `primeIcon`; `iconWeight` é `bold` por padrão e `fill` no selecionado),
+  `AppMenu`, `RowActions`, `AppFileActions`, `AppDownloadButton`, `AppFileUpload`, `AppTabView`,
+  `AppSubNav` e `ArchiveSwitch`. No shell, os três componentes que montam o próprio controle:
+  `SidebarItem` (`fill` ativo, `bold` inativo), a seta do gatilho do `UserMenu` e a seta da
+  linha-link do `DashboardItemRow` (ambas `bold`, por serem parte de algo clicável).
+- Os ícones internos do Prime (`primeSlotIcon`: chevron e limpar do dropdown, olho da senha,
+  calendário, paginador) ficam `regular`: são a moldura do campo, não ação.
+- Mecanismo: `PESO_DE_ICONE_NO_SITIO` em `frontend/eslint.config.js` reprova `weight` em `AppIcon` e
+  `iconWeight` em `AppButton` nos três arrays de `src/features/**`. Fica **fora de `src/app/**`** por
+  razão escrita: é lá que moram os três componentes de shell acima.
+
+**Tamanho:** só-ícone **22px** (`size="action"`), ao lado de rótulo, aba e menu lateral **20px**
+(`md`); `sm` 16 e `lg` 28 seguem. O SVG não responde a `font-size`: dimensione por `size`, nunca por
+`text-*`. Só-ícone é o `AppButton` **sem `label` e sem filhos**, e o ícone entra pela **prop `icon`**
+— é ela que passa pelo `primeIcon`, onde o `AppButton` decide peso e tamanho, e o Prime põe
+`p-button-icon-only` (botão quadrado). Mecanismo: `BOTAO_ICONE_FILHO` em `frontend/eslint.config.js`
+reprova `AppButton` cujo único filho é `AppIcon`, em `src/features/**` e `src/app/**`; o gatilho composto
+(avatar, nome e seta, o do `UserMenu`) tem outros filhos e passa.
+
+**Tinta de ação:** todo só-ícone `text` sem severidade pinta em `--action-ink` — quase branca no
+escuro (`rgba(255,255,255,.92)`), `--brand-ink` (`#186b94`) no claro. É o que marca "isto é
+clicável"; o celeste vivo segue só no foco e no selecionado. Perigo segue `severity="danger"`; nas
+superfícies navy o só-ícone é branco pelo mecanismo do terciário. A cor é uma regra no
+`brand-theme.css`, nunca `style` ou `text-*` no sítio. O `RowActions` já não é neutro (`plain`).
+
+**Cor do tipo de arquivo.** PDF vermelho, planilha verde, Word azul, imagem violeta, por tema
+(`--file-pdf`, `--file-sheet`, `--file-doc`, `--file-image` no `brand-theme.css`, todas ≥ 3:1 contra o
+chip tingido). A fonte única do NOME é `FILE_TYPE_HUE` em `shared/ui/AppIcon/fileType.ts`, lida pelo
+chip do `AppFileRow` e pelo `AppButton`; nenhum sítio escreve cor própria para "isto é um PDF".
+
+- O botão que ENTREGA um arquivo mostra o ícone do formato, não o do verbo (D16): `filePdf`,
+  `fileSheet`, `fileDoc`, `fileZip`. **Com rótulo**, o ícone sai na cor do tipo e o rótulo segue o
+  papel; o ZIP não tem cor de tipo e segue o rótulo. **Só-ícone na linha**, o ícone fica na tinta de
+  ação: na linha, vermelho já quer dizer perigo, e um PDF vermelho ao lado de um remover vermelho se
+  leria como destrutivo.
+- O **enviar** mora dentro do cartão do documento (`AppFileSlot`, `DocumentTypeCard`,
+  `EvaluacionesCard`) e o nome acessível do botão com rótulo **começa pelo texto visível**
+  (WCAG 2.5.3): `common.uploadFileNamed`, "Subir archivo: {{tipo}}". Não escreva "Subir {{tipo}}"
+  por tela. Guarda de paridade: `src/shared/config/locales/parity.test.ts`.
+
+**Um ícone, um significado.** Nome do registro (`shared/ui/AppIcon/icons.ts`) que serve a dois
+sentidos faz o leitor desaprender o glifo. O que cada nome quer dizer está no comentário de
+`icons.ts`; os que já colidiram saem assim:
+
+| Nome | Significado |
+|---|---|
+| `file` | arquivo genérico (`AppFileRow`) |
+| `document` · `documentAdd` | orçamento ou cotação · criar um deles |
+| `student` · `redator` · `users` · `user` | aluno · redator (e designá-lo) · usuário interno · meu perfil |
+| `turma` · `briefcase` · `people` | turma · módulo Comercial · módulo Pessoas |
+| `userAdd` · `userRemove` · `add` | criar pessoa · tirar pessoa da turma · criar o resto |
+| `exam` | registrar resultado |
+| `close` | **fechar, limpar ou descartar o que ainda não foi salvo** |
+| `roles` · `sliders` · `settings` | papéis e permissões · ajustes · módulo Administração |
+| `money` · `receipt` | fatura · comprobante |
+| `archive` | arquivar, e a lista de arquivados vazia |
+| `shield` | sem sítio (alerta vazio usa `checkCircle`) |
+
+Dois ícones para um sentido não violam o critério (emitir certificado: aba `stamp`, botões
+`certificate`); um ícone para dois sentidos sim. Mecanismo:
+`frontend/src/shared/config/iconSemantics.test.ts` fecha, por nome, os arquivos onde ele pode
+aparecer — nome novo no registro ou sítio novo de um nome já fechado derruba o teste, e quem mexe
+amplia o significado de propósito ou escolhe outro nome. Ícone novo entra em
+`shared/ui/AppIcon/icons.ts`, com o significado escrito.
+
+**Mecanismos desta seção:** `BOTAO_ICONE_FILHO` e `PESO_DE_ICONE_NO_SITIO` (`frontend/eslint.config.js`),
+`frontend/tests/button-roles.test.ts` (lê o `brand-theme.css` e mede o contraste de cada papel em
+repouso, hover e active, nos dois temas e no escopo navy), `src/shared/ui/AppButton/AppButton.test.tsx`
+(peso, 22px, `p-button-icon-only`, cor de tipo), `src/shared/config/iconSemantics.test.ts`.
 
 ## Tipografia — a grafia mora em `shared/ui`, nunca no sítio
 

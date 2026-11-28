@@ -4,12 +4,16 @@ description: Sistema de registro de uma OTEC chilena — precisão instrumental 
 colors:
   celeste-lotus: "#25a5e4"
   celeste-tinta: "#186b94"
+  botao-topo: "#1b78a6"
+  botao-base: "#155d82"
   azul-poste: "#0f2b3d"
   humo: "#f1f5f9"
   grafite: "#334155"
   cinza-apoio: "#475569"
   cinza-traco: "#64748b"
   linha-clara: "#dfe7ef"
+  secundario-base-claro: "#eef2f6"
+  secundario-base-noche: "#273548"
   cartao-claro: "#ffffff"
   noche: "#0b1220"
   cartao-noche: "#1e293b"
@@ -70,19 +74,23 @@ spacing:
   sidebar: "256px"
   header: "80px"
 components:
-  button-filled:
-    backgroundColor: "{colors.celeste-lotus}"
-    textColor: "{colors.azul-poste}"
+  button-primary:
+    backgroundColor: "{colors.botao-topo}"
+    textColor: "#ffffff"
     rounded: "{rounded.control}"
     padding: "12px 20px"
-  button-brand-light:
+  button-secondary-light:
     backgroundColor: "{colors.cartao-claro}"
-    textColor: "{colors.celeste-tinta}"
+    textColor: "{colors.cartao-noche}"
     rounded: "{rounded.control}"
     padding: "12px 20px"
-  button-brand-dark:
-    backgroundColor: "{colors.celeste-lotus}"
-    textColor: "{colors.azul-poste}"
+  button-secondary-dark:
+    backgroundColor: "{colors.grafite}"
+    textColor: "{colors.tinta-noche}"
+    rounded: "{rounded.control}"
+    padding: "12px 20px"
+  button-tertiary:
+    textColor: "{colors.grafite}"
     rounded: "{rounded.control}"
     padding: "12px 20px"
   input:
@@ -125,7 +133,8 @@ O Lotus é um instrumento de medição, não um painel de marketing. O mostrador
 sidebar e a barra superior são azul-poste nos dois temas, como a carcaça de um aparelho que não
 muda de cor conforme a luz da sala. Dentro do mostrador, a leitura é o que importa: números em
 mono tabular que alinham em coluna, um único acento celeste onde o ponteiro marca (o item ativo da
-navegação, o traço de foco, o botão de marca), e cor de severidade que aparece como trilho ou
+navegação, o traço de foco, o selecionado), a tinta da marca onde algo se clica (o botão e o ícone
+de ação), e cor de severidade que aparece como trilho ou
 tinta, nunca como campo preenchido que grita.
 
 A densidade é a de uma ferramenta de escritório usada o dia inteiro: cartões com hairline, tabelas
@@ -139,7 +148,7 @@ slate, todo título em `text-2xl bold`), o editorial cream + serif, e o painel d
 
 **Key Characteristics:**
 - Shell navy fixo nos dois temas; só o conteúdo acompanha o tema.
-- Um acento (celeste) e uma tinta derivada dele para primeiro plano sobre claro.
+- Um acento (celeste) e uma tinta derivada dele para primeiro plano sobre claro; o botão primário é um azul fundo, não o celeste.
 - Cor de severidade em trilho e tinta, texto sempre em contraste cheio.
 - Três famílias tipográficas com papéis estritos: Archivo (display), Inter (corpo), IBM Plex Mono (dado técnico).
 - Dois raios, por papel: 4px no controle, 8px na superfície.
@@ -151,14 +160,18 @@ Uma paleta de instrumento: um celeste vivo como acento único, navy como carcaç
 única família de neutros, e severidade que troca de degrau por tema para manter 4,5:1.
 
 ### Primary
-- **Celeste Lotus** (`celeste-lotus`): a marca. É FUNDO (botão preenchido, tag base, highlight) e
-  é primeiro plano só sobre superfície escura — item ativo da sidebar, traço de foco sobre navy,
-  botão de marca no tema escuro. Texto sobre ele é sempre azul-poste (5,29:1), nunca branco (2,77:1).
+- **Celeste Lotus** (`celeste-lotus`): a marca. É FUNDO (tag base, highlight) e é primeiro plano só
+  sobre superfície escura — item ativo da sidebar, traço de foco sobre navy. **Não é mais o
+  preenchimento do botão** (bloco 68): o primário é um gradiente mais fundo (`botao-topo` →
+  `botao-base`, ver Buttons). Texto sobre o celeste é sempre azul-poste (5,29:1), nunca branco (2,77:1).
 - **Celeste Tinta** (`celeste-tinta`, degrau 700): o celeste quando vira TEXTO ou borda sobre
-  superfície clara. Rótulo e contorno do botão de marca no claro, botões `text`/`outlined`, links.
+  superfície clara. A tinta de ação no claro (ícone do só-ícone), links e o `outlined` com tom.
   Existe porque o celeste puro mede 2,77:1 sobre branco e reprova.
 - **Azul-poste** (`azul-poste`): o navy do wordmark. Carcaça do shell (sidebar e header nos dois
-  temas), texto sobre a primária, traço de foco no tema claro (13,37:1 sobre humo).
+  temas), texto sobre o celeste, traço de foco no tema claro (13,37:1 sobre humo).
+- **Azul do botão** (`botao-topo` `#1b78a6` → `botao-base` `#155d82`): o gradiente do primário,
+  igual nos dois temas, com rótulo branco (pior ponta 4,55:1, no hover). Existe para o botão
+  pertencer ao navy do shell em vez de gritar celeste.
 
 ### Neutral
 - **Humo** (`humo`): fundo da aplicação no tema claro. O cartão pousa branco sobre ele.
@@ -186,14 +199,14 @@ Uma paleta de instrumento: um celeste vivo como acento único, navy como carcaç
 ### Named Rules
 **The Fixed Dial Rule.** Sidebar e header são azul-poste nos dois temas. Nenhum `dark:` ali; quem
 pousa sobre o navy redeclara `--focus-stroke`, `--divider-stroke` e usa `--shell-ink`. Os controles
-do header (idioma e tema) são a variante `shell` do `AppButton`: contorno `--shell-ink` a 50% (a 40% media 2,80:1),
-rótulo `--shell-ink`, hover branco a 10%, idêntica nos dois temas e sem `dark:`.
+do header (idioma e tema) são `secondary` como em qualquer lugar: o escopo navy (`lotus-navy`) dá a
+versão translúcida, idêntica nos dois temas e sem `dark:` nem variante própria.
 
 **The Ink, Not Fill Rule.** Cor de severidade entra como trilho de 3px ou como tinta de texto. Texto
 branco sobre hue saturado está banido: a tag `Vigente` media 2,28:1 assim.
 
 **The 700 Rule.** Celeste nunca é primeiro plano sobre superfície clara. Lá ele vira `celeste-tinta`
-(degrau 700, 5,88:1). Azul-poste no lugar dele apagaria a marca dos botões.
+(degrau 700, 5,88:1). Azul-poste no lugar dele apagaria a marca do ícone de ação e dos links.
 
 ## Typography
 
@@ -275,32 +288,55 @@ anúncio de rolagem. Hover é mudança de tom (`--surface-hover`, branco a 3% no
 Dois raios, por papel, e cada um tem um dono. **Controle** (botão, input, tag, item de nav,
 diálogo, faixa de erro) usa `rounded-control` = `--border-radius` do tema (4px). **Superfície**
 (cartão) usa `rounded-surface` (8px). Raio literal em classe é erro de lint (`RAIO_LITERAL`).
-O badge de contagem é a única pílula. Bordas são hairline de 1px; os botões de marca e os controles
-do shell (`shell`) são os únicos com 2px, e o cartão `stat` carrega um trilho de 3px na borda de início. Item de nav tem borda
-esquerda de 2px que acende em celeste quando ativo. Nada é clipado, nada tem silhueta além da caixa.
+O badge de contagem é a única pílula. Bordas são hairline de 1px, o botão primário e o secundário
+inclusive (traço de 1px mais um brilho de 1px no topo); o cartão `stat` carrega um trilho de 3px na
+borda de início. Item de nav tem borda esquerda de 2px que acende em celeste quando ativo. Nada é clipado, nada tem silhueta além da caixa.
 
 ## Components
 
 Contidos e precisos. Nada se infla no hover; o estado muda por tom e por traço.
 
 ### Buttons
-- **Shape:** cantos de controle (4px), padding `12px 20px`, 16px, transição 0.2s.
-- **Preenchido (Prime base):** celeste com rótulo azul-poste; hover `#1a74a1` com rótulo branco;
-  active `#166287`. Severidades: `warning` é amarelo (`--yellow-500`, tinta `--yellow-900`) e
-  CLAREIA no hover; `danger` preenchido é vermelho com branco, mas `text`/`outlined` de perigo
-  usam `--tone-danger-ink`.
-- **Marca (`variant="primary"`, `iconToggle`, `compact`):** no claro, cartão branco com contorno
-  2px e rótulo em `celeste-tinta`, hover leva o rótulo a `--text-color`; no escuro, preenchido
-  celeste com borda branca e rótulo azul-poste. É o botão que abre módulo, salva e confirma emissão.
-- **`shell`:** o controle do header sobre o navy fixo (seletor de idioma, toggle de tema): transparente,
-  contorno 2px `--shell-ink` a 50% (3,58:1 sobre o navy; a 40% media 2,80:1), rótulo `--shell-ink`, hover branco a 10%. Igual nos dois temas —
-  a marca de cartão branco/celeste cheio não pousa sobre o shell.
-- **Ação de linha e filtro (celeste raro):** a ação comum de uma linha de tabela é `text plain`
-  (neutra); a destrutiva segue `danger`. O `ArchiveSwitch` usa `secondary outlined` no lado
-  selecionado e `text plain` no outro, com o rótulo em `--text-color` (o cinza do `plain` reprova 4,5:1 no hover e no active). O celeste fica com a CTA, o foco e o item ativo.
+- **Shape:** cantos de controle (4px), padding `12px 20px`, 16px, transição 0.2s. `primary` e
+  `secondary` herdam essa geometria do tema e **não declaram padding nem fonte**.
+- **Três papéis, uma receita cada** (bloco 68). Primário e secundário são gradiente vertical com
+  traço de 1px e brilho de 1px no topo; o terciário é texto, com fundo só no hover. O variant nomeia
+  o papel, nunca a aparência; a cor mora em variáveis do tema, por tema.
+- **Primário (`variant="primary"`):** `linear-gradient(180deg, #1b78a6, #155d82)`, rótulo e ícone
+  brancos, igual nos dois temas. Hover `#1d7db0 → #186b94`, active `#155d82 → #124f6e`. Traço
+  `1px rgba(255,255,255,.10)` no escuro e `1px rgba(15,43,61,.35)` no claro; sombra
+  `inset 0 1px 0 rgba(255,255,255,.18), 0 1px 2px rgba(0,0,0,.25)`. É o botão que abre módulo,
+  salva e confirma emissão. `compact` é a geometria apertada (`px-3 py-2.5 text-sm`) **com as cores
+  do primário**: Aprobar na linha de cotação, salvar no editor de importação.
+- **Secundário (`variant="secondary"`):** o mesmo gradiente em tom neutro. Claro `#ffffff → #eef2f6`,
+  traço `1px #b8c4d2`, rótulo `#1e293b`; escuro `#334155 → #273548`, traço
+  `1px rgba(255,255,255,.14)`, rótulo `rgba(255,255,255,.92)`. É a ação secundária, o selecionado do
+  alternador (`ArchiveSwitch`), idioma e tema no topo e no login, e o enviar com rótulo do cartão de
+  documento.
+- **Terciário (`text`):** sem fundo, rótulo `--text-color`, hover `--surface-hover`. É
+  `--text-color` e não `--text-color-secondary` porque este reprova 4,5:1 sobre o hover no claro
+  (4,34:1, medido no `ArchiveSwitch`). Voltar, Cancelar e Cerrar de diálogo são terciários (o
+  Cancelar/Cerrar vira `secondary` no bloco 69).
+- **Escopo navy:** o topo, a sidebar (`lotus-navy`) e o cabeçalho e rodapé do diálogo são navy nos
+  dois temas e **redefinem as variáveis dos papéis**, sem variante própria. Secundário
+  `rgba(255,255,255,.10) → .04` (hover `.16 → .08`), traço `1px rgba(255,255,255,.18)`, rótulo
+  branco; terciário branco com hover `rgba(255,255,255,.10)`; o primário é o mesmo de fora. O foco
+  segue o `--focus-stroke` de cada superfície (celeste no navy).
+- **Severidade:** `danger` preenchido é vermelho com branco, `warning` é amarelo (`--yellow-500`,
+  tinta `--yellow-900`) e CLAREIA no hover; `text` de perigo usa `--tone-danger-ink`. `outlined` só
+  vale com tom (nunca como papel sozinho): remover redator (`danger`), Arquivar do orçamento
+  (`warning`) e o Rechazar da linha de cotação (`danger`, `outlined` por decisão do bloco 68).
+- **Só-ícone:** quadrado, 22px, ícone pela prop `icon` (o Prime põe `p-button-icon-only`); nunca um
+  ícone como filho. O recolher da sidebar é `text` só-ícone (`SidebarSimple`), branco sobre o navy.
+- **Tinta de ação (D4):** todo só-ícone sem severidade pinta em `--action-ink` — quase branca no
+  escuro (`rgba(255,255,255,.92)`), `celeste-tinta` (`#186b94`) no claro. É o que marca "isto é
+  clicável". **Isto revoga a regra antiga "ação de linha `text plain` neutra"** e **restringe o
+  "celeste raro"**: a tinta da marca marca o clicável; o celeste vivo segue só com o foco, o item
+  ativo e o selecionado. Perigo segue vermelho.
 - **Focus:** anel do tema (`0 0 0 0.2rem #b2dff5` / celeste a 20%) SOMADO a `outline: 2px solid
   var(--focus-stroke)` com offset 2px, só em `:focus-visible`. Nunca zerar o anel.
 - **`noSurface`:** sem fundo nem padding; só área de clique e anel. O gatilho do menu do usuário.
+- `shell` e `iconToggle` saíram do vocabulário e não voltam.
 
 ### Chips / Tags
 - **Style:** 12px/600, padding `4px 6.4px`, 4px. Fundo `color-mix(hue 15%, --surface-card)`,
@@ -337,23 +373,45 @@ Contidos e precisos. Nada se infla no hover; o estado muda por tom e por traço.
 
 ### Navigation
 - **Sidebar:** azul-poste fixo, borda direita branca a 10%, wordmark claro (glifo no rail), rótulo
-  do papel em caixa alta apagada, versão em mono no rodapé. Item: ícone Phosphor, `regular`; ativo `fill` + rótulo 500,
+  do papel em caixa alta apagada, versão em mono no rodapé. Item: ícone Phosphor, `bold` (é clicável); ativo `fill` + rótulo 500,
   `10px × 12px`, 4px, borda esquerda 2px; repouso em `tinta-painel`, hover branco a 10%, ativo
   celeste sobre branco a 5% com a borda acesa. Colapsado, o item EMPILHA ícone e rótulo CURTO de
   12px (`nav.short.*`, até 9 caracteres, sem `truncate`; o nome integral fica no `title`) — o rail
   é o único menu do celular. Para o rótulo caber nos 80px, o `nav` colapsado perde o padding
   lateral (4px) e o item colapsado não tem padding horizontal: sobram 69px de conteúdo para um
   rótulo que mede no máximo 62px (Dashboard, Inter 500 a 12px).
-- **Header:** barra utilitária sem título — controles de idioma e tema (variante `shell`), divisor
+- **Header:** barra utilitária sem título — controles de idioma e tema (`secondary` no escopo navy), divisor
   branco a 20%, relógio mono, avatar + nome (branco, 14px/600) + papel (branco a 75%) num gatilho só.
 
 ### Ícones
 Phosphor, atrás de um registro: só `shared/ui/AppIcon` importa `@phosphor-icons/react` (o lint
 reprova em qualquer outro lugar), e a tela chama `<AppIcon name="..." />` ou passa o nome ao wrapper
 (`icon="check"`). O nome é semântico — o que o ícone significa, não o desenho. Nome novo entra em
-`shared/ui/AppIcon/icons.ts`. Três tamanhos: `sm` 16, `md` 20 (padrão), `lg` 28; os ícones internos
-do Prime seguem o `md` (o check do checkbox, 16). `regular` por padrão; `fill` só para estado ativo. O SVG não responde a `font-size`: dimensione por `size` ou por
-`size-*` no `className`, nunca por `text-*`.
+`shared/ui/AppIcon/icons.ts`.
+
+- **Peso por papel (D3): clicável é `bold`, selecionado é `fill`, informativo é `regular`.** Vale
+  para botão com ou sem rótulo, ação de linha e de arquivo, aba, sub-navegação, item do menu lateral
+  e item de menu suspenso. Informativo (lupa, chip de tipo, estado vazio, toast, ícone dentro de
+  campo) e os ícones internos do Prime (chevron do dropdown, olho da senha, calendário, paginador)
+  ficam regulares. O peso é decidido no componente dono do controle, nunca na tela que o usa
+  (`PESO_DE_ICONE_NO_SITIO` reprova `weight` em `features/**`).
+- **Tamanho:** só-ícone 22px (`action`); ao lado de rótulo, aba e menu lateral 20px (`md`); `sm` 16
+  e `lg` 28. O SVG não responde a `font-size`: dimensione por `size`, nunca por `text-*`.
+- **Um ícone, um significado.** Cada nome do registro diz uma coisa só (`file` é o arquivo genérico,
+  `document` o orçamento, `student` o aluno, `redator` o redator, `userAdd` criar pessoa, `userRemove`
+  tirar da turma…). `close` quer dizer **fechar, limpar ou descartar o que ainda não foi salvo**.
+  Dois ícones para um sentido não violam o critério; um ícone para dois sim. O mecanismo é
+  `frontend/src/shared/config/iconSemantics.test.ts`, que fecha por nome os arquivos onde ele pode
+  aparecer.
+- **Cor do tipo de arquivo (D10).** PDF vermelho, planilha verde, Word azul, imagem violeta, cada um
+  por tema contra o chip tingido, ≥ 3:1: claro `#dc2626` / `#15803d` / `#2563eb` / `#7c3aed`,
+  escuro `#f87171` / `#4ade80` / `#60a5fa` / `#a78bfa`. A fonte única do nome é `FILE_TYPE_HUE`
+  (`shared/ui/AppIcon/fileType.ts`); as cores são variáveis `--file-*` do tema.
+- **Botão de formato (D16).** O botão que entrega um arquivo mostra o ícone do formato, não o do
+  verbo: com rótulo o ícone sai na cor do tipo e o rótulo segue o papel; só-ícone na linha fica na
+  tinta de ação, porque vermelho na linha já quer dizer perigo. O ZIP não tem cor de tipo. O nome
+  acessível do enviar com rótulo começa pelo texto visível (WCAG 2.5.3): "Subir archivo: {{tipo}}"
+  (`common.uploadFileNamed`).
 
 ### Tables
 `text-sm`, sem zebra. Cabeçalho em `fieldLabelClass` sobre `--surface-section`, `16px × 10px`,
@@ -378,12 +436,17 @@ QR e selo são o motivo visual do domínio.
 - **Do** usar `rounded-control` / `rounded-surface` e as constantes de `typography.ts`
   (`pageTitleClass`, `sectionLabelClass`, `technicalDataClass`…) em vez de literais.
 - **Do** medir contraste antes de escolher degrau: 4,5:1 texto, 3:1 traço e gráfico, nos dois temas.
-- **Do** manter o celeste raro: item ativo, foco, botão de marca. A raridade é o ponteiro.
+- **Do** manter o celeste vivo raro: item ativo, foco, selecionado. A raridade é o ponteiro. O que
+  se clica leva a tinta da marca (`--action-ink`), não o celeste.
+- **Do** dar o peso do ícone pelo papel (clicável bold, selecionado fill, informativo regular) e
+  deixar o componente dono decidir, nunca a tela.
 - **Do** deixar o shell redeclarar `--focus-stroke: var(--brand)` ao pousar sobre o navy.
 
 ### Don't:
 - **Don't** escrever `dark:` sobre componente Prime nem pares `bg-white dark:bg-slate-800`.
 - **Don't** pôr celeste como texto ou borda sobre superfície clara; use `--brand-ink`.
+- **Don't** voltar o celeste vivo a preenchimento de botão, nem montar um só-ícone com `AppIcon` como
+  filho do `AppButton` (use a prop `icon`).
 - **Don't** pôr branco sobre celeste ou sobre hue de severidade saturado.
 - **Don't** editar `themes/lara-*-lotus.css` à mão — regere com `pnpm brand-theme`.
 - **Don't** importar PrimeReact direto numa feature, nem escrever hex fora de `brand-theme.css`/`tokens.ts`.
