@@ -2,9 +2,35 @@
 
 ## Em aberto
 
-- **Q-1** · Importante · espera a aprovação do João: corrigir agora ou adiar para ficha proposta.
-- **Q-2** · Importante · espera a aprovação do João: corrigir agora (restringir no dono ou estender
-  o teste de contraste) ou adiar para ficha proposta.
+## Rodada 2 — `c5c76ade..4658bc17` — 2026-11-28 · Lente 1: opus · Lente 2: não despachada
+
+Lente 2: não despachada — nenhum achado nesta rodada.
+
+O João aprovou corrigir Q-1 e Q-2 da rodada 1 e aplicar a regra do padrão reincidente. O commit
+`4658bc17` fez as duas coisas, e a lente 1 confirmou que ele fecha os dois achados sem abrir
+problema novo:
+
+- **Q-1**: o ramo com rótulo do `AppFileUpload` agora usa
+  `props.chooseOptions?.icon ?? UPLOAD_ICON_OPTIONS.icon` em bold (`AppFileUpload.tsx:168`).
+  - O "Elegir" do `ImportDialog` não passa `chooseOptions` e recebe o ícone de enviar.
+  - Saiu o `icon: 'upload'` repetido em `AppFileSlot`, `DocumentTypeCard` e `EvaluacionesCard`.
+    Isso paga a parte do ícone da M7.
+  - Os testes cobrem os dois ramos e o ícone passado pelo chamador.
+- **Q-2**: agora `fileHue = !soIcone && variant === 'secondary'` (`AppButton.tsx:44`).
+  - Os 4 sítios com rótulo continuam `secondary` e continuam coloridos.
+  - Um `it.each` prova que o ícone segue o rótulo no primário, no compact, sem papel e com
+    severidade.
+- **Regra do padrão reincidente**: aplicada em `.claude/rules/frontend-estilizacao.md` §Ícone (o
+  default de ícone mora no wrapper, em todos os ramos). A cor do tipo ficou restrita ao
+  secundário, na rule e no `DESIGN.md`.
+
+A lente 1 conferiu no `4658bc17`: `pnpm lint` exit 0, `tsc` sem erro, `vitest run` com 322
+arquivos e 2745 testes, e nenhum import novo de `primereact` nem entre features. O Q-3 (Menor)
+continua só registrado.
+
+Fora da contagem: o comentário de `frontend/src/shared/ui/AppIcon/fileType.ts:5` ainda diz que o
+`FILE_TYPE_HUE` vale para "um `AppButton` com rótulo" e não cita a restrição ao secundário. Não está
+errado, só ficou menos preciso que a rule.
 
 ## Rodada 1 — `c5c76ade..80d328d2` — 2026-11-28 · Lente 1: opus · Lente 2: sonnet
 
