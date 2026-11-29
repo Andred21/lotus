@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { IdentityCell, AppButton, AppTag, AppDialog, ConfirmDialog, SectionLabel } from '@shared/ui'
+import { IdentityCell, AppButton, AppTag, AppDialog, ConfirmDialog, FormErrorBanner, SectionLabel } from '@shared/ui'
 import type { MotivoInidoneidade, TurmaData } from '@shared/types/generated'
 import { usePermissions } from '@shared/hooks'
 import { useRedatorPicker } from '../../hooks/useRedatorPicker'
@@ -40,6 +40,10 @@ export function RedatorDesignation({ turma }: { turma: TurmaData }) {
   // e não por permissão até o review de 2026-08-24 (Q-2), o que dava ao redator
   // recém-chegado do dashboard um "Designar redator" que só renderia 403.
   const podeDesignar = !bloqueado && can('operation.turma.assign_redator')
+  const fechar = () => {
+    picker.resetDesignate()
+    setOpen(false)
+  }
 
   return (
     <div className="space-y-4 p-4">
@@ -84,15 +88,20 @@ export function RedatorDesignation({ turma }: { turma: TurmaData }) {
       )}
 
       <p className="text-sm" style={{ color: 'var(--text-color-secondary)' }}>{t('operation.redator.helpNote')}</p>
-      {picker.error && <p className="text-sm" style={{ color: dangerText }}>{picker.error}</p>}
+      {picker.removeError && <p className="text-sm" style={{ color: dangerText }}>{picker.removeError}</p>}
 
-      <AppDialog size="lg" visible={open} header={t('operation.redator.pickerTitle')} onHide={() => setOpen(false)}>
-        <RedatorPickerBody
-          picker={picker}
-          onPick={(redatorId) => {
-            if (picker.pick(redatorId)) setOpen(false)
-          }}
-        />
+      {/* D14: o picker espera a designação. Fecha só no sucesso (`onSuccess` do
+        * hook); no erro segue aberto, com o erro dentro. Com a confirmação de
+        * inelegível por cima, o erro é dela — um só `alert`, não dois. */}
+      <AppDialog
+        size="md"
+        visible={open}
+        header={t('operation.redator.pickerTitle')}
+        busy={picker.designating}
+        onHide={fechar}
+      >
+        <FormErrorBanner message={picker.pendingConfirmation ? null : picker.designateError} />
+        <RedatorPickerBody picker={picker} onPick={(redatorId) => picker.pick(redatorId, fechar)} />
       </AppDialog>
 
       <ConfirmDialog
@@ -105,11 +114,9 @@ export function RedatorDesignation({ turma }: { turma: TurmaData }) {
         })}
         confirmLabel={t('operation.redator.confirmIneligibleAction')}
         severity="warning"
-        pending={picker.pending}
-        onConfirm={() => {
-          picker.confirmPick()
-          setOpen(false)
-        }}
+        pending={picker.designating}
+        error={picker.designateError}
+        onConfirm={() => picker.confirmPick(fechar)}
         onCancel={picker.cancelPick}
       />
     </div>

@@ -10,9 +10,9 @@ vi.mock('@shared/api/redatoresApi', () => ({
   },
 }))
 
-const designate = vi.hoisted(() => ({ mutate: vi.fn() }))
+const designate = vi.hoisted(() => ({ mutate: vi.fn(), reset: vi.fn() }))
 vi.mock('../api/useTurmas', () => ({
-  useDesignateRedator: () => ({ mutate: designate.mutate, isPending: false, error: null }),
+  useDesignateRedator: () => ({ mutate: designate.mutate, reset: designate.reset, isPending: false, error: null }),
   useRemoveRedator: () => ({ mutate: vi.fn(), isPending: false, error: null }),
 }))
 
@@ -36,6 +36,7 @@ const TURMA = { id: 5, course_id: CURSO, redatores: [{ id: 3 }] } as unknown as 
 
 beforeEach(() => {
   designate.mutate.mockReset()
+  designate.reset.mockReset()
   lista.isLoading = false
   lista.data = [IDONEO, INIDONEO, DESIGNADO]
 })
@@ -50,47 +51,55 @@ describe('useRedatorPicker', () => {
     ])
   })
 
-  it('pick de idôneo designa direto', () => {
+  it('pick de idôneo designa direto e só chama o callback no onSuccess', () => {
     const { result } = renderHook(() => useRedatorPicker(TURMA))
+    const fechou = vi.fn()
 
-    let direto = false
-    act(() => { direto = result.current.pick(1) })
+    act(() => result.current.pick(1, fechou))
 
-    expect(direto).toBe(true)
-    expect(designate.mutate).toHaveBeenCalledWith({ turmaId: 5, redatorId: 1 })
+    expect(designate.mutate).toHaveBeenCalledWith({ turmaId: 5, redatorId: 1 }, { onSuccess: expect.any(Function) })
+    expect(fechou).not.toHaveBeenCalled()
     expect(result.current.pendingConfirmation).toBeNull()
+
+    act(() => designate.mutate.mock.calls[0][1].onSuccess())
+    expect(fechou).toHaveBeenCalledOnce()
   })
 
   it('pick de inidôneo abre a confirmação e não designa', () => {
     const { result } = renderHook(() => useRedatorPicker(TURMA))
 
-    let direto = true
-    act(() => { direto = result.current.pick(2) })
+    act(() => result.current.pick(2, vi.fn()))
 
-    expect(direto).toBe(false)
     expect(designate.mutate).not.toHaveBeenCalled()
     expect(result.current.pendingConfirmation).toEqual({
       redator: INIDONEO, motivos: ['not_qualified', 'reuf_invalid'],
     })
   })
 
-  it('confirmPick designa o pendente e limpa a confirmação', () => {
+  it('confirmPick designa o pendente, mas a confirmação só some no onSuccess', () => {
     const { result } = renderHook(() => useRedatorPicker(TURMA))
-    act(() => { result.current.pick(2) })
+    const fechou = vi.fn()
+    act(() => result.current.pick(2, fechou))
 
-    act(() => result.current.confirmPick())
+    act(() => result.current.confirmPick(fechou))
 
-    expect(designate.mutate).toHaveBeenCalledWith({ turmaId: 5, redatorId: 2 })
+    expect(designate.mutate).toHaveBeenCalledWith({ turmaId: 5, redatorId: 2 }, { onSuccess: expect.any(Function) })
+    expect(result.current.pendingConfirmation).not.toBeNull()
+    expect(fechou).not.toHaveBeenCalled()
+
+    act(() => designate.mutate.mock.calls[0][1].onSuccess())
     expect(result.current.pendingConfirmation).toBeNull()
+    expect(fechou).toHaveBeenCalledOnce()
   })
 
-  it('cancelPick limpa a confirmação sem designar', () => {
+  it('cancelPick limpa a confirmação e o erro da designação, sem designar', () => {
     const { result } = renderHook(() => useRedatorPicker(TURMA))
-    act(() => { result.current.pick(2) })
+    act(() => result.current.pick(2, vi.fn()))
 
     act(() => result.current.cancelPick())
 
     expect(designate.mutate).not.toHaveBeenCalled()
+    expect(designate.reset).toHaveBeenCalledOnce()
     expect(result.current.pendingConfirmation).toBeNull()
   })
 
