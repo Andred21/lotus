@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { vi } from 'vitest'
 import { ConfirmDialog } from './ConfirmDialog'
 import { confirmSeverityStyle } from './style'
 import { severityTone } from '../AppTag/tones'
@@ -53,13 +54,15 @@ describe('ConfirmDialog — botão de confirmar', () => {
     render(<ConfirmDialog {...base} confirmLabel="Revocar" confirmDisabled />)
 
     expect((screen.getByRole('button', { name: /Revocar/ }) as HTMLButtonElement).disabled).toBe(true)
-    expect((document.querySelector('.p-dialog-footer .p-button-text') as HTMLButtonElement).disabled).toBe(false)
+    expect((document.querySelector('.p-dialog-footer .lotus-btn-secondary') as HTMLButtonElement).disabled).toBe(false)
   })
 
-  it('cancelLabel troca o texto do Cancelar', () => {
+  it('cancelLabel substitui o rótulo da saída', () => {
     render(<ConfirmDialog {...base} cancelLabel="Seguir editando" />)
 
-    expect(screen.getByRole('button', { name: /Seguir editando/ })).toBeTruthy()
+    const saida = document.querySelector('.p-dialog-footer .lotus-btn-secondary') as HTMLButtonElement
+    expect(saida.textContent).toContain('Seguir editando')
+    expect(saida.textContent).not.toContain('common.cancel')
   })
 
   it('confirmIcon troca o ícone do botão', () => {
@@ -73,11 +76,11 @@ describe('ConfirmDialog — botão de confirmar', () => {
  * ícone no header —, e a confirmação não se confunde com a moldura navy de
  * formulário (J4). */
 describe('ConfirmDialog — confirmação compacta', () => {
-  it.each(['confirm', 'warning', 'danger'] as const)('%s marca a severidade e pinta o ícone do header', (severity) => {
+  it.each(['confirm', 'warning', 'danger'] as const)('%s marca a severidade e pinta o ícone, dentro de .p-dialog-header', (severity) => {
     render(<ConfirmDialog {...base} severity={severity} />)
 
-    expect(document.querySelector('[data-severity]')?.getAttribute('data-severity')).toBe(severity)
-    const icone = document.querySelector('[data-severity-icon] svg')
+    expect(document.querySelector('.p-dialog-header [data-severity]')?.getAttribute('data-severity')).toBe(severity)
+    const icone = document.querySelector('.p-dialog-header [data-severity-icon] svg')
     expect(icone?.innerHTML).toBe(desenho(confirmSeverityStyle[severity].icon))
   })
 
@@ -91,26 +94,38 @@ describe('ConfirmDialog — confirmação compacta', () => {
     expect(circulo?.classList.contains('grid!')).toBe(false)
   })
 
-  it('não maximiza nem herda a moldura navy', () => {
+  it('root com lotus-dialog e max-w-[28rem], sem maximizar', () => {
     render(<ConfirmDialog {...base} />)
 
     expect(document.querySelector('.p-dialog-header-maximize')).toBeNull()
     const raiz = document.querySelector('.p-dialog')
+    expect(raiz?.className).toContain('lotus-dialog')
     expect(raiz?.className).toContain('max-w-[28rem]')
-    expect(raiz?.className).not.toContain('lotus-dialog')
   })
 
-  it('com a requisição em voo, Cancelar trava e o X some', () => {
-    render(<ConfirmDialog {...base} confirmLabel="Eliminar" severity="danger" pending />)
+  it.each(['confirm', 'warning', 'danger'] as const)('sem faixa: %s não crava border-top inline no root', (severity) => {
+    render(<ConfirmDialog {...base} severity={severity} />)
 
-    expect((document.querySelector('.p-dialog-footer .p-button-text') as HTMLButtonElement).disabled).toBe(true)
+    expect((document.querySelector('.p-dialog') as HTMLElement).style.borderTop).toBe('')
+  })
+
+  it('pending = busy: sem X, Esc inerte, Cancelar disabled, confirmar loading', () => {
+    const onCancel = vi.fn()
+    render(<ConfirmDialog {...base} onCancel={onCancel} confirmLabel="Eliminar" severity="danger" pending />)
+
     expect(document.querySelector('.p-dialog-header-close')).toBeNull()
+    fireEvent.keyDown(document, { key: 'Escape' })
+    fireEvent.keyDown(document.querySelector('.p-dialog')!, { key: 'Escape' })
+    expect(onCancel).not.toHaveBeenCalled()
+    expect((document.querySelector('.p-dialog-footer .lotus-btn-secondary') as HTMLButtonElement).disabled).toBe(true)
+    expect(document.querySelector('.p-dialog-footer .p-button-loading')).not.toBeNull()
   })
 
   it('o mapa de estilo lê os tons medidos do AppTag', () => {
-    expect(confirmSeverityStyle.confirm).toMatchObject({ stripe: 'var(--green-500)', ...severityTone.success })
-    expect(confirmSeverityStyle.warning).toMatchObject({ stripe: 'var(--yellow-500)', ...severityTone.warning })
-    expect(confirmSeverityStyle.danger).toMatchObject({ stripe: 'var(--red-500)', ...severityTone.danger })
+    expect(confirmSeverityStyle.confirm).toMatchObject(severityTone.success)
+    expect(confirmSeverityStyle.warning).toMatchObject(severityTone.warning)
+    expect(confirmSeverityStyle.danger).toMatchObject(severityTone.danger)
+    for (const s of Object.values(confirmSeverityStyle)) expect(s).not.toHaveProperty('stripe')
   })
 })
 

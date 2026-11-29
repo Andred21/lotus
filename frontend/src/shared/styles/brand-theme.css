@@ -456,16 +456,16 @@ html.dark
 
 /* Moldura navy do diálogo padrão (bloco 43, spec §4.1). Header e footer do
  * `AppDialog` vestem a superfície FIXA do shell — a mesma do sidebar e do
- * navbar, que não acompanha o tema —, então a tinta é a do shell, não a do
- * tema, e o traço de foco é redeclarado celeste como no `Sidebar.tsx`: um
- * traço navy sobre navy seria foco invisível. A tinta secundária do tema
+ * navbar, que não acompanha o tema —, então a tinta é a do navy (`--navy-ink`,
+ * branco, a mesma dos botões de dentro), não a do tema, e o traço de foco é
+ * redeclarado celeste como no `Sidebar.tsx`: um traço navy sobre navy seria
+ * foco invisível. A tinta secundária do tema
  * também é redeclarada com a do shell: o "Paso 1 de 2" do `QuoteWizard` lê
  * `--text-color-secondary`, que no claro (#475569) mediria 1,9:1 sobre o navy.
  *
  * Escopada em `.lotus-dialog`, que o `appDialogPt` crava no root: a
- * `ConfirmDialog` não a recebe e fica com a superfície do tema — as duas
- * famílias se distinguem à primeira vista. Fora de layer, como o resto desta
- * folha: vence o `@layer primereact` do Lara sem depender de especificidade, e
+ * `ConfirmDialog` a recebe também desde o bloco 69 (uma família navy só, D1).
+ * Fora de layer, como o resto desta folha: vence o `@layer primereact` do Lara sem depender de especificidade, e
  * por isso a cor sem estado vale também no hover e no active. A cor dos BOTÕES
  * de dentro não é pintada aqui: vem do escopo navy de variáveis mais abaixo. Só o
  * FUNDO do hover do ícone de fechar precisa de regra própria: o do Lara é um cinza
@@ -473,7 +473,7 @@ html.dark
 .lotus-dialog .p-dialog-header,
 .lotus-dialog .p-dialog-footer {
   background: var(--brand-navy);
-  color: var(--shell-ink);
+  color: var(--navy-ink);
   --focus-stroke: var(--brand);
   --text-color-secondary: var(--shell-ink-muted);
 }
@@ -488,7 +488,7 @@ html.dark
 
 .lotus-dialog .p-dialog-header .p-dialog-title,
 .lotus-dialog .p-dialog-header .p-dialog-header-icon {
-  color: var(--shell-ink);
+  color: var(--navy-ink);
 }
 
 .lotus-dialog .p-dialog-header .p-dialog-header-icon:enabled:hover {
@@ -518,7 +518,10 @@ html.dark
   --btn-secondary-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
   --btn-secondary-bg-active: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
   --btn-secondary-border: rgba(255, 255, 255, 0.18);
-  --btn-secondary-ink: #ffffff;
+  /* Uma tinta só no navy (M2, dívida do 68): o título e os ícones do header e o rótulo
+   * dos botões de dentro liam grafias diferentes do branco (`--shell-ink` e `#ffffff`). */
+  --navy-ink: #ffffff;
+  --btn-secondary-ink: var(--navy-ink);
   --btn-secondary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   /* O navy é o mesmo nos dois temas: o matiz de tipo é o do escuro aqui também, senão o
    * vermelho do claro (#dc2626) não se leria sobre ele. */
@@ -526,7 +529,7 @@ html.dark
   --file-sheet: #4ade80;
   --file-doc: #60a5fa;
   --file-image: #a78bfa;
-  --btn-tertiary-ink: #ffffff;
+  --btn-tertiary-ink: var(--navy-ink);
   --btn-tertiary-bg-hover: rgba(255, 255, 255, 0.1);
 }
 

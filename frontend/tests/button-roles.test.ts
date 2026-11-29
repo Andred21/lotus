@@ -151,7 +151,8 @@ describe('escopo navy (§6.1)', () => {
     const ps = paradas(valor(ESCOPO_NAVY, `--btn-secondary-bg${estado}`))
 
     expect(ps).toHaveLength(2)
-    expect(valor(ESCOPO_NAVY, '--btn-secondary-ink')).toBe('#ffffff')
+    expect(valor(ESCOPO_NAVY, '--navy-ink')).toBe('#ffffff')
+    expect(valor(ESCOPO_NAVY, '--btn-secondary-ink')).toBe('var(--navy-ink)')
     for (const p of ps) {
       expect(contraste(cor('#ffffff'), compor(cor(p), NAVY))).toBeGreaterThanOrEqual(4.5)
     }
@@ -167,7 +168,7 @@ describe('escopo navy (§6.1)', () => {
       'rgba(255, 255, 255, 0.08)',
     ])
     expect(valor(ESCOPO_NAVY, '--btn-secondary-border')).toBe('rgba(255, 255, 255, 0.18)')
-    expect(valor(ESCOPO_NAVY, '--btn-tertiary-ink')).toBe('#ffffff')
+    expect(valor(ESCOPO_NAVY, '--btn-tertiary-ink')).toBe('var(--navy-ink)')
     expect(valor(ESCOPO_NAVY, '--btn-tertiary-bg-hover')).toBe('rgba(255, 255, 255, 0.1)')
   })
 

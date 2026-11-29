@@ -461,11 +461,11 @@ describe('moldura navy do diálogo padrão (bloco 43)', () => {
     expect(temaEscuro).toContain('@layer primereact')
   })
 
-  it('header e footer pintam o navy, com a tinta do shell e o foco celeste', () => {
+  it('header e footer pintam o navy, com a tinta do navy (--navy-ink) e o foco celeste', () => {
     const corpo = regra('.lotus-dialog .p-dialog-header,\n.lotus-dialog .p-dialog-footer')
 
     expect(corpo).toMatch(/background:\s*var\(--brand-navy\)/)
-    expect(corpo).toMatch(/color:\s*var\(--shell-ink\)/)
+    expect(corpo).toMatch(/color:\s*var\(--navy-ink\)/)
     expect(corpo).toMatch(/--focus-stroke:\s*var\(--brand\)/)
     expect(corpo).toMatch(/--text-color-secondary:\s*var\(--shell-ink-muted\)/)
   })
@@ -487,8 +487,9 @@ describe('moldura navy do diálogo padrão (bloco 43)', () => {
 
   it.each([
     '.lotus-dialog .p-dialog-header .p-dialog-title,\n.lotus-dialog .p-dialog-header .p-dialog-header-icon',
-  ])('%s lê a tinta do shell', (seletor) => {
-    expect(regra(seletor)).toMatch(/color:\s*var\(--shell-ink\)/)
+  ])('%s lê a tinta do navy, a mesma dos botões de dentro (M2)', (seletor) => {
+    expect(regra(seletor)).toMatch(/color:\s*var\(--navy-ink\)/)
+    expect(regra(seletor)).not.toMatch(/--shell-ink/)
   })
 
   // J-1 do bloco 44 pedia que `link`, `outlined` e `text` do header e do footer lessem a
