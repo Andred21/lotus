@@ -54,7 +54,7 @@ function presetParams(preset: EmissionPeriodKey, shown: Period): EmissionPanelPe
  * refletir na rota) + as derivações que `EmissionPanel`/`EmissionStudentsTable`
  * consomem prontas — contagens e opções do dropdown.
  *
- * O "Ver" de uma linha já emitida abre o MESMO `IssuedDialog` que aparece
+ * O "Ver" de uma linha já emitida abre o MESMO `CertificateDialog` que aparece
  * pós-emissão, mas o painel só devolve `{id, codigo, status}` por matrícula
  * (`EmissionPanelCertificateData`), sem `created_at`. Em vez de puxar a
  * página inteira do Historial — o histórico é um arquivo legal que só cresce,

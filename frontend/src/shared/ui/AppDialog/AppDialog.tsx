@@ -10,9 +10,11 @@ export type { AppDialogActions, DialogAction } from './DialogFooter'
 /** Tamanho obrigatório: um diálogo que esquecesse de dizer o seu voltaria aos
  * 70vw de antes, e uma confirmação de duas linhas abriria do tamanho de um
  * formulário (bloco 43). */
-export type AppDialogProps = Omit<DialogProps, 'maximizable'> & {
+export type AppDialogProps = Omit<DialogProps, 'maximizable' | 'footer'> & {
   size: AppDialogSize
-  /** O rodapé por props (spec §6.1). Com ele, `footer` é ignorado. */
+  /** O rodapé por props (spec §6.1). `footer` não existe no tipo: o rodapé à
+   * mão deixou de compilar no bloco 69, e a saída do diálogo não depende de
+   * cada tela lembrar de desenhá-la. */
   actions?: AppDialogActions
   /** Requisição em voo: fecha pelo header e pelo Esc travam, saída e extra
    * apagam e o primário carrega. É a única forma de "carregando" do rodapé. */
@@ -26,14 +28,15 @@ export type AppDialogProps = Omit<DialogProps, 'maximizable'> & {
  * acessíveis moram no `DialogFrame`, que a `ConfirmDialog` também usa.
  *
  * `maximizable` vem DEPOIS do spread e não está no tipo: quem decide é o
- * tamanho, e religá-lo num `sm` passaria por cima da proporção que ele promete. */
-export function AppDialog({ size, pt, actions, busy, footer, ...props }: AppDialogProps) {
+ * tamanho, e religá-lo num `sm` passaria por cima da proporção que ele promete.
+ * `footer` também não está no tipo, e o `DialogFrame` não é importável de fora
+ * (catraca no ESLint): o rodapé é sempre o `DialogFooter`. */
+export function AppDialog({ size, pt, actions, busy, ...props }: AppDialogProps) {
   return (
     <DialogFrame
       {...props}
-      // Todo diálogo tem rodapé (a saída é obrigatória). O `footer` legado só
-      // vale sem `actions` e sai do tipo na Task 8.
-      footer={actions || !footer ? <DialogFooter actions={actions} busy={busy} onHide={props.onHide} /> : footer}
+      // Todo diálogo tem rodapé: a saída é obrigatória (spec §6.1).
+      footer={<DialogFooter actions={actions} busy={busy} onHide={props.onHide} />}
       // Só toca nos dois com `busy`: um `undefined` explícito passaria por cima
       // do default do Prime e sumiria com o X.
       {...(busy ? { closable: false, closeOnEscape: false } : {})}

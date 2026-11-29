@@ -75,7 +75,7 @@ const montar = (c: CertificateData, extra: Partial<Historial> = {}) => {
     ...extra,
   } as unknown as Historial
 
-  // A tabela monta os diálogos junto (`CertificateViewDialog` chama
+  // A tabela monta os diálogos junto (`CertificateDialog` chama
   // `useCertificatePdf`), então o provider é obrigatório mesmo sem query viva.
   return renderWithProviders(<HistorialTable />)
 }

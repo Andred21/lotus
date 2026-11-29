@@ -155,7 +155,7 @@ describe('AppDialog — tamanho', () => {
   })
 
   it('o footer navy tem respiro em cima e embaixo', () => {
-    render(<AppDialog size="md" visible header="Diálogo" footer={<span>rodapé</span>} onHide={() => {}} />)
+    render(<AppDialog size="md" visible header="Diálogo" onHide={() => {}} />)
 
     expect(document.querySelector('.p-dialog-footer')?.className).toContain('py-3')
   })
@@ -371,19 +371,25 @@ describe('AppDialog — rodapé por actions', () => {
     expect(primario.disabled).toBe(true)
   })
 
-  it('com actions, o footer legado é ignorado', () => {
+  it('rodapé à mão não compila: footer saiu do tipo do AppDialog', () => {
+    // O que prende é o `tsc` (pnpm build): sem `footer` no tipo, o
+    // `@ts-expect-error` abaixo é consumido; com ele de volta, o build reprova
+    // por "Unused '@ts-expect-error'". Em runtime o AppDialog ignora a prop.
     render(
       <AppDialog
         size="sm"
         visible
         header="Diálogo"
         onHide={() => {}}
+        // @ts-expect-error footer saiu do tipo: o rodapé é desenhado por `actions`
         footer={<span>legado</span>}
-        actions={{ primary: { label: 'Guardar', icon: 'check' } }}
       />,
     )
 
     expect(screen.queryByText('legado')).toBeNull()
+    expect(
+      within(document.querySelector('.p-dialog-footer') as HTMLElement).getByRole('button', { name: 'Cerrar' }),
+    ).toBeTruthy()
   })
 
   it('size xs: root com max-w-[28rem], sem botão de maximizar', () => {

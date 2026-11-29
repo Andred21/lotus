@@ -24,6 +24,17 @@ const PHOSPHOR_PATTERN = {
     'Só shared/ui/AppIcon importa Phosphor: use <AppIcon name="..."> e registre o nome novo em shared/ui/AppIcon/icons.ts (bloco 64).',
 }
 
+// Bloco 69 (spec §6.1): o `DialogFrame` é interno do `AppDialog`. Quem o
+// importasse de fora montaria um diálogo sem o rodapé padrão (saída sempre
+// presente, `busy`). Entra em cada bloco `no-restricted-imports` pelo mesmo
+// motivo do `PHOSPHOR_PATTERN`; dentro de `shared/ui/AppDialog/` o import é
+// relativo (`./DialogFrame`), que o glob não casa.
+const DIALOG_FRAME_PATTERN = {
+  group: ['**/AppDialog/DialogFrame', '**/AppDialog/DialogFrame.tsx'],
+  message:
+    'DialogFrame é interno do AppDialog: use <AppDialog size actions busy> de @shared/ui; o rodapé à mão não existe (bloco 69).',
+}
+
 const FEATURES = fs
   .readdirSync(path.resolve(import.meta.dirname, 'src/features'), { withFileTypes: true })
   .filter((entrada) => entrada.isDirectory())
@@ -836,6 +847,7 @@ export default defineConfig([
                 'Feature não importa PrimeReact direto: use o wrapper de @shared/ui (CLAUDE.md §5.6, ADR-05).',
             },
             PHOSPHOR_PATTERN,
+            DIALOG_FRAME_PATTERN,
             {
               group: FEATURES.filter((outra) => outra !== feature).flatMap((outra) => [
                 `@features/${outra}`,
@@ -870,6 +882,7 @@ export default defineConfig([
               message:
                 'shared/ não importa de feature: a dependência aponta só para baixo (CLAUDE.md §5.6, ADR-05).',
             },
+            DIALOG_FRAME_PATTERN,
           ],
         },
       ],
@@ -889,6 +902,7 @@ export default defineConfig([
                 'shared/ não importa de feature: a dependência aponta só para baixo (CLAUDE.md §5.6, ADR-05).',
             },
             PHOSPHOR_PATTERN,
+            DIALOG_FRAME_PATTERN,
           ],
         },
       ],
@@ -914,6 +928,7 @@ export default defineConfig([
                 'shared/ não importa de feature: a dependência aponta só para baixo (CLAUDE.md §5.6, ADR-05).',
             },
             PHOSPHOR_PATTERN,
+            DIALOG_FRAME_PATTERN,
             {
               group: ['@shared/ui', '@shared/ui/*', '../ui', '../ui/*', '../../ui', '../../ui/*'],
               message:
@@ -938,6 +953,7 @@ export default defineConfig([
                 'shared/ não importa de feature: a dependência aponta só para baixo (CLAUDE.md §5.6, ADR-05).',
             },
             PHOSPHOR_PATTERN,
+            DIALOG_FRAME_PATTERN,
           ],
         },
       ],
@@ -969,6 +985,7 @@ export default defineConfig([
                 'app/ não importa PrimeReact direto: use o wrapper de @shared/ui (CLAUDE.md §5.6, ADR-05).',
             },
             PHOSPHOR_PATTERN,
+            DIALOG_FRAME_PATTERN,
           ],
         },
       ],

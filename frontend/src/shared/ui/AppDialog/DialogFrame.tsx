@@ -14,10 +14,11 @@ const MINIMIZE_ICON = primeSlotIcon('minimize', 20, undefined, 'bold')
 
 /** O que TODO diálogo do produto faz, qualquer que seja a casca: devolve o foco
  * ao disparador, nomeia o fechar e o maximizar no idioma da interface e não
- * arrasta. Interno de `shared/ui`, fora do barrel. As cascas — `AppDialog`, a
- * moldura de formulário, e `ConfirmDialog`, a confirmação compacta — decidem
- * tamanho, pintura e se maximiza; este componente não liga `maximizable`
- * sozinho (bloco 43).
+ * arrasta. Interno do `AppDialog`, fora do barrel: só ele o monta (catraca
+ * `DIALOG_FRAME_PATTERN` no ESLint, bloco 69), e `CrudDialog`, `ConfirmDialog` e
+ * a pré-visualização chegam aqui por ele. O `AppDialog` decide tamanho, pintura,
+ * rodapé e se maximiza; este componente não liga `maximizable` sozinho
+ * (bloco 43).
  *
  * Devolve o foco ao disparador no fechamento. O mecanismo do PrimeReact existe
  * (`onExited` -> `DomHandler.focus`) mas é INERTE aqui: ele captura dentro de um

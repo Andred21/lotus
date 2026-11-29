@@ -256,11 +256,16 @@ desenhada por gradientes presos à moldura, e a coluna de ações presa à direi
 (`stickyActionsColumn`). Abaixo de `sm` cada tabela declara o próprio piso. Colapsar coluna é
 proibido em tela com peso de auditoria.
 
-Diálogos: todos abrem a 95vw em tela estreita e ganham teto por tamanho: `sm` 32rem (512px),
-`md` 48rem (768px) e `lg` 85vw a partir de `sm` e 70vw a partir de `lg`, com teto de 84rem (para não
-virar faixa em ultrawide). Só o `lg` é maximizável (solta o teto), e nenhum é arrastável. A
-confirmação (`ConfirmDialog`) é a exceção: teto próprio de 28rem. Espaçamento interno
-padrão: cabeçalho e toolbar de cartão `16px × 12px`, célula `16px × 12px`, cabeçalho de célula
+Diálogos: todos abrem a 95vw em tela estreita e ganham teto por tamanho: `xs` 28rem (448px, a
+confirmação), `sm` 32rem (512px), `md` 48rem (768px) e `lg` 85vw a partir de `sm` e 70vw a partir
+de `lg`, com teto de 84rem (para não virar faixa em ultrawide). Só o `lg` é maximizável (solta o
+teto), e nenhum é arrastável. O tamanho vem do tipo de conteúdo, não da largura que o conteúdo
+pediria (tabela em `.claude/rules/frontend-estilizacao.md`, seção "Diálogo"). **Uma família só:** os
+quatro tamanhos têm cabeçalho e rodapé navy, e o rodapé é sempre o mesmo — `hint`, ação extra
+terciária, saída `secondary` e primário, nessa ordem; a saída existe em todo diálogo. A confirmação
+(`ConfirmDialog`) é um `xs` como os outros, sem faixa colorida: a severidade mora no ícone redondo do
+cabeçalho, sobre o navy, nos tons de `AppTag` (verde confirma, âmbar avisa, vermelho destrói).
+Espaçamento interno padrão: cabeçalho e toolbar de cartão `16px × 12px`, célula `16px × 12px`, cabeçalho de célula
 `16px × 10px`, cartão `stat` `16px × 14px`.
 
 Breakpoints Tailwind padrão; o único breakpoint de comportamento é 1024px (viewport compacta).
@@ -315,8 +320,8 @@ Contidos e precisos. Nada se infla no hover; o estado muda por tom e por traço.
   documento.
 - **Terciário (`text`):** sem fundo, rótulo `--text-color`, hover `--surface-hover`. É
   `--text-color` e não `--text-color-secondary` porque este reprova 4,5:1 sobre o hover no claro
-  (4,34:1, medido no `ArchiveSwitch`). Voltar, Cancelar e Cerrar de diálogo são terciários (o
-  Cancelar/Cerrar vira `secondary` no bloco 69).
+  (4,34:1, medido no `ArchiveSwitch`). Voltar é terciário, inclusive a ação extra do rodapé de
+  diálogo; Cancelar e Cerrar de diálogo são `secondary` (a saída, sempre presente).
 - **Escopo navy:** o topo, a sidebar (`lotus-navy`) e o cabeçalho e rodapé do diálogo são navy nos
   dois temas e **redefinem as variáveis dos papéis**, sem variante própria. Secundário
   `rgba(255,255,255,.10) → .04` (hover `.16 → .08`), traço `1px rgba(255,255,255,.18)`, rótulo

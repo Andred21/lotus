@@ -73,7 +73,7 @@ export function FormField({ label, error, readOnly, value, bind, required, hint,
           Quem decide isso é a PROP, não o conteúdo: `children` que não monta
           controle — uma `AppTag` de valor imutável, por exemplo — passa por aqui
           como se montasse, e a label sai apontando para o vazio. Aconteceu em
-          dois sítios (`StaffUserDialog`, `CertificateViewDialog`), medidos no
+          dois sítios (`StaffUserDialog`, `CertificateDialog`), medidos no
           gate do BD-16. Valor que só se lê entra por `readOnly` + `value`, que
           aceita `ReactNode` justamente para isso. */}
       <div className="mb-1 flex gap-0.5">

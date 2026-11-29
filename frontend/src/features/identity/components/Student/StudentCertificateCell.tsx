@@ -76,8 +76,8 @@ export function StudentCertificateCell({ turma }: { turma: StudentTurmaData }) {
         )}
       </div>
 
-      {/* Um aviso só, na forma que o `IssuedDialog` e o `CertificateViewDialog`
-          já usam: popup bloqueado tem texto próprio, o resto é a mensagem do
+      {/* Um aviso só, na forma que o `CertificateDialog`
+          já usa: popup bloqueado tem texto próprio, o resto é a mensagem do
           erro. Cor pelo token, nunca literal (ADR-16). */}
       {(pdf.popupBlocked || pdf.message) && (
         <span className="text-xs" style={{ color: dangerText }}>
