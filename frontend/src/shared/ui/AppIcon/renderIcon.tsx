@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
-import { AppIcon } from './AppIcon'
 import type { AppIconProps } from './AppIcon'
+import { FILE_TYPE_HUE } from './fileType'
+import { IconGlyph } from './IconGlyph'
 import type { IconProps } from '@phosphor-icons/react'
 import { ICONS } from './icons'
 import type { IconName } from './icons'
@@ -12,12 +13,16 @@ interface RenderIconOptions {
   weight?: AppIconProps['weight']
   size?: AppIconProps['size']
   className?: string
+  /** Pinta o glifo com o matiz do tipo de arquivo (`FILE_TYPE_HUE`, variável de tema),
+   * resolvido pelo nome. Nome sem matiz (zip, genérico) segue o texto. */
+  fileHue?: boolean
 }
 
 /** `IconName` vira `AppIcon`; `undefined` não renderiza nada. */
 export function renderIcon(icon: IconProp | undefined, opts: RenderIconOptions = {}): ReactNode {
   if (icon === undefined) return null
-  return <AppIcon name={icon} weight={opts.weight} size={opts.size} className={opts.className} />
+  const color = opts.fileHue ? FILE_TYPE_HUE[icon] : undefined
+  return <IconGlyph name={icon} weight={opts.weight} size={opts.size} className={opts.className} color={color} />
 }
 
 interface PrimeSlotOptions {
@@ -30,11 +35,20 @@ interface PrimeSlotOptions {
  * `Menu`, `FileUpload`) aceitam.
  * `IconName` vira função: nó solto perderia a classe do slot (`p-button-icon-left`,
  * que dá o espaço entre ícone e rótulo), e a função recebe `iconProps` para devolvê-la.
+ * `opts` leva peso e tamanho: quem é dono do controle (`AppButton`, `AppMenu`,
+ * `AppFileUpload`) decide, o sítio não.
  */
-export function primeIcon(icon: IconProp | undefined, className?: string) {
+export function primeIcon(
+  icon: IconProp | undefined,
+  className?: string,
+  opts: { weight?: AppIconProps['weight']; size?: AppIconProps['size']; fileHue?: boolean } = {},
+) {
   if (icon === undefined) return icon
   return (options: PrimeSlotOptions) =>
-    renderIcon(icon, { className: [options.iconProps?.className, className].filter(Boolean).join(' ') || undefined })
+    renderIcon(icon, {
+      ...opts,
+      className: [options.iconProps?.className, className].filter(Boolean).join(' ') || undefined,
+    })
 }
 
 /**
@@ -48,9 +62,15 @@ export function primeIcon(icon: IconProp | undefined, className?: string) {
  *
  * `className` soma à classe do slot (o `animate-spin` do spinner). `px` é o
  * tamanho do ícone no slot (20 por padrão, o `md` do `AppIcon`; 16 no check):
- * o Phosphor não responde a `font-size`.
+ * o Phosphor não responde a `font-size`. `weight` é `regular` (informativo) por
+ * padrão; slot clicável, como o olho do `AppPassword`, passa `bold`.
  */
-export function primeSlotIcon(name: IconName, px = 20, className?: string) {
+export function primeSlotIcon(
+  name: IconName,
+  px = 20,
+  className?: string,
+  weight: AppIconProps['weight'] = 'regular',
+) {
   const Glyph = ICONS[name]
   return (options: { iconProps?: object }) => {
     const props = (options.iconProps ?? {}) as IconProps
@@ -59,6 +79,6 @@ export function primeSlotIcon(name: IconName, px = 20, className?: string) {
     // `aria-hidden` num `role="button"` o tira da árvore de acessibilidade.
     const decorative = props.role === undefined && props['aria-label'] === undefined
     const merged = [props.className, className].filter(Boolean).join(' ') || undefined
-    return <Glyph weight="regular" size={px} aria-hidden={decorative || undefined} {...props} className={merged} />
+    return <Glyph weight={weight} size={px} aria-hidden={decorative || undefined} {...props} className={merged} />
   }
 }

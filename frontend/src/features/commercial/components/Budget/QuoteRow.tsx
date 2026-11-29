@@ -80,15 +80,16 @@ export function QuoteRow({
            * tema o destrutivo saía 2px mais alto, 32px mais largo e dois pontos
            * maior que o construtivo (f1 UI-02, run de 2026-08-28); com o
            * `size="small"` do Prime sobrava o degrau inverso, 40 contra 44 (run
-           * 5 de 2026-08-30). O `border-2` fecha os 2px que faltavam: o
-           * `compact` do Aprobar traz borda de 2px pela camada de marca, e o
-           * `outlined` do Prime desenha 1px. O `severity` segue sendo o sinal do
-           * destrutivo. */
+           * 5 de 2026-08-30). Sem classe de borda: o `compact` do Aprobar pinta
+           * `border: 1px solid` pela camada de marca e o `outlined` do Prime
+           * desenha 1px também, então os dois fecham na mesma altura (um
+           * `border-2` aqui deixava a recusa 2px maior). O `severity` segue
+           * sendo o sinal do destrutivo. */
           <AppButton
             label={t('quote.reject')}
             severity="danger"
             outlined
-            className="border-2 px-3 py-2.5 text-sm"
+            className="px-3 py-2.5 text-sm"
             onClick={onReject}
           />
         )}
@@ -99,10 +100,10 @@ export function QuoteRow({
 
       <div className="flex items-center gap-1">
         {(quote.status !== 'approved' || canManageApproved) && onEdit && (
-          <AppButton icon="edit" text aria-label={t('common.edit')} onClick={onEdit} />
+          <AppButton icon="edit" text aria-label={t('common.edit')} tooltip={t('common.edit')} tooltipOptions={{ position: 'left' }} onClick={onEdit} />
         )}
         {quote.status !== 'approved' && onRemove && (
-          <AppButton icon="delete" text severity="danger" aria-label={t('common.delete')} onClick={onRemove} />
+          <AppButton icon="delete" text severity="danger" aria-label={t('common.delete')} tooltip={t('common.delete')} tooltipOptions={{ position: 'left' }} onClick={onRemove} />
         )}
       </div>
 
@@ -112,7 +113,7 @@ export function QuoteRow({
           file={current}
           onPreview={preview.open}
           onUpload={onUpload}
-          uploadLabel={t('common.uploadNamed', { tipo: documento })}
+          uploadLabel={t('common.uploadFileNamed', { tipo: documento })}
           replaceLabel={t('common.replaceNamed', { tipo: documento })}
           removeLabel={t('common.deleteNamed', { tipo: documento })}
           uploading={uploading}

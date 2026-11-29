@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
+import { AppIcon } from '../AppIcon'
 import { AppSubNav } from './AppSubNav'
 
 const items = [
@@ -35,5 +36,25 @@ describe('AppSubNav', () => {
     expect(outro.style.borderBottom).toContain('transparent')
     expect(outro.style.borderBottom).not.toContain('--brand-ink')
     expect(outro.style.fontWeight).toBe('')
+  })
+
+  /** D7 do bloco 68: o item ativo leva o glifo em fill, o inativo em bold. */
+  it('AppSubNav: item ativo fill, inativo bold', () => {
+    const desenho = (weight: 'bold' | 'fill') =>
+      render(<AppIcon name="certificate" weight={weight} size="md" />).container.querySelector('svg')?.innerHTML
+    const comIcone = [
+      { key: 'certificados', label: 'Certificados', icon: 'certificate' as const },
+      { key: 'otro', label: 'Otro', icon: 'certificate' as const },
+    ]
+    render(<AppSubNav items={comIcone} activeKey="certificados" onSelect={() => {}} ariaLabel="Submódulos" />)
+
+    expect(screen.getByRole('button', { name: 'Certificados' }).querySelector('svg')?.innerHTML).toBe(desenho('fill'))
+    expect(screen.getByRole('button', { name: 'Otro' }).querySelector('svg')?.innerHTML).toBe(desenho('bold'))
+  })
+
+  it('AppSubNav: item sem icon segue sem glifo', () => {
+    render(<AppSubNav items={items} activeKey="certificados" onSelect={() => {}} ariaLabel="Submódulos" />)
+
+    expect(screen.getByRole('button', { name: 'Certificados' }).querySelector('svg')).toBeNull()
   })
 })

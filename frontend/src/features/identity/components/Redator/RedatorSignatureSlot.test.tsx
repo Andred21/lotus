@@ -66,11 +66,11 @@ describe('RedatorSignatureSlot', () => {
     expect(screen.getByText('signature.hint')).toBeTruthy()
   })
 
-  it('em edição sem firma mostra só o enviar, com o nome de enviar assinatura', () => {
+  it('em edição sem firma mostra só o enviar, com o nome de enviar arquivo, que leva o tipo', () => {
     montar()
 
     expect(screen.getByText('common.notLoaded')).toBeTruthy()
-    expect(nomesDosIcones()).toEqual(['redator.signatureChoose'])
+    expect(nomesDosIcones()).toEqual(['common.uploadFileNamed'])
   })
 
   it('escolher a imagem mostra a prévia abaixo da linha, e Confirmar sobe o PNG limpo', async () => {

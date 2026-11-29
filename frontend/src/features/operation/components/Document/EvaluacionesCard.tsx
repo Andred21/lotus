@@ -74,12 +74,14 @@ export function EvaluacionesCard({
           const bloqueante = type === 'EVALUACION_REDATOR'
           return (
             <section key={type} className="rounded-surface border p-2" style={{ borderColor: 'var(--surface-border)' }}>
-              <header className="flex items-center justify-between gap-2">
+              {/* `flex-wrap`: mesma razão do `DocumentTypeCard`, a 390 a tag e o enviar não cabem juntos. */}
+              <header className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
                 <AppTag value={tag(type)} severity="secondary" className="text-sm px-3 py-1" />
                 {canUpload(type) && (
                   <AppFileUpload
                     accept="application/pdf"
-                    accessibleName={t('common.uploadNamed', { tipo })}
+                    chooseLabel={t('common.uploadFile')}
+                    accessibleName={t('common.uploadFileNamed', { tipo })}
                     disabled={uploading}
                     onSizeReject={setSizeError}
                     uploadHandler={(e) => send(type, e)}

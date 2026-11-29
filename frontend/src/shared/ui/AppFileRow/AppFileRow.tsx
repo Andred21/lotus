@@ -2,27 +2,27 @@ import type { ReactNode } from 'react'
 import { formatFileSize } from '@shared/lib/upload'
 import { formatDate } from '@shared/lib'
 import { technicalDataClass } from '../typography'
-import { AppIcon, type IconName } from '../AppIcon'
+import { AppIcon, FILE_TYPE_HUE, type IconName } from '../AppIcon'
 
 /** Ícone e cor por tipo. Decide por mime (spec D7); extensão é fallback quando
- * o mime é null. Cor por palette var do Lara, composta com --surface-card no
- * fundo para funcionar nos dois temas (os palette vars não invertem). */
+ * o mime é null. A cor vem da fonte única `FILE_TYPE_HUE` (variável por tema,
+ * §6.7) e o chip a compõe com --surface-card, na mistura do tema. */
 function fileIcon(mime: string | null | undefined, name: string): { icon: IconName; hue: string } {
   const ext = name.split('.').pop()?.toLowerCase() ?? ''
   const is = (m: string, ...exts: string[]) => mime === m || (!mime && exts.includes(ext))
 
   if (mime?.startsWith('image/') || (!mime && ['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(ext))) {
-    return { icon: 'image', hue: 'var(--blue-500)' }
+    return { icon: 'image', hue: FILE_TYPE_HUE.image! }
   }
-  if (is('application/pdf', 'pdf')) return { icon: 'filePdf', hue: 'var(--red-500)' }
+  if (is('application/pdf', 'pdf')) return { icon: 'filePdf', hue: FILE_TYPE_HUE.filePdf! }
   if (
     mime?.includes('spreadsheet') || mime === 'text/csv' ||
     (!mime && ['xlsx', 'xls', 'csv'].includes(ext))
   ) {
-    return { icon: 'fileSheet', hue: 'var(--green-500)' }
+    return { icon: 'fileSheet', hue: FILE_TYPE_HUE.fileSheet! }
   }
   if (mime?.includes('word') || (!mime && ['doc', 'docx'].includes(ext))) {
-    return { icon: 'fileDoc', hue: 'var(--indigo-500)' }
+    return { icon: 'fileDoc', hue: FILE_TYPE_HUE.fileDoc! }
   }
   return { icon: 'file', hue: 'var(--text-color-secondary)' }
 }
@@ -73,7 +73,7 @@ export function AppFileRow({ name, mime, size, createdAt, actions }: AppFileRowP
     <div className="flex flex-wrap items-center justify-end gap-3">
       <span
         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control"
-        style={{ background: `color-mix(in srgb, ${hue} 12%, var(--surface-card))`, color: hue }}
+        style={{ background: `color-mix(in srgb, ${hue} var(--file-chip-mix), var(--surface-card))`, color: hue }}
       >
         <AppIcon name={icon} />
       </span>

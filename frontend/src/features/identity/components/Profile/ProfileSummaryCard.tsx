@@ -54,7 +54,7 @@ export function ProfileSummaryCard({ redator }: { redator: RedatorProfileData })
           label={t('profile.summary.goToDashboard')}
           icon="arrowRight"
           iconPos="right"
-          outlined
+          variant="secondary"
           className="w-full"
           onClick={() => navigate('/')}
         />

@@ -33,4 +33,12 @@ describe('CommercialPage', () => {
     expect(screen.queryByTestId('budgets-table')).not.toBeNull()
     expect(screen.queryByTestId('clients-table')).toBeNull()
   })
+
+  /** UI-03 da passada da Task 9: medido em 390x844, a régua tinha 306px de aba numa faixa de
+   * 261 e "Clientes" aparecia cortada, sem seta. `scrollable` liga as setas. */
+  it('a régua de abas rola quando transborda, com seta', () => {
+    const { container } = renderWithProviders(<CommercialPage />, { route: '/' })
+
+    expect(container.querySelector('.p-tabview-scrollable')).not.toBeNull()
+  })
 })

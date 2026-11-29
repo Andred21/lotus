@@ -106,7 +106,7 @@ export function UserMenu() {
           <span className="block truncate text-sm text-white/75">{role && roleLabel(role, t)}</span>
         </span>
 
-        <AppIcon name="chevronDown" />
+        <AppIcon name="chevronDown" weight="bold" />
 
       </AppButton>
 

@@ -35,8 +35,8 @@ export function CommercialPage() {
   return (
     <ModulePage title={t('module.comercial.title')} description={t('module.comercial.description')}>
       <AppCard>
-        <ModuleTabs activeIndex={index} onTabChange={(e) => setTab(e.index)}>
-          <ModuleTab header={t('budget.tab')}>
+        <ModuleTabs scrollable activeIndex={index} onTabChange={(e) => setTab(e.index)}>
+          <ModuleTab header={t('budget.tab')} icon="document">
             <BudgetsTable
               budgets={fonteOrcamentos.items}
               loading={fonteOrcamentos.loading}
@@ -48,12 +48,12 @@ export function CommercialPage() {
               busy={budgetsArchived.restoring}
               actions={
                 can('commercial.budget.create')
-                  ? <AppButton variant="primary" label={t('budget.new')} icon='file' onClick={budgets.openCreate} />
+                  ? <AppButton variant="primary" label={t('budget.new')} icon='documentAdd' onClick={budgets.openCreate} />
                   : undefined
               }
             />
           </ModuleTab>
-          <ModuleTab header={t('client.tabClients')}>
+          <ModuleTab header={t('client.tabClients')} icon="building">
             <ClientsTable
               clients={fonteClientes.items}
               loading={fonteClientes.loading}
@@ -67,7 +67,7 @@ export function CommercialPage() {
               onView={clients.openView}
               actions={
                 can('commercial.client.create')
-                  ? <AppButton variant="primary" label={t('client.new')} icon="userAdd" onClick={clients.openCreate} />
+                  ? <AppButton variant="primary" label={t('client.new')} icon="add" onClick={clients.openCreate} />
                   : undefined
               }
             />

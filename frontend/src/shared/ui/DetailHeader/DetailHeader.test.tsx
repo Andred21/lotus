@@ -173,11 +173,14 @@ it('o "Voltar" não veste a marca — é ação terciária', () => {
   )
 
   const voltar = screen.getByRole('button', { name: /Volver/ })
-  expect(voltar.className).not.toContain('border-[var(--brand-ink)]')
+  expect(voltar.className).not.toContain('lotus-btn-primary')
   expect(voltar.className).toContain('p-button-text')
   expect(voltar.querySelector('svg')).not.toBeNull()
-  // A tinta secundária sobe para a do corpo no hover. Por `className` com
-  // variável, e não por `style` inline: `style` não expressa `:hover`, e um
-  // comentário prometendo o que a grafia não faz é a próxima leitura errada.
-  expect(voltar.className).toContain('hover:text-[var(--text-color)]')
+  // A tinta secundária sobe para a do corpo no hover, pelas variáveis do terciário:
+  // a regra do papel (`brand-theme.css`) é sem layer e vence `text-[...]`, então
+  // utility de cor aqui não faria nada. A regra lê as duas variáveis
+  // (`tests/button-roles.test.ts`).
+  expect(voltar.className).toContain('[--btn-tertiary-ink:var(--text-color-secondary)]')
+  expect(voltar.className).toContain('[--btn-tertiary-ink-hover:var(--text-color)]')
+  expect(voltar.className).not.toMatch(/(^|\s)(hover:)?text-\[/)
 })

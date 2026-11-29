@@ -24,10 +24,12 @@ const Flag = ({ code, className }: { code: keyof typeof FLAGS; className?: strin
  * abre o AppMenu com as 3 línguas — cada item com sua bandeira (SVG local no
  * ícone do item) chamando i18n.changeLanguage.
  *
- * `surface` escolhe o gatilho: `shell` (header, sobre o navy) ou `page` (login,
- * sobre o cartão branco), onde o gatilho é o `compact` da marca.
+ * O gatilho é `secondary` no topo e no login: quem muda a cara é a superfície onde
+ * pousa (o escopo navy do `Header`), não uma prop. Aperta a geometria por `className`
+ * porque cabe menos que o botão do tema, mas tem a ALTURA do só-ícone ao lado (§7.4),
+ * lida da mesma variável.
  */
-export function LanguageMenu({ surface = 'shell' }: { surface?: 'shell' | 'page' }) {
+export function LanguageMenu() {
   const { t, i18n } = useTranslation()
   const menuRef = useRef<AppMenuRef>(null)
 
@@ -57,8 +59,8 @@ export function LanguageMenu({ surface = 'shell' }: { surface?: 'shell' | 'page'
   return (
     <>
       <AppButton
-        variant={surface === 'page' ? 'compact' : 'shell'}
-        className={surface === 'page' ? undefined : 'px-3 py-2.5 text-sm'}
+        variant="secondary"
+        className="h-(--btn-icon-size) gap-1 px-3 text-sm"
         aria-label={`${t('common.language')}: ${current.label}`}
         onClick={(e) => menuRef.current?.toggle(e)}
       >

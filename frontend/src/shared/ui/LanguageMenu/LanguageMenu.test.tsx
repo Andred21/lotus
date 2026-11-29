@@ -21,11 +21,12 @@ const abrirMenu = () => {
 }
 
 describe('LanguageMenu', () => {
-  it('controles do header usam shell: o botão do idioma não traz a marca dos dois temas', () => {
+  it('o gatilho do idioma é secondary: sem tinta do shell e sem classe dark:', () => {
     render(<LanguageMenu />)
 
     const gatilho = screen.getByLabelText('common.language: EN')
-    expect(gatilho.className).toContain('text-[var(--shell-ink)]')
+    expect(gatilho.className).toContain('lotus-btn-secondary')
+    expect(gatilho.className).not.toContain('--shell-ink')
     expect(gatilho.className).not.toContain('dark:')
   })
 

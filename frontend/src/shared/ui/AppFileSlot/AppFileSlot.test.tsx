@@ -20,17 +20,17 @@ const arquivo = {
 const nomesDosBotoes = () => screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'))
 
 describe('AppFileSlot — vazio', () => {
-  it('mostra "não carregado" e só o enviar, com o nome common.upload', () => {
+  it('mostra "não carregado" e só o enviar, com o nome do texto visível (common.uploadFile)', () => {
     render(<AppFileSlot file={null} onPreview={() => {}} onUpload={() => {}} />)
 
     expect(screen.getByText('common.notLoaded')).toBeTruthy()
-    expect(nomesDosBotoes()).toEqual(['common.upload'])
+    expect(nomesDosBotoes()).toEqual(['common.uploadFile'])
   })
 
   it('o rótulo da tela vence o padrão', () => {
-    render(<AppFileSlot file={null} onPreview={() => {}} onUpload={() => {}} uploadLabel="Subir CV" />)
+    render(<AppFileSlot file={null} onPreview={() => {}} onUpload={() => {}} uploadLabel="common.uploadFile: CV" />)
 
-    expect(nomesDosBotoes()).toEqual(['Subir CV'])
+    expect(nomesDosBotoes()).toEqual(['common.uploadFile: CV'])
   })
 
   it('sem onUpload não há enviar (só leitura)', () => {
@@ -40,9 +40,38 @@ describe('AppFileSlot — vazio', () => {
     expect(screen.queryAllByRole('button')).toHaveLength(0)
   })
 
-  it('o disparador só-ícone tem dica traduzida, nunca "Choose"', async () => {
+  it('vazio mostra Subir arquivo com rótulo e classe do secundário', () => {
     render(<AppFileSlot file={null} onPreview={() => {}} onUpload={() => {}} />)
-    const botao = screen.getByRole('button', { name: 'common.upload' })
+
+    const botao = screen.getByRole('button', { name: 'common.uploadFile' })
+    expect(botao.textContent).toContain('common.uploadFile')
+    expect(botao.className).toContain('lotus-btn-secondary')
+    expect(botao.className).not.toContain('p-button-icon-only')
+  })
+
+  /** UI-01 da passada da Task 9: o rótulo não quebra de linha, então a linha do slot vazio é
+   * quem cede, descendo o botão quando o "não carregado" e ele não cabem lado a lado. */
+  it('vazio, a linha do enviar quebra em vez de empurrar o botão para fora do cartão', () => {
+    render(<AppFileSlot file={null} onPreview={() => {}} onUpload={() => {}} />)
+
+    expect(screen.getByText('common.notLoaded').parentElement!.className).toContain('flex-wrap')
+  })
+})
+
+describe('AppFileSlot — com arquivo', () => {
+  it('mostra o nome e as quatro ações na ordem ver, baixar, substituir, excluir', () => {
+    render(<AppFileSlot file={arquivo} onPreview={() => {}} onUpload={() => {}} onRemove={() => {}} />)
+
+    expect(screen.getByText('cv-juan.pdf')).toBeTruthy()
+    expect(nomesDosBotoes()).toEqual(['common.preview', 'common.download', 'common.replace', 'common.delete'])
+  })
+
+  it('com arquivo, substituir é só-ícone, com dica traduzida e sem o secundário', async () => {
+    render(<AppFileSlot file={arquivo} onPreview={() => {}} onUpload={() => {}} />)
+    const botao = screen.getByRole('button', { name: 'common.replace' })
+
+    expect(botao.className).toContain('p-button-icon-only')
+    expect(botao.className).not.toContain('lotus-btn-secondary')
     expect(botao.textContent).not.toContain('Choose')
 
     // O invólucro é o `span` que carrega a dica: o `FileUpload` não tem prop dela.
@@ -53,17 +82,8 @@ describe('AppFileSlot — vazio', () => {
       expect(el).not.toBeNull()
       return el!
     })
-    expect(dica.textContent).toBe('common.upload')
+    expect(dica.textContent).toBe('common.replace')
     expect(dica.className).toContain('p-tooltip-left')
-  })
-})
-
-describe('AppFileSlot — com arquivo', () => {
-  it('mostra o nome e as quatro ações na ordem ver, baixar, substituir, excluir', () => {
-    render(<AppFileSlot file={arquivo} onPreview={() => {}} onUpload={() => {}} onRemove={() => {}} />)
-
-    expect(screen.getByText('cv-juan.pdf')).toBeTruthy()
-    expect(nomesDosBotoes()).toEqual(['common.preview', 'common.download', 'common.replace', 'common.delete'])
   })
 
   it('sem onUpload não há substituir', () => {

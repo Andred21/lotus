@@ -37,6 +37,22 @@ describe('AppFileActions — baixar é UM controle, com nome (UI-05)', () => {
   })
 })
 
+/** Bloco 68, §6.3: ver e baixar não levam cor própria; `text` só-ícone sem severidade é
+ * o que a regra da tinta de ação do tema pinta, e a lixeira segue `danger`. */
+describe('AppFileActions — tinta de ação', () => {
+  it('ver e baixar são text icon-only sem severidade; excluir é danger', () => {
+    render(<AppFileActions file={arquivo} onPreview={() => {}} onRemove={() => {}} />)
+
+    for (const nome of ['common.preview', 'common.download']) {
+      const classes = screen.getByRole('button', { name: nome }).className
+      expect(classes).toContain('p-button-text')
+      expect(classes).toContain('p-button-icon-only')
+      expect(classes).not.toMatch(/p-button-(plain|danger|secondary|info|success|warning|help|contrast)/)
+    }
+    expect(screen.getByRole('button', { name: 'common.delete' }).className).toContain('p-button-danger')
+  })
+})
+
 /**
  * Bloco 47 (decisão do João, 2026-11-01): todo excluir de arquivo confirma
  * antes. O CV do redator excluía direto, e arquivo de peso legal some sem volta.

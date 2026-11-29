@@ -832,6 +832,8 @@ fora da spec do 42. A tabela ganhou as duas linhas acima, medidas pela `auditar-
 `shared/ui/typography.ts` ou o `FormSection`/`SectionLabel`. Revisar em **2026-11-15**. **Disparado em 2026-11-23
 (item 60), não pago:** o bloco acrescentou à rule a linha do `<RecordCode>` e o parágrafo do código de registro,
 sem tocar a tabela de tipografia nem o D-63; o gatilho não se desarma por isso.
+**Disparado de novo em 2026-11-28 (item 68), não pago:** o bloco acrescentou à rule a seção de ícone, os
+papéis de botão e a regra do default de ícone no wrapper, sem tocar a tabela de tipografia nem o D-63.
 
 A revisão do item 46 (Q-2, `CONFIRMED`) mediu que a tabela de tipografia da rule
 (`.claude/rules/frontend-estilizacao.md:37`) e o parágrafo do D-63 (`:74-78`) ainda descrevem uma
@@ -975,6 +977,8 @@ ficaram verdes.
 **Bloco:** — (aberta em 2026-11-27, pelo fechamento do 66) · **Gatilho:** o João decidir cada linha,
 ou bloco que tocar `COL.*`/`AppDataTable`, `nav.short.*`, `useHistorial.ts`, `RankingsPanel` ou o
 `EvaluacionesCard`. Revisar em **2026-12-11**.
+**Disparado em 2026-11-28 (item 68), não pago:** o bloco tirou o `icon: 'upload'` repetido do
+`EvaluacionesCard` e não tocou a hierarquia de títulos.
 
 Medido em 2026-11-27, no `/finalizar-bloco 66`; origem em `blocos/66-frontend-identidade-graficos-e-acessibilidade/fechamento.md`
 (seção "Achados da passada e da execução") e em `revisao.md` (Q-3 e Q-4 da rodada 2).
@@ -997,3 +1001,23 @@ Medido em 2026-11-27, no `/finalizar-bloco 66`; origem em `blocos/66-frontend-id
   reescreve o texto a cada tecla; só valores de sete dígitos em UF caem no caso.
 - **Q-4 da rodada 2:** `quote.ufAmbiguous` não mostra como digitar três casas decimais (`12,345`
   recusado, saída `12,3450`).
+
+## P-122 — dois avisos de React em toda página com abas: `prevButton` e `nextButton` chegam ao DOM
+
+**Bloco:** — (aberta em 2026-11-28, pelo fechamento do 68) · **Gatilho:** o João escolher entre `pnpm patch` do
+PrimeReact e esconder as setas do Prime por CSS, ou bloco que tocar o `AppTabView`. Revisar em **2026-12-12**.
+
+Medido em 2026-11-28, na passada visual do 68 (achado UI-06); origem em
+`blocos/68-frontend-botoes-e-iconografia/fechamento.md` (seção "Achados UI-01 a UI-07") e em `rulings.md`
+(ruling da Task 9).
+
+- **O que se vê:** o console de dev mostra dois erros de React, um para `prevButton` e outro para `nextButton`,
+  em toda página com abas. Só aparece em dev.
+- **Por que ficou aberta:** o `AppTabView` passa as setas de rolagem por `prevButton`/`nextButton`
+  (`frontend/src/shared/ui/AppTabView/AppTabView.tsx`, objeto `SCROLL_ICONS`), que existem em runtime no
+  `tabview.cjs.js` e faltam no `TabViewProps`. O PrimeReact 10.9.8 espalha essas props na `div` do `TabView`, e
+  nenhuma saída coube dentro do wrapper. O erro vem do bloco 64; o 68 só trocou o peso das setas para bold.
+- **Saídas medidas:** `pnpm patch primereact`, para o `TabView` parar de espalhar as duas props, ou tirar as setas do
+  Prime e desenhá-las por CSS. A decisão é do João; o 68 a converteu em pendência em vez de pagá-la.
+- **Fecha com:** um teste do `AppTabView` que falha se o render emitir `console.error`, e as duas setas de
+  rolagem funcionando nas telas com abas rolantes (Personas, Comercial, Turma).

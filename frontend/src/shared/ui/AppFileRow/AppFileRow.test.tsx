@@ -92,4 +92,38 @@ describe('AppFileRow', () => {
     const meta = screen.getByText(/\b1 KB\b/)
     expect(meta.className).toContain('font-mono')
   })
+
+  // §6.7: a cor do tipo vem da fonte única (FILE_TYPE_HUE), por tema, e não da
+  // rampa do Lara (os palette vars não invertem no escuro).
+  describe('cor do tipo', () => {
+    const chip = (props: { name: string; mime?: string | null }) =>
+      render(<AppFileRow {...props} />).container.querySelector<HTMLElement>('span.rounded-control')!
+
+    it('PDF lê var(--file-pdf)', () => {
+      expect(chip({ name: 'a.pdf', mime: 'application/pdf' }).getAttribute('style')).toContain('var(--file-pdf)')
+    })
+
+    it('Word lê var(--file-doc), e o índigo sai', () => {
+      const style = chip({ name: 'a.docx', mime: 'application/msword' }).getAttribute('style')
+      expect(style).toContain('var(--file-doc)')
+      expect(style).not.toContain('indigo')
+    })
+
+    it('planilha lê var(--file-sheet) e imagem var(--file-image), não mais o azul do Word', () => {
+      expect(chip({ name: 'a.xlsx', mime: null }).getAttribute('style')).toContain('var(--file-sheet)')
+      const img = chip({ name: 'a.png', mime: 'image/png' }).getAttribute('style')
+      expect(img).toContain('var(--file-image)')
+      expect(img).not.toContain('blue')
+    })
+
+    it('a mistura do chip é a variável do tema, sobre o card', () => {
+      const style = chip({ name: 'a.pdf', mime: 'application/pdf' }).getAttribute('style')
+      expect(style).toContain('var(--file-chip-mix)')
+      expect(style).toContain('var(--surface-card)')
+    })
+
+    it('tipo sem cor própria segue o cinza secundário', () => {
+      expect(chip({ name: 'a.bin', mime: 'application/octet-stream' }).getAttribute('style')).toContain('--text-color-secondary')
+    })
+  })
 })

@@ -24,7 +24,8 @@ export type AppFileSlotProps<T extends SlotFile> = RemovalProps<T> & {
   onPreview: (file: T) => void
   /** Ausente = sem enviar nem substituir (só leitura). */
   onUpload?: (e: FileUploadHandlerEvent) => void
-  /** Nome acessível e dica do enviar. Default `common.upload`. */
+  /** Nome acessível do enviar. Default `common.uploadFile`, o próprio texto visível. Se a tela
+   * passar o seu (com o tipo), ele COMEÇA pelo texto visível (WCAG 2.5.3): `common.uploadFileNamed`. */
   uploadLabel?: string
   /** Nome acessível e dica do substituir. Default `common.replace`. Onde a tela
    * repete o verbo para vários documentos, o nome leva o tipo (D-23). */
@@ -43,7 +44,7 @@ export type AppFileSlotProps<T extends SlotFile> = RemovalProps<T> & {
 
 /**
  * Slot de arquivo: cartão com título, a linha do arquivo e as ações só-ícone, na
- * ordem ver, baixar, substituir, excluir. Vazio mostra "não carregado" e o enviar.
+ * ordem ver, baixar, substituir, excluir. Vazio mostra "não carregado" e o enviar, com rótulo.
  *
  * Nasce do cartão de documentos do redator e vale para o produto inteiro
  * (bloco 47). Reverte a D8 da spec de upload de 2026-07-31, que rejeitou um slot
@@ -70,7 +71,9 @@ export function AppFileSlot<T extends SlotFile>({
 }: AppFileSlotProps<T>) {
   const { t } = useTranslation()
 
-  const picker = (label: string) =>
+  // `rotulado`: o enviar do slot vazio mostra "Subir arquivo" e veste o secundário (§6.7);
+  // o substituir da linha segue só-ícone. O nome acessível é o da tela nos dois (D-23).
+  const picker = (label: string, rotulado = false) =>
     onUpload && (
       <AppFileUpload
         accessibleName={label}
@@ -79,6 +82,7 @@ export function AppFileSlot<T extends SlotFile>({
         disabled={uploading}
         onSizeReject={onSizeReject}
         uploadHandler={onUpload}
+        {...(rotulado ? { chooseLabel: t('common.uploadFile') } : null)}
       />
     )
 
@@ -118,9 +122,9 @@ export function AppFileSlot<T extends SlotFile>({
     )
   } else {
     body = (
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs" style={{ color: 'var(--text-color-secondary)' }}>{t('common.notLoaded')}</p>
-        {picker(uploadLabel ?? t('common.upload'))}
+        {picker(uploadLabel ?? t('common.uploadFile'), true)}
       </div>
     )
   }

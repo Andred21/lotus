@@ -87,7 +87,7 @@ export function BudgetsTable({
       }
       emptyState={
         <AppEmptyState
-          icon={archived ? 'archive' : 'file'}
+          icon={archived ? 'archive' : 'document'}
           title={archived ? t('archive.empty') : t('budget.empty')}
           description={archived ? t('archive.emptyHint') : t('budget.emptyHint')}
           action={archived ? undefined : actions}

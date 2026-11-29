@@ -80,7 +80,34 @@ describe('EvaluacionesCard', () => {
     montar({ canUpload: (type) => type === 'EVALUACION_CLIENTE' })
 
     expect(screen.getAllByRole('button', { name: /Subir/ })).toHaveLength(1)
-    expect(screen.getByRole('button', { name: 'Subir Evaluación Cliente' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Subir archivo: Evaluación Cliente' })).toBeTruthy()
+  })
+
+  it('o nome acessível de cada enviar COMEÇA pelo texto visível e acrescenta o tipo (WCAG 2.5.3)', () => {
+    montar()
+
+    const botoes = screen.getAllByText(esCL.common.uploadFile).map((el) => el.closest('[role="button"]')!)
+    const nomes = botoes.map((b) => b.getAttribute('aria-label')!)
+    for (const nome of nomes) expect(nome.startsWith(esCL.common.uploadFile)).toBe(true)
+    // Três botões iguais por fora: só o tipo os distingue.
+    expect(new Set(nomes).size).toBe(3)
+  })
+
+  it('o enviar de cada slot é Subir arquivo, secundário e com rótulo', () => {
+    montar()
+
+    const botoes = screen.getAllByText(esCL.common.uploadFile).map((el) => el.closest('[role="button"]')!)
+    expect(botoes).toHaveLength(3)
+    for (const b of botoes) expect(b.className).toContain('lotus-btn-secondary')
+  })
+
+  /** UI-01 da passada da Task 9: a 390 o cabeçalho do slot (tag e "Subir archivo") não cabia em
+   * linha única e o botão saía do cartão. Em jsdom não há layout; guarda-se a classe. */
+  it('o cabeçalho de cada slot quebra linha, e o enviar fica dentro do cartão', () => {
+    montar()
+
+    const botoes = screen.getAllByText(esCL.common.uploadFile).map((el) => el.closest('[role="button"]')!)
+    for (const b of botoes) expect(b.closest('header')!.className.split(/\s+/)).toContain('flex-wrap')
   })
 
   it('a lixeira só aparece onde canRemove', () => {

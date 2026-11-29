@@ -16,7 +16,8 @@ export type AppMenuItem = Omit<PrimeMenuItem, 'icon' | 'items'> & {
 function toPrimeItem({ icon, items, ...item }: AppMenuItem): PrimeMenuItem {
   return {
     ...item,
-    icon: isValidElement(icon) ? icon : primeIcon(icon),
+    // Peso de ação também no item apagado: o peso é do papel, não do estado.
+    icon: isValidElement(icon) ? icon : primeIcon(icon, undefined, { weight: 'bold' }),
     items: items?.map(toPrimeItem),
   }
 }

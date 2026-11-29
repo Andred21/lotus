@@ -11,28 +11,36 @@ vi.mock('react-i18next', async (importOriginal) => {
   }
 })
 
-/** B-5 (D4): o par mora no header (azul-poste fixo) e no login (idem) — os dois
- * controles são `shell`, idênticos nos dois temas. */
+/** Bloco 68, §6.4: idioma e tema são `secondary` no topo e no login. Quem dá a versão
+ * translúcida no topo é o escopo navy (`lotus-navy` no `Header`), não uma variante. */
 describe('AppearanceControls', () => {
-  it('controles do header usam shell: toggle de tema sem classe dark:', () => {
-    render(<AppearanceControls />)
-
+  it('idioma e tema usam secondary no topo e no login', () => {
+    const { unmount } = render(<AppearanceControls />)
     const toggle = screen.getByLabelText('common.toggleTheme')
-    expect(toggle.className).toContain('text-[var(--shell-ink)]')
-    expect(toggle.className).not.toContain('dark:')
+    const idioma = screen.getByRole('button', { name: /common\.language/ })
+
+    for (const botao of [toggle, idioma]) {
+      expect(botao.className).toContain('lotus-btn-secondary')
+      expect(botao.className).not.toContain('--shell-ink')
+      expect(botao.className).not.toContain('dark:')
+    }
+    unmount()
   })
 
-  it('surface="page" devolve a marca do tema claro: iconToggle no tema, compact no idioma', () => {
-    render(<AppearanceControls surface="page" />)
+  it('o toggle de tema é só-ícone e o idioma leva rótulo', () => {
+    render(<AppearanceControls />)
 
-    const toggle = screen.getByLabelText('common.toggleTheme')
-    expect(toggle.className).toContain('border-[var(--brand-ink)]')
-    expect(toggle.className).not.toContain('--shell-ink')
+    expect(screen.getByLabelText('common.toggleTheme').className).toContain('p-button-icon-only')
+    expect(screen.getByRole('button', { name: /common\.language/ }).className).not.toContain('p-button-icon-only')
+  })
 
-    const idioma = screen.getByRole('button', { name: /common\.language/ })
-    expect(idioma.className).toContain('border-[var(--brand-ink)]')
-    expect(idioma.className).toContain('px-3 py-2.5 text-sm')
-    expect(idioma.className).not.toContain('--shell-ink')
+  /** §7.4: ao lado do só-ícone quadrado, o gatilho de idioma (com rótulo) tem a MESMA altura, e
+   * a lê da variável do só-ícone em vez de repetir o número. Em jsdom não há layout; o que
+   * se guarda é a classe que a garante. */
+  it('o idioma tem a altura do só-ícone, lida da mesma variável', () => {
+    render(<AppearanceControls />)
+
+    expect(screen.getByRole('button', { name: /common\.language/ }).className).toContain('h-(--btn-icon-size)')
   })
 
   it('toggle de tema expõe aria-pressed', () => {

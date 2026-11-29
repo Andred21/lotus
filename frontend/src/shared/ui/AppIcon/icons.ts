@@ -1,4 +1,20 @@
 import {
+  AddressBook,
+  ChalkboardTeacher,
+  ClockCounterClockwise,
+  Exam,
+  Files,
+  FileText,
+  FilePlus,
+  FileZip,
+  FlagCheckered,
+  ShieldCheck,
+  SidebarSimple,
+  SlidersHorizontal,
+  Stamp,
+  Student,
+  UserMinus,
+  UsersThree,
   Archive,
   ArrowCounterClockwise,
   ArrowDown,
@@ -141,6 +157,29 @@ import {
  *   SortAmountUpAltIcon (coluna crescente)  sortAsc       SortAscending
  *   SortAmountDownIcon (coluna decrescente) sortDesc      SortDescending
  *
+ * Nomes do bloco 68 (peso, tamanho e identidade de ícone; um ícone, um significado):
+ *
+ *   recolher/expandir a sidebar   sidebarToggle  SidebarSimple
+ *   turma                         turma          UsersThree
+ *   cadastro de pessoas (agenda)  people         AddressBook
+ *   documento                     document       FileText
+ *   novo documento                documentAdd    FilePlus
+ *   aluno                         student        Student
+ *   redator                       redator        ChalkboardTeacher
+ *   papéis e permissões           roles          ShieldCheck
+ *   ajustes (sliders)             sliders        SlidersHorizontal
+ *   carimbo (firma)               stamp          Stamp
+ *   histórico                     history        ClockCounterClockwise
+ *   vários arquivos               files          Files
+ *   concluir                      finish         FlagCheckered
+ *   prova                         exam           Exam
+ *   remover pessoa                userRemove     UserMinus
+ *   arquivo compactado            fileZip        FileZip
+ *
+ * Os nomes antigos (`briefcase`, `building`, `users`, `userAdd`, `checkCircle`,
+ * `archive`, `file`) ficam no registro; os sítios já migraram no bloco 68, e o que cada nome
+ * significa hoje está fechado por `shared/config/iconSemantics.test.ts`.
+ *
  * Nenhum par de `pi-*` colapsou: os 56 têm sentidos distintos no código
  * (`refresh` repete a carga, `replay` reemite o certificado, `restore` tira
  * do arquivo).
@@ -171,13 +210,20 @@ export const ICONS = {
   close: X,
   dashboard: SquaresFour,
   delete: Trash,
+  document: FileText,
+  documentAdd: FilePlus,
   download: DownloadSimple,
   edit: PencilSimple,
+  exam: Exam,
   file: File,
   fileDoc: FileDoc,
   filePdf: FilePdf,
+  files: Files,
   fileSheet: FileXls,
+  fileZip: FileZip,
   filter: Funnel,
+  finish: FlagCheckered,
+  history: ClockCounterClockwise,
   idCard: IdentificationCard,
   image: Image,
   lock: Lock,
@@ -188,22 +234,31 @@ export const ICONS = {
   moon: Moon,
   more: DotsThreeVertical,
   package: Package,
+  people: AddressBook,
   receipt: Receipt,
+  redator: ChalkboardTeacher,
   refresh: ArrowsClockwise,
   replay: ArrowCounterClockwise,
   restore: ArrowUUpLeft,
+  roles: ShieldCheck,
   search: MagnifyingGlass,
   settings: Gear,
   shield: Shield,
+  sidebarToggle: SidebarSimple,
   signOut: SignOut,
+  sliders: SlidersHorizontal,
   sortAsc: SortAscending,
   sortDesc: SortDescending,
   sortNeutral: ArrowsDownUp,
   spinner: SpinnerGap,
+  stamp: Stamp,
+  student: Student,
   sun: Sun,
+  turma: UsersThree,
   upload: UploadSimple,
   user: User,
   userAdd: UserPlus,
+  userRemove: UserMinus,
   users: Users,
   view: Eye,
   viewOff: EyeSlash,

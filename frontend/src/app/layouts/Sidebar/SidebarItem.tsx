@@ -54,10 +54,11 @@ export function SidebarItem({ module, collapsed }: Props) {
       }
     >
       {/* `children` como função é a forma do `NavLink` para o estado ativo: o
-        * módulo atual ganha o peso `fill`, e os demais ficam em `regular`. */}
+        * módulo atual ganha o peso `fill`, e os demais ficam em `bold` (peso de ação,
+        * porque o item é clicável). */}
       {({ isActive }) => (
         <>
-          <AppIcon name={module.icon} weight={isActive ? 'fill' : 'regular'} />
+          <AppIcon name={module.icon} weight={isActive ? 'fill' : 'bold'} />
           {/* Sempre no DOM. Colapsado é o rótulo curto a 12px (`text-xs`), sem
             * `truncate`: o encaixe vem das larguras medidas dos rótulos curtos mais
             * o padding do rail (`SidebarItem.test.tsx`, `CONTEUDO_DO_RAIL`), e um

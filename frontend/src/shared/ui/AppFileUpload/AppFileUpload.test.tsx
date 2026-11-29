@@ -3,9 +3,10 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { AppIcon, type IconName } from '../AppIcon'
 import { AppFileUpload } from './AppFileUpload'
 
-/** O desenho de um ícone do registro, para comparar com o que o wrapper montou. */
+/** O desenho de um ícone do registro, para comparar com o que o wrapper montou.
+ * O disparador só-ícone é bold e mede 22px (bloco 68, D3). */
 function desenho(name: IconName) {
-  return render(<AppIcon name={name} />).container.querySelector('svg')?.innerHTML
+  return render(<AppIcon name={name} weight="bold" size="action" />).container.querySelector('svg')?.innerHTML
 }
 
 /** Conta ativacoes no `<input type="file">`, que e onde TODO caminho de
@@ -130,6 +131,16 @@ describe('AppFileUpload — convenção do só-ícone', () => {
     expect(botao.querySelector('svg')?.innerHTML).toBe(desenho('upload'))
   })
 
+  /** Bloco 68, §6.3: sem cor própria — `text` + `icon-only` sem severidade é o que a
+   * regra da tinta de ação do tema pinta. */
+  it('o só-ícone cai na regra da tinta de ação: text, icon-only, sem severidade nem plain', () => {
+    render(<AppFileUpload accessibleName="Subir currículum" />)
+
+    const classes = screen.getByRole('button', { name: 'Subir currículum' }).className
+    expect(classes).toContain('p-button-icon-only')
+    expect(classes).not.toMatch(/p-button-(plain|danger|secondary|info|success|warning|help|contrast)/)
+  })
+
   it('o chooseOptions do chamador vence o default, campo a campo', () => {
     render(<AppFileUpload accessibleName="Subir" chooseOptions={{ icon: 'file', className: 'marcador' }} />)
 
@@ -140,12 +151,21 @@ describe('AppFileUpload — convenção do só-ícone', () => {
     expect(botao.querySelector('svg')?.innerHTML).not.toBe(desenho('upload'))
   })
 
-  it('com rótulo visível o default não entra', () => {
+  /** Q-1 do review do bloco 68: o default do ícone vale nos DOIS ramos. Sem ele o Prime
+   * desenhava o `PlusIcon` interno (fora do Phosphor, sem bold) no "Elegir" do ImportDialog. */
+  it('com rótulo visível, o ícone de enviar entra também, mas a classe de texto não', () => {
     render(<AppFileUpload chooseLabel="Reemplazar" />)
 
     const botao = screen.getByRole('button')
     expect(botao.className).not.toContain('p-button-rounded')
-    expect(botao.querySelector('svg')?.innerHTML).not.toBe(desenho('upload'))
+    expect(botao.className).not.toContain('p-button-text')
+    expect(botao.querySelector('svg')?.innerHTML).toBe(desenho('upload'))
+  })
+
+  it('com rótulo, o ícone do chamador vence o default', () => {
+    render(<AppFileUpload chooseLabel="Reemplazar" chooseOptions={{ icon: 'file' }} />)
+
+    expect(screen.getByRole('button').querySelector('svg')?.innerHTML).toBe(desenho('file'))
   })
 })
 
@@ -184,5 +204,23 @@ describe('AppFileUpload — dica do disparador só-ícone', () => {
 
     expect(document.querySelector('.p-tooltip')).toBeNull()
     expect(container.firstElementChild!.classList.contains('p-fileupload')).toBe(true)
+  })
+
+  it('com rótulo o escolher veste o secundário; só-ícone não', () => {
+    // §6.7: o enviar com nome é o `secondary`; o só-ícone segue na tinta de ação.
+    const { container, rerender } = render(<AppFileUpload chooseLabel="Subir archivo" />)
+    expect(container.querySelector('.p-fileupload-choose')?.className).toContain('lotus-btn-secondary')
+
+    rerender(<AppFileUpload chooseLabel="" />)
+    expect(container.querySelector('.p-fileupload-choose')?.className).not.toContain('lotus-btn-secondary')
+  })
+
+  /** UI-01 da passada da Task 9: o rótulo "Subir archivo" quebrava em duas linhas ("Subir /
+   * archivo", 127x66) quando o pai apertava. O rótulo do enviar é uma palavra de ação, não
+   * texto corrido: não quebra, e é o PAI que cede (descendo o botão para a linha de baixo). */
+  it('o escolher com rótulo não quebra o rótulo em duas linhas', () => {
+    const { container } = render(<AppFileUpload chooseLabel="Subir archivo" />)
+
+    expect(container.querySelector('.p-fileupload-choose')?.className).toContain('whitespace-nowrap')
   })
 })

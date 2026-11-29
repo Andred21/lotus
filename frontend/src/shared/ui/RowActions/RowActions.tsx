@@ -44,7 +44,6 @@ function RowActionButton({ acao }: { acao: RowAction }) {
         <AppButton
           icon={acao.icon}
           text
-          plain={!acao.severity}
           severity={acao.severity}
           aria-label={acao.label}
           aria-describedby={acao.describedBy}
@@ -81,6 +80,10 @@ function RowActionButton({ acao }: { acao: RowAction }) {
  * Com uma ação só não há menu: seria um clique a mais para chegar ao mesmo
  * lugar, e um botão já cabe na coluna colapsada.
  *
+ * A ação comum já não é neutra (`plain`): sem severidade, o só-ícone cai na tinta de
+ * ação do tema (`--action-ink`, bloco 68), e o gatilho `more` também. A destrutiva
+ * segue `danger`.
+ *
  * Todo botão solto mostra o próprio rótulo como dica, habilitado ou não, sem
  * pedir. A dica já foi opt-in (`tooltip: true`), e cinco tabelas ficavam com
  * ícones mudos — o item 46 tirou a opção: um botão só-ícone sem nome visível não
@@ -111,7 +114,6 @@ export function RowActions({ actions, collapsed }: { actions: RowAction[]; colla
       <AppButton
         icon="more"
         text
-        plain
         aria-label={t('common.moreActions')}
         aria-haspopup
         aria-expanded={open}

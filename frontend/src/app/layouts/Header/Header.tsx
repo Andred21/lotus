@@ -6,11 +6,12 @@ import { UserMenu } from './UserMenu'
  *
  * Navy fixa nos DOIS temas, como a sidebar (spec §6/UI-04). Daí o texto branco
  * cravado: os tokens de tema pintam para superfície clara e sobre a navy davam
- * 1,42:1 no nome do usuário (D-P13). Os botões seguem no visual de marca por
- * decisão do João no checkpoint — o `AppButton` fica como estava.
+ * 1,42:1 no nome do usuário (D-P13).
  *
- * O traço de foco também se redeclara aqui, pela mesma razão da sidebar: o
- * achado 3 pôs azul-poste no claro, e azul-poste sobre esta navy é invisível.
+ * A classe `lotus-navy` é o escopo navy dos botões e do foco: idioma e tema, que
+ * são `secondary`, viram a versão translúcida aqui, e o traço de foco se redeclara
+ * celeste pela mesma razão da sidebar (o achado 3 pôs azul-poste no claro, e
+ * azul-poste sobre esta navy é invisível).
  *
  * Altura fixa no lugar da altura mínima que havia aqui: a barra media 94px de
  * verdade, porque sem Preflight os <p> do relógio e do usuário ainda carregavam
@@ -22,7 +23,7 @@ import { UserMenu } from './UserMenu'
  * comentário e emitiria a regra no bundle (mesma armadilha da UI-03). */
 export function Header() {
   return (
-    <AppHeader className="h-20 border-white/10 bg-(--brand-navy) px-3 text-white [--divider-stroke:rgb(255_255_255/0.2)] [--focus-stroke:var(--brand)] sm:px-6">
+    <AppHeader className="h-20 border-white/10 bg-(--brand-navy) px-3 text-white lotus-navy [--divider-stroke:rgb(255_255_255/0.2)] sm:px-6">
       <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-4">
         <AppearanceControls />
         {/* O traço do divisor mora no ::before do componente Prime, no cinza de

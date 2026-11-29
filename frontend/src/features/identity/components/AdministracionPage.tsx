@@ -36,7 +36,7 @@ export function AdministracionPage({ configuracion }: { configuracion?: ReactNod
     <ModulePage title={t('module.administracion.title')} description={t('module.administracion.description')}>
       <AppCard>
         <ModuleTabs scrollable activeIndex={index} onTabChange={(e) => setTab(e.index)}>
-          <ModuleTab header={t('admin.tabUsers')}>
+          <ModuleTab header={t('admin.tabUsers')} icon="users">
             <UsersTable
               users={fonte.items}
               loading={fonte.loading}
@@ -56,11 +56,11 @@ export function AdministracionPage({ configuracion }: { configuracion?: ReactNod
             />
           </ModuleTab>
           {canManage && (
-            <ModuleTab header={t('admin.tabRoles')}>
+            <ModuleTab header={t('admin.tabRoles')} icon="roles">
               <RolesTab />
             </ModuleTab>
           )}
-          {configuracion && <ModuleTab header={t('admin.tabConfiguracion')}>{configuracion}</ModuleTab>}
+          {configuracion && <ModuleTab header={t('admin.tabConfiguracion')} icon="sliders">{configuracion}</ModuleTab>}
         </ModuleTabs>
       </AppCard>
 

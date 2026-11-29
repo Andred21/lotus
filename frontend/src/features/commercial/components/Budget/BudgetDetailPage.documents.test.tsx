@@ -117,7 +117,7 @@ describe('BudgetDocumentsCard — um slot fixo por tipo', () => {
 
   it('o slot Fatura tem enviar e substituir nomeados com o tipo', () => {
     const { unmount } = montar()
-    expect(screen.getByLabelText('common.uploadNamed:budget.documentType.invoice')).toBeTruthy()
+    expect(screen.getByLabelText('common.uploadFileNamed:budget.documentType.invoice')).toBeTruthy()
     unmount()
 
     montar([arquivo(2, 'invoice')])

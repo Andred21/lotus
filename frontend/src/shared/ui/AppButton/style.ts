@@ -2,25 +2,13 @@
 // via prop `variant` no call site — mantém o JSX limpo e a estilização
 // centralizada (fora da renderização).
 
-// Visual de marca: contorno de marca sobre superfície no claro; preenchido no
-// escuro. O anel de foco é o do tema (celeste no Lara-Lotus) somado ao outline
-// da camada de marca — não zerar o anel: zerá-lo aqui deixou o foco de teclado
-// invisível (UI-03 do review de 2026-08-11). A classe não é nomeada de
-// propósito: o scanner do Tailwind lê comentário e emitiria a utility morta.
-//
-// No escuro o rótulo é navy, não branco: é celeste preenchido, e a D6 vale em
-// qualquer superfície celeste (branco sobre ela mede 2,77:1). A borda branca
-// fica — é traço decorativo, não texto (D-P10/D-P11).
-//
-// No claro o rótulo e a borda saem de `--brand-ink`, não de `--brand`: aqui o
-// celeste é PRIMEIRO PLANO sobre a superfície branca do botão e media 2,77:1,
-// reprovando os dois limiares aplicáveis (4,5:1 de texto e 3:1 de borda). É o
-// mesmo 2,77:1 que o achado 3 matou no tema gerado e que sobreviveu nesta
-// camada, porque ela é Tailwind e o transform do tema não a enxerga — UI-01 do
-// review de 2026-08-12. O `hover` continua indo para `--text-color`.
-const brandOutline =
-  'bg-[var(--surface-card)] text-[var(--brand-ink)] border-2 border-[var(--brand-ink)] hover:text-[var(--text-color)] ' +
-  'dark:bg-[var(--brand)] dark:border-2 dark:border-white dark:text-[var(--brand-navy)] dark:hover:text-[var(--surface-card)]'
+// Os papéis de botão pintam por CLASSE (`lotus-btn-primary`, `lotus-btn-secondary`),
+// e a cor mora em variáveis do `brand-theme.css`, por tema. Nenhuma utility de cor
+// aqui, de propósito: é o que deixa o escopo navy (topo, sidebar, cabeçalho e rodapé
+// do diálogo) redefinir o papel sem tocar no botão (bloco 68, spec §6.1). O foco
+// visível é o contorno global, que lê `--focus-stroke`; nenhuma classe o zera (UI-03 do
+// review de 2026-08-11). O anel do Lara, esse sim, o `box-shadow` do papel substitui
+// (`brand-theme.css`, bloco do D-P9).
 
 export const appButtonStyles = {
   /**
@@ -35,30 +23,17 @@ export const appButtonStyles = {
    * seria byte-idêntico; medido, os dois lados divergiam, e o lado com 17
    * sítios é o que fica parado (spec D3).
    */
-  primary: `flex items-center justify-center ${brandOutline}`,
-  /** Marca, só-ícone: o colapso da sidebar e, no login (`AppearanceControls`
-   * com `surface="page"`), o toggle de tema. Mesma superfície da `primary` — o
-   * que separa é o papel, não a grafia. */
-  iconToggle: `flex items-center justify-center ${brandOutline}`,
-  /** Marca apertada, para caber onde a geometria do tema não cabe: ação dentro
-   * de linha ("Aprobar" da cotação, salvar do editor de importação) e, no
-   * login (`LanguageMenu` com `surface="page"`), o gatilho do idioma. */
-  compact: `flex items-center gap-1 px-3 py-2.5 text-sm ${brandOutline}`,
+  primary: 'lotus-btn-primary flex items-center justify-center',
   /**
-   * Controle do header sobre o shell fixo (idioma e tema; `surface="shell"`,
-   * o default do `AppearanceControls`). Idêntico nos dois
-   * temas e SEM `dark:`: o shell é azul-poste nos dois (Fixed Dial Rule), então
-   * a marca de cartão branco do `primary` pousaria como um retângulo claro sobre
-   * o navy no claro e como celeste cheio no escuro. Aqui o traço e o rótulo são
-   * `--shell-ink` (a borda a 50%: a 40% media 2,80:1 sobre o navy e o piso de
-   * traço de controle é 3:1; a 50% mede 3,58:1 em repouso e 3,06:1 sobre o
-   * hover) e o hover é branco a 10%, o mesmo da sidebar.
-   *
-   * Não declara geometria: herda a do `.p-button` do tema; o seletor de idioma,
-   * que precisa de menos, aperta por `className`.
+   * Ação secundária: o contorno em degradê sobre a superfície (claro) ou o
+   * translúcido (escuro e escopo navy). Serve também ao selecionado de um
+   * alternador e a idioma e tema no topo e no login. Como o `primary`, não declara
+   * padding nem fonte: herda a geometria do tema.
    */
-  shell:
-    'flex items-center justify-center gap-1 bg-transparent text-[var(--shell-ink)] border-2 border-[var(--shell-ink)]/50 hover:bg-white/10',
+  secondary: 'lotus-btn-secondary flex items-center justify-center',
+  /** A geometria apertada, para caber onde a do tema não cabe — "Aprobar" dentro da
+   * linha de cotação e salvar do editor de importação —, com as cores do primário. */
+  compact: 'lotus-btn-primary flex items-center gap-1 px-3 py-2.5 text-sm',
   /**
    * Sem superfície: fundo, padding e hover do `.p-button` zerados. É o gatilho
    * que embrulha avatar e identidade no header — ali quem pinta são os filhos,

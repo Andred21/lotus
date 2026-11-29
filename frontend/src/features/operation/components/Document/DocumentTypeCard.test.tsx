@@ -16,7 +16,7 @@ vi.mock('react-i18next', async (importOriginal) => {
 })
 
 const LIXEIRA = 'common.deleteNamed:operation.documents.type.MANUAL'
-const ENVIAR = 'common.uploadNamed:operation.documents.type.MANUAL'
+const ENVIAR = 'common.uploadFileNamed:operation.documents.type.MANUAL'
 
 const file = {
   id: 3,
@@ -82,13 +82,15 @@ function montarComArquivos(files: TurmaDocumentData[], canSubmit: boolean) {
   )
 }
 
-describe('DocumentTypeCard — ações só ícone', () => {
+describe('DocumentTypeCard — ações da linha e enviar do cartão', () => {
   const segundo = { ...file, id: 4, original_name: 'guia.pdf' } as TurmaDocumentData
 
-  it('canSubmit mostra o ícone de enviar com nome acessível, sem botão de texto', () => {
+  it('canSubmit mostra Subir arquivo, secundário e com rótulo, e o nome acessível leva o tipo', () => {
     montarComArquivos([file], true)
 
-    expect(screen.getByRole('button', { name: ENVIAR })).toBeTruthy()
+    const enviar = screen.getByRole('button', { name: ENVIAR })
+    expect(enviar.textContent).toContain('common.uploadFile')
+    expect(enviar.className).toContain('lotus-btn-secondary')
     expect(screen.queryByText(ENVIAR)).toBeNull()
     expect(screen.getByText('operation.documents.uploadHint')).toBeTruthy()
   })
@@ -115,5 +117,17 @@ describe('DocumentTypeCard — ações só ícone', () => {
     expect(screen.queryByRole('button', { name: ENVIAR })).toBeNull()
     expect(screen.queryByRole('button', { name: LIXEIRA })).toBeNull()
     expect(screen.queryByText('operation.documents.uploadHint')).toBeNull()
+  })
+})
+
+/** UI-01 da passada da Task 9: a 390 o cabeçalho (título, selo e "Subir archivo") não cabia em
+ * linha única, e o botão saía do cartão (termo x=418 contra 325 do cabeçalho). Em jsdom não há
+ * layout; o que se guarda é a classe que deixa o cabeçalho descer o botão. */
+describe('DocumentTypeCard — cabeçalho a 390', () => {
+  it('o cabeçalho quebra linha e o enviar fica dentro do cartão', () => {
+    montar(() => {})
+
+    const header = screen.getByRole('button', { name: ENVIAR }).closest('header')!
+    expect(header.className.split(/\s+/)).toContain('flex-wrap')
   })
 })

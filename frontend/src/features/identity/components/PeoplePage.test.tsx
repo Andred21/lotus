@@ -76,3 +76,13 @@ describe('PeoplePage — uma aba, um GET', () => {
     expect(gtsDe('redatores')).toBe(1)
   })
 })
+
+/** UI-03 da passada da Task 9: com o ícone, as duas abas somam 298px numa faixa de 261
+ * (390x844) e a segunda aparecia cortada, sem seta. Em jsdom não há layout; o efeito
+ * observável de `scrollable` é a classe `p-tabview-scrollable` (e as setas do Prime). */
+describe('PeoplePage — régua de abas', () => {
+  it('a régua de abas rola quando transborda, com seta', () => {
+    const { container } = montar()
+    expect(container.querySelector('.p-tabview-scrollable')).not.toBeNull()
+  })
+})

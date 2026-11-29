@@ -4,7 +4,7 @@ import { useUiStore } from '@shared/stores/uiStore'
 import { usePermissions, useIsCompactViewport } from '@shared/hooks'
 import { NAV_MODULES } from '@shared/config/navigation'
 import { APP_VERSION } from '@shared/config/brand'
-import { AppButton, AppIcon, AppSidebar, AppLogo, sectionLabelClass, technicalDataClass } from '@shared/ui'
+import { AppButton, AppSidebar, AppLogo, sectionLabelClass, technicalDataClass } from '@shared/ui'
 import { roleSectionLabel } from '@shared/lib'
 import { SidebarItem } from './SidebarItem'
 
@@ -26,12 +26,13 @@ export function Sidebar() {
   // Navy fixa nos DOIS temas (spec §6/UI-04): a sidebar é a assinatura e não
   // acompanha o swap de tema — por isso não há dark: aqui.
   //
-  // E é por não acompanhar que ela redeclara o traço de foco: o achado 3 pôs
-  // azul-poste no claro (13,37:1 sobre o humo), e azul-poste sobre esta navy
-  // seria foco invisível. Aqui vale celeste, que mede 5,29:1 sobre ela.
+  // E é por não acompanhar que ela leva `lotus-navy`: o escopo redeclara o traço de
+  // foco (o achado 3 pôs azul-poste no claro, e azul-poste sobre esta navy seria
+  // foco invisível; aqui vale celeste, 5,29:1 sobre ela) e as variáveis dos papéis
+  // de botão, o que dá ao recolher, `text` só-ícone, o branco sobre o navy.
   return (
     <AppSidebar
-      className={`${collapsed ? 'w-20' : 'w-64'} border-white/10 bg-(--brand-navy) [--focus-stroke:var(--brand)] transition-[width] motion-reduce:transition-none`}
+      className={`${collapsed ? 'w-20' : 'w-64'} border-white/10 bg-(--brand-navy) lotus-navy transition-[width] motion-reduce:transition-none`}
     >
       {/* Colapsada, a coluna empilha marca e toggle: lado a lado eles não cabem
         * nos 80px do rail. Expandida, o toggle fica na ponta oposta ao logo. */}
@@ -53,14 +54,13 @@ export function Sidebar() {
           * de girar em falso) é o que preserva a pref persistida (UI-02). */}
         {!compact && (
           <AppButton
-            variant="iconToggle"
+            text
             onClick={toggle}
             aria-label={t('common.toggleMenu')}
             aria-expanded={!collapsed}
             aria-controls={navId}
-          >
-            <AppIcon name={collapsed ? 'chevronRight' : 'chevronLeft'} className="-my-0.5" />
-          </AppButton>
+            icon="sidebarToggle"
+          />
         )}
       </div>
 

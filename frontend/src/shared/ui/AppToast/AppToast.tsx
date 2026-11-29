@@ -8,7 +8,7 @@ import { primeSlotIcon } from '../AppIcon'
 // no tipo do pacote. A cor vem da classe do slot (por severidade), que `iconProps` traz.
 const SUCCESS_ICON = primeSlotIcon('checkCircle', 32)
 const ERROR_ICON = primeSlotIcon('warningCircle', 32)
-const CLOSE_ICON = primeSlotIcon('close')
+const CLOSE_ICON = primeSlotIcon('close', 20, undefined, 'bold') // clicável: bold (§7.5)
 
 /** O que o componente expõe por `ref`: as duas mensagens que o produto emite.
  * Declarado aqui, por estrutura — o contexto (`useToast`, em `shared/hooks`)

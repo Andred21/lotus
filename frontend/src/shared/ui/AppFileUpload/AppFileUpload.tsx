@@ -8,13 +8,20 @@ import { MAX_UPLOAD_BYTES, formatFileSize } from '@shared/lib/upload'
 import { DICA_ESQUERDA } from '../dicaEsquerda'
 import { mergePt } from '../mergePt'
 import { primeIcon, type IconProp } from '../AppIcon'
+import { appButtonStyles } from '../AppButton/style'
 
-/** Disparador só-ícone: enviar e substituir são o mesmo ícone. O default mora
- * aqui para que AppFileSlot, AppPhotoField e o cartão da turma não repitam. */
+/** Enviar e substituir são o mesmo ícone. O default do ícone mora aqui e vale nos DOIS
+ * ramos (com e sem rótulo), para que nenhum sítio o repita; a classe de texto é só do
+ * só-ícone. Sem o default no ramo com rótulo o Prime desenhava o `PlusIcon` interno, fora
+ * do Phosphor e sem bold (Q-1 do review do bloco 68). */
 const UPLOAD_ICON_OPTIONS = {
   icon: 'upload' as IconProp,
   className: 'p-button-text',
 }
+
+/** O modo básico do Prime NÃO emite `p-button-icon-only` (só o avançado emite): sem ele o
+ * disparador não cai na regra da tinta de ação nem ganha a geometria quadrada. */
+const SO_ICONE = 'p-button-icon-only'
 
 export type { FileUploadHandlerEvent } from 'primereact/fileupload'
 export type { FileUploadProps as AppFileUploadProps } from 'primereact/fileupload'
@@ -143,18 +150,25 @@ export function AppFileUpload({
     : {
         chooseOptions: {
           ...props.chooseOptions,
-          icon: primeIcon(props.chooseOptions?.icon ?? UPLOAD_ICON_OPTIONS.icon),
-          className: props.chooseOptions?.className ?? UPLOAD_ICON_OPTIONS.className,
+          icon: primeIcon(props.chooseOptions?.icon ?? UPLOAD_ICON_OPTIONS.icon, undefined, { weight: 'bold', size: 'action' }),
+          className: `${props.chooseOptions?.className ?? UPLOAD_ICON_OPTIONS.className} ${SO_ICONE}`,
           iconOnly: true,
         },
       }
 
-  // Sem rótulo o `soIcone` já entrega `chooseOptions` convertido; com rótulo o
-  // que o chamador passou segue, e só o `icon` precisa virar a forma do Prime.
-  const comRotulo =
-    soIcone || !props.chooseOptions
-      ? null
-      : { chooseOptions: { ...props.chooseOptions, icon: primeIcon(props.chooseOptions.icon) } }
+  // Sem rótulo o `soIcone` já entrega `chooseOptions` convertido. Com rótulo o enviar tem
+  // nome e veste o `secondary` (§6.7); o que o chamador passou segue, e o `icon` vira a
+  // forma do Prime. O só-ícone não vai por aqui: fica na tinta de ação. `whitespace-nowrap`: o
+  // rótulo é uma ação curta e não quebra em "Subir / archivo"; o PAI é quem cede (flex-wrap).
+  const comRotulo = soIcone
+    ? null
+    : {
+        chooseOptions: {
+          ...props.chooseOptions,
+          icon: primeIcon(props.chooseOptions?.icon ?? UPLOAD_ICON_OPTIONS.icon, undefined, { weight: 'bold' }),
+          className: [appButtonStyles.secondary, 'whitespace-nowrap', props.chooseOptions?.className].filter(Boolean).join(' '),
+        },
+      }
 
   const upload = (
     <FileUpload

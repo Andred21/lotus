@@ -30,6 +30,7 @@ export function RedatorCard({
             text
             aria-label={t('common.view')}
             tooltip={t('common.view')}
+            tooltipOptions={{ position: 'left' }}
             onClick={onView}
           />
         ) : undefined

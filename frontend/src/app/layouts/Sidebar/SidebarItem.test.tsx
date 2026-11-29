@@ -37,7 +37,7 @@ function montar(collapsed: boolean, rota = '/') {
 }
 
 /** O desenho de um ícone do registro no peso pedido, para comparar com o item. */
-function desenho(weight: 'regular' | 'fill') {
+function desenho(weight: 'regular' | 'bold' | 'fill') {
   return render(<AppIcon name="file" weight={weight} />).container.querySelector('svg')?.innerHTML
 }
 
@@ -94,7 +94,7 @@ describe('SidebarItem', () => {
     expect(container.querySelector('a')?.className).not.toContain('flex-col')
   })
 
-  /** O módulo atual se destaca pelo peso do glifo: `fill` ativo, `regular` em
+  /** O módulo atual se destaca pelo peso do glifo: `fill` ativo, `bold` em
    * repouso. A cor sozinha não carrega o estado. */
   it('item ativo usa peso fill', () => {
     const { container } = montar(false, '/comercial')
@@ -103,11 +103,12 @@ describe('SidebarItem', () => {
     expect(container.querySelector('a svg')?.innerHTML).toBe(desenho('fill'))
   })
 
-  it('item em repouso usa peso regular', () => {
+  it('ícone inativo bold, ativo fill', () => {
     const { container } = montar(false, '/outra-rota')
 
     expect(container.querySelector('a')?.getAttribute('aria-current')).toBeNull()
-    expect(container.querySelector('a svg')?.innerHTML).toBe(desenho('regular'))
+    expect(container.querySelector('a svg')?.innerHTML).toBe(desenho('bold'))
+    expect(container.querySelector('a svg')?.innerHTML).not.toBe(desenho('regular'))
   })
 
   /** B-4. O rail cresceu de 10px para 12px: o rótulo integral não cabe nos 80px,

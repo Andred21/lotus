@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, screen } from '@testing-library/react'
+import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { renderWithProviders } from '@shared/testing/providers'
 import type { StudentTurmaData } from '@shared/types/generated'
 import { StudentCertificateCell } from './StudentCertificateCell'
@@ -81,5 +81,25 @@ describe('StudentCertificateCell — o PDF', () => {
     montar()
 
     expect(screen.queryByText('certificate.popupBlocked')).toBeNull()
+  })
+})
+
+/** A dica do Prime abre no `mouseEnter` do botão; o texto é o do próprio rótulo. */
+const dicaAoPassar = async (botao: HTMLElement) => {
+  fireEvent.mouseEnter(botao)
+  return waitFor(() => {
+    const el = document.querySelector<HTMLElement>('.p-tooltip')
+    expect(el).not.toBeNull()
+    return el!
+  })
+}
+
+describe('StudentCertificateCell — dica do PDF (bloco 68, §6.3)', () => {
+  it('o botão mostra o próprio rótulo como dica', async () => {
+    montar()
+
+    const dica = await dicaAoPassar(screen.getByLabelText('certificate.downloadPdf'))
+
+    expect(dica.textContent).toBe('certificate.downloadPdf')
   })
 })

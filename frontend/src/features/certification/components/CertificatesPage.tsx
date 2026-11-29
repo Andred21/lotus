@@ -20,12 +20,12 @@ export function CertificatesPage() {
       <AppCard>
         <ModuleTabs activeIndex={index} onTabChange={(e) => setTab(e.index)}>
           {canIssue && (
-            <ModuleTab header={t('certificate.tabEmision')}>
+            <ModuleTab header={t('certificate.tabEmision')} icon="stamp">
               <EmissionPanel />
             </ModuleTab>
           )}
           {canView && (
-            <ModuleTab header={t('certificate.tabHistorial')}>
+            <ModuleTab header={t('certificate.tabHistorial')} icon="history">
               <HistorialTable />
             </ModuleTab>
           )}

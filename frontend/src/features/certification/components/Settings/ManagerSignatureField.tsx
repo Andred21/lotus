@@ -36,7 +36,7 @@ export function ManagerSignatureField({ control }: { control: ManagerSignatureCo
         file={current}
         onPreview={preview.open}
         onConfirm={control.upload}
-        uploadLabel={t('certificateSettings.sendSignature')}
+        uploadLabel={t('common.uploadFileNamed', { tipo: t('certificateSettings.signature') })}
         replaceLabel={t('certificateSettings.replaceSignature')}
         uploading={control.uploading}
         onRemove={control.remove}

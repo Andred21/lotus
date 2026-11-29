@@ -112,7 +112,7 @@ export function TurmaDetailPage() {
           * (UI-06). As outras quatro telas de aba do sistema não foram medidas
           * e por isso não pedem (Q-3 do mesmo review). */}
         <AppTabView scrollable activeIndex={d.tab} onTabChange={(e) => changeTab(e.index)}>
-          <AppTabPanel header={t("operation.detail.tabs.config")}>
+          <AppTabPanel header={t("operation.detail.tabs.config")} icon="sliders">
             <TurmaConfigCard
               mode={editingConfig ? "edit" : "view"}
               turma={turma}
@@ -122,16 +122,16 @@ export function TurmaDetailPage() {
               onGuard={registerGuard}
             />
           </AppTabPanel>
-          <AppTabPanel header={t("operation.detail.tabs.students")}>
+          <AppTabPanel header={t("operation.detail.tabs.students")} icon="student">
             <EnrollmentSection turma={turma} />
           </AppTabPanel>
-          <AppTabPanel header={t("operation.detail.tabs.redator")}>
+          <AppTabPanel header={t("operation.detail.tabs.redator")} icon="redator">
             <RedatorDesignation turma={turma} />
           </AppTabPanel>
-          <AppTabPanel header={t("operation.detail.tabs.docs")}>
+          <AppTabPanel header={t("operation.detail.tabs.docs")} icon="files">
             <TurmaDocuments turma={turma} />
           </AppTabPanel>
-          <AppTabPanel header={t("operation.detail.tabs.conclusion")}>
+          <AppTabPanel header={t("operation.detail.tabs.conclusion")} icon="finish">
             <ConcludePanel turma={turma} />
           </AppTabPanel>
         </AppTabView>

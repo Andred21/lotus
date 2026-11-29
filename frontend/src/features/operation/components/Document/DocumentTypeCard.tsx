@@ -55,7 +55,9 @@ export function DocumentTypeCard({
 
   return (
     <section className="rounded-surface border p-4" style={{ borderColor: 'var(--surface-border)' }}>
-      <header className="flex items-center justify-between gap-4">
+      {/* `flex-wrap`: a 390 título, selo e "Subir archivo" não cabem em linha única, e o botão (que não
+          quebra o rótulo) saía do cartão. Quebrando, ele desce para a linha de baixo. */}
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <h4 className="font-medium">{tipo}</h4>
         <AppTag
           value={t(delivered ? 'operation.documents.delivered' : 'operation.documents.pending')}
@@ -64,7 +66,8 @@ export function DocumentTypeCard({
         {canSubmit && (
           <AppFileUpload
             accept="application/pdf"
-            accessibleName={t('common.uploadNamed', { tipo })}
+            chooseLabel={t('common.uploadFile')}
+            accessibleName={t('common.uploadFileNamed', { tipo })}
             disabled={uploading}
             onSizeReject={setSizeError}
             uploadHandler={handleUpload}
