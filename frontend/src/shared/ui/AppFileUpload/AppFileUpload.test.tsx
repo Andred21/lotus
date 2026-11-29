@@ -151,12 +151,21 @@ describe('AppFileUpload — convenção do só-ícone', () => {
     expect(botao.querySelector('svg')?.innerHTML).not.toBe(desenho('upload'))
   })
 
-  it('com rótulo visível o default não entra', () => {
+  /** Q-1 do review do bloco 68: o default do ícone vale nos DOIS ramos. Sem ele o Prime
+   * desenhava o `PlusIcon` interno (fora do Phosphor, sem bold) no "Elegir" do ImportDialog. */
+  it('com rótulo visível, o ícone de enviar entra também, mas a classe de texto não', () => {
     render(<AppFileUpload chooseLabel="Reemplazar" />)
 
     const botao = screen.getByRole('button')
     expect(botao.className).not.toContain('p-button-rounded')
-    expect(botao.querySelector('svg')?.innerHTML).not.toBe(desenho('upload'))
+    expect(botao.className).not.toContain('p-button-text')
+    expect(botao.querySelector('svg')?.innerHTML).toBe(desenho('upload'))
+  })
+
+  it('com rótulo, o ícone do chamador vence o default', () => {
+    render(<AppFileUpload chooseLabel="Reemplazar" chooseOptions={{ icon: 'file' }} />)
+
+    expect(screen.getByRole('button').querySelector('svg')?.innerHTML).toBe(desenho('file'))
   })
 })
 

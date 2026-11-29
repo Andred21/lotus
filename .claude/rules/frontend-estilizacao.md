@@ -74,6 +74,15 @@ O que esta seção decide é **peso, tamanho, tinta, cor de tipo e significado**
   `AppSubNav` e `ArchiveSwitch`. No shell, os três componentes que montam o próprio controle:
   `SidebarItem` (`fill` ativo, `bold` inativo), a seta do gatilho do `UserMenu` e a seta da
   linha-link do `DashboardItemRow` (ambas `bold`, por serem parte de algo clicável).
+- **O default de ícone mora no wrapper dono do controle, em TODOS os ramos dele**: com e sem
+  rótulo, carregando, desabilitado. O sítio só sobrescreve; nunca é ele quem garante que o ícone
+  exista ou saia do registro. Wrapper que entrega ao Prime um slot `icon` vazio deixa o Prime
+  desenhar o SVG interno dele, fora do Phosphor e do peso de ação. Padrão reincidente: o
+  `AppFileUpload` levou o default ao wrapper no ramo só-ícone e o recriou ausente no ramo com
+  rótulo (Q-1 do review do bloco 68: o "Elegir" do `ImportDialog` saía com o `+` do Prime). É a
+  mesma forma que o `AppPassword` registra como causa de quatro achados: metade da regra no
+  wrapper e metade no chamador. Mecanismo: teste do wrapper POR RAMO, que compara o `innerHTML`
+  do svg com o do `AppIcon` de referência (`src/shared/ui/AppFileUpload/AppFileUpload.test.tsx`).
 - Os ícones internos do Prime (`primeSlotIcon`) seguem o mesmo critério. **Clicáveis vão em `bold`**
   (4º argumento do `primeSlotIcon`): olho da senha, fechar e maximizar/restaurar do diálogo, setas de
   rolagem das abas, fechar do toast. **Isentos, em `regular`** (spec §6.2): chevron e limpar do
@@ -100,12 +109,15 @@ superfícies navy o só-ícone é branco pelo mecanismo do terciário. A cor é 
 
 **Cor do tipo de arquivo.** PDF vermelho, planilha verde, Word azul, imagem violeta, por tema
 (`--file-pdf`, `--file-sheet`, `--file-doc`, `--file-image` no `brand-theme.css`, todas ≥ 3:1 contra o
-chip tingido). A fonte única do NOME é `FILE_TYPE_HUE` em `shared/ui/AppIcon/fileType.ts`, lida pelo
+chip tingido e contra as paradas do secundário). A fonte única do NOME é `FILE_TYPE_HUE` em `shared/ui/AppIcon/fileType.ts`, lida pelo
 chip do `AppFileRow` e pelo `AppButton`; nenhum sítio escreve cor própria para "isto é um PDF".
 
 - O botão que ENTREGA um arquivo mostra o ícone do formato, não o do verbo (D16): `filePdf`,
-  `fileSheet`, `fileDoc`, `fileZip`. **Com rótulo**, o ícone sai na cor do tipo e o rótulo segue o
-  papel; o ZIP não tem cor de tipo e segue o rótulo. **Só-ícone na linha**, o ícone fica na tinta de
+  `fileSheet`, `fileDoc`, `fileZip`. **Com rótulo, no `secondary`**, o ícone sai na cor do tipo e o
+  rótulo segue o papel; o ZIP não tem cor de tipo e segue o rótulo. **No primário, no `compact` e em
+  qualquer preenchido**, o ícone segue o rótulo: o matiz só é medido sobre o secundário, e sobre o
+  azul do primário ele cai para ~1:1 e o ícone some (Q-2 do review do bloco 68). Quem decide é o
+  `AppButton` (`fileHue` só com `variant="secondary"`), não o sítio. **Só-ícone na linha**, o ícone fica na tinta de
   ação: na linha, vermelho já quer dizer perigo, e um PDF vermelho ao lado de um remover vermelho se
   leria como destrutivo.
 - O **enviar** mora dentro do cartão do documento (`AppFileSlot`, `DocumentTypeCard`,

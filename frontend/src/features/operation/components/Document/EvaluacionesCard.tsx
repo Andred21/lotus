@@ -81,7 +81,6 @@ export function EvaluacionesCard({
                   <AppFileUpload
                     accept="application/pdf"
                     chooseLabel={t('common.uploadFile')}
-                    chooseOptions={{ icon: 'upload' }}
                     accessibleName={t('common.uploadFileNamed', { tipo })}
                     disabled={uploading}
                     onSizeReject={setSizeError}

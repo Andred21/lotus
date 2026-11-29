@@ -10,8 +10,10 @@ import { mergePt } from '../mergePt'
 import { primeIcon, type IconProp } from '../AppIcon'
 import { appButtonStyles } from '../AppButton/style'
 
-/** Disparador só-ícone: enviar e substituir são o mesmo ícone. O default mora
- * aqui para que AppFileSlot, AppPhotoField e o cartão da turma não repitam. */
+/** Enviar e substituir são o mesmo ícone. O default do ícone mora aqui e vale nos DOIS
+ * ramos (com e sem rótulo), para que nenhum sítio o repita; a classe de texto é só do
+ * só-ícone. Sem o default no ramo com rótulo o Prime desenhava o `PlusIcon` interno, fora
+ * do Phosphor e sem bold (Q-1 do review do bloco 68). */
 const UPLOAD_ICON_OPTIONS = {
   icon: 'upload' as IconProp,
   className: 'p-button-text',
@@ -163,7 +165,7 @@ export function AppFileUpload({
     : {
         chooseOptions: {
           ...props.chooseOptions,
-          icon: primeIcon(props.chooseOptions?.icon, undefined, { weight: 'bold' }),
+          icon: primeIcon(props.chooseOptions?.icon ?? UPLOAD_ICON_OPTIONS.icon, undefined, { weight: 'bold' }),
           className: [appButtonStyles.secondary, 'whitespace-nowrap', props.chooseOptions?.className].filter(Boolean).join(' '),
         },
       }

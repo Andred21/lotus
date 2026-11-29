@@ -37,8 +37,11 @@ export function AppButton({
   const soIcone = !props.label && !props.children
   const size = soIcone ? 'action' : 'md'
   // D16: o botão COM RÓTULO que entrega um arquivo pinta o ícone na cor do tipo; o
-  // só-ícone fica na tinta de ação (na linha, vermelho já quer dizer perigo).
-  const fileHue = !soIcone
+  // só-ícone fica na tinta de ação (na linha, vermelho já quer dizer perigo). Só no
+  // SECUNDÁRIO, o único fundo onde o matiz é medido ≥ 3:1 (`tests/button-roles.test.ts`):
+  // no primário, no compact e no preenchido do Lara ele mede ~1:1 e o ícone some (Q-2 do
+  // review do bloco 68). Fora dele o ícone segue o rótulo.
+  const fileHue = !soIcone && variant === 'secondary'
   const merged = [variant ? appButtonStyles[variant] : '', className]
     .filter(Boolean)
     .join(' ')

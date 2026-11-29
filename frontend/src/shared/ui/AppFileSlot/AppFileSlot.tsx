@@ -82,7 +82,7 @@ export function AppFileSlot<T extends SlotFile>({
         disabled={uploading}
         onSizeReject={onSizeReject}
         uploadHandler={onUpload}
-        {...(rotulado ? { chooseLabel: t('common.uploadFile'), chooseOptions: { icon: 'upload' as const } } : null)}
+        {...(rotulado ? { chooseLabel: t('common.uploadFile') } : null)}
       />
     )
 

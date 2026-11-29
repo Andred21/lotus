@@ -413,8 +413,9 @@ reprova em qualquer outro lugar), e a tela chama `<AppIcon name="..." />` ou pas
   escuro `#f87171` / `#4ade80` / `#60a5fa` / `#a78bfa`. A fonte única do nome é `FILE_TYPE_HUE`
   (`shared/ui/AppIcon/fileType.ts`); as cores são variáveis `--file-*` do tema.
 - **Botão de formato (D16).** O botão que entrega um arquivo mostra o ícone do formato, não o do
-  verbo: com rótulo o ícone sai na cor do tipo e o rótulo segue o papel; só-ícone na linha fica na
-  tinta de ação, porque vermelho na linha já quer dizer perigo. O ZIP não tem cor de tipo. O nome
+  verbo: com rótulo, no secundário, o ícone sai na cor do tipo e o rótulo segue o papel. No
+  primário e no `compact` o ícone segue o rótulo, porque ali o matiz mede ~1:1. Só-ícone na linha
+  fica na tinta de ação, porque vermelho na linha já quer dizer perigo. O ZIP não tem cor de tipo. O nome
   acessível do enviar com rótulo começa pelo texto visível (WCAG 2.5.3): "Subir archivo: {{tipo}}"
   (`common.uploadFileNamed`).
 

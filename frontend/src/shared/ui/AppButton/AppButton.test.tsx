@@ -146,7 +146,7 @@ describe('AppButton — cor do tipo de arquivo', () => {
   })
 
   it('cada formato lê a própria variável, e o rótulo não é pintado', () => {
-    const { container } = render(<AppButton label="Planilla" icon="fileSheet" />)
+    const { container } = render(<AppButton label="Planilla" icon="fileSheet" variant="secondary" />)
 
     expect(container.querySelector('button svg')?.getAttribute('style')).toContain('var(--file-sheet)')
     expect(container.querySelector('button')?.getAttribute('style') ?? '').not.toContain('--file-')
@@ -154,6 +154,20 @@ describe('AppButton — cor do tipo de arquivo', () => {
 
   it('só-ícone filePdf não pinta o tipo', () => {
     const { container } = render(<AppButton icon="filePdf" text aria-label="PDF" />)
+
+    expect(container.querySelector('button svg')?.getAttribute('style') ?? '').not.toContain('--file-')
+  })
+
+  /** Q-2 do review do bloco 68: o matiz só foi medido (≥ 3:1) sobre as paradas do
+   * secundário. No primário, no compact e no botão sem papel (o preenchido do Lara) ele mede
+   * ~1:1 e o ícone some — ali o ícone segue o rótulo. */
+  it.each([
+    ['primary', { variant: 'primary' as const }],
+    ['compact', { variant: 'compact' as const }],
+    ['sem papel', {}],
+    ['severidade cheia', { severity: 'danger' as const }],
+  ])('fora do secundário o ícone de formato segue o rótulo (%s)', (_n, papel) => {
+    const { container } = render(<AppButton label="Descargar PDF" icon="filePdf" {...papel} />)
 
     expect(container.querySelector('button svg')?.getAttribute('style') ?? '').not.toContain('--file-')
   })
