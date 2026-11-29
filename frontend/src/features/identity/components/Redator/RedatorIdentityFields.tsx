@@ -25,7 +25,7 @@ export function RedatorIdentityFields({
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field name="name" label={t('redator.name')} required>
           <AppInputText className="w-full" maxLength={TETOS_IMPRESSOS.nomeAssinante} />
         </Field>
@@ -35,7 +35,7 @@ export function RedatorIdentityFields({
         </Field>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {/* Abaixo de `xl`, meia linha deixava o número com 26px a 640px: email e
             telefone tomam a linha inteira até lá (pedido do João, bloco 60). */}
         <div className="sm:col-span-2 xl:col-span-1">

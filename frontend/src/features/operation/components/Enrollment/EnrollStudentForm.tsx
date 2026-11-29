@@ -62,7 +62,7 @@ export function EnrollStudentForm({ turmaId, turmaClientName, visible, onHide }:
       actions={actions}
       busy={f.previewing || f.submitting}
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="empty:hidden sm:col-span-2">
           <FormErrorSummary errors={f.fieldErrors} mapped={['rut', 'name', 'email', 'phone']} />
         </div>

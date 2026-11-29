@@ -95,6 +95,9 @@ describe('useRedatorPicker', () => {
   it('cancelPick limpa a confirmação e o erro da designação, sem designar', () => {
     const { result } = renderHook(() => useRedatorPicker(TURMA))
     act(() => result.current.pick(2, vi.fn()))
+    // Escolher o inidôneo já zera o erro do pedido anterior (uma chamada); o cancelar é a seguinte.
+    expect(designate.reset).toHaveBeenCalledOnce()
+    designate.reset.mockClear()
 
     act(() => result.current.cancelPick())
 

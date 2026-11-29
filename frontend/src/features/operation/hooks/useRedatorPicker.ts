@@ -59,6 +59,8 @@ export function useRedatorPicker(turma: TurmaData) {
     pick: (redatorId: number, onDesignated: () => void): void => {
       const option = options.find((o) => o.redator.id === redatorId)
       if (option && option.motivos.length > 0) {
+        // O erro pertence ao pedido que falhou: a confirmação de OUTRO redator abre limpa.
+        designate.reset()
         setPendingConfirmation(option)
         return
       }

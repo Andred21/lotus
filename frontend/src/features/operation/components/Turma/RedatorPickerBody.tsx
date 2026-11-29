@@ -33,8 +33,12 @@ export function RedatorPickerBody({ picker, onPick }: { picker: Picker; onPick: 
     <ul role="list" className="space-y-2">
       {picker.options.map(({ redator: r, motivos }) => (
         <li key={r.id} className="flex items-center justify-between gap-4 rounded-surface border p-3" style={{ borderColor: 'var(--surface-border)' }}>
-          <div className="flex flex-wrap items-center gap-3">
-            <IdentityCell title={r.name} description={r.email} image={r.photo_url} />
+          <div className="flex min-w-0 flex-wrap items-center gap-3">
+            {/* `min-w-0 max-w-full`: a célula não encolhe sozinha (raiz de flex com min-width auto),
+                então este invólucro é o teto que faz o `truncate` do nome e do e-mail existir. */}
+            <div className="min-w-0 max-w-full">
+              <IdentityCell title={r.name} description={r.email} image={r.photo_url} />
+            </div>
             {motivos.map((m) => (
               <AppTag key={m} value={t(`operation.redator.motivo.${m}`)} severity="warning" />
             ))}
@@ -43,6 +47,7 @@ export function RedatorPickerBody({ picker, onPick }: { picker: Picker; onPick: 
             variant="primary"
             label={t('operation.redator.pick')}
             icon="check"
+            className="shrink-0"
             disabled={picker.pending}
             onClick={() => onPick(r.id!)}
           />

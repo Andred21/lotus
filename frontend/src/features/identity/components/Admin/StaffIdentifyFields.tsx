@@ -21,7 +21,7 @@ export function StaffIdentityFields({
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-1">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-1">
         <Field name="name" label={t("admin.name")} required>
           <AppInputText className="w-full" />
         </Field>
@@ -40,7 +40,7 @@ export function StaffIdentityFields({
         </Field>
       </div>
       {mode === "create" && (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field name="password" label={t("common.password")}>
             <AppPassword className="w-full" inputClassName="w-full" />
           </Field>
