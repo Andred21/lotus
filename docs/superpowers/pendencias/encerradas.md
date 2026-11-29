@@ -7,16 +7,11 @@
 
 ## Em rastro (saem no próximo `/fechar-sprint`)
 
-### P-120 — duas sobras do bloco 64 que nenhuma ficha carregava: `refetch` cru no `useHistorial` e rotas-layout sem `errorElement`
-
-**Encerrada em 2026-11-27**, no fechamento do bloco 66, pelo próprio gatilho: o `/planejar-bloco`
-do 66 deu destino aos dois itens (D16 e Task 7) e o bloco os pagou. Item 1: `useHistorial.test.tsx`
-› "403 no certificado aberto e no painel de reemissão não oferece Reintentar". Item 2:
-`AppRouter.test.tsx` › "erro de render na rota-layout cai no RouteError, sem stack (%s)". As duas
-listas `reload`/`reloadQuotes` do Historial seguiram sem `retryFor` e viraram a **P-121**. A ficha
-original está no histórico do git de `abertas.md`.
+Nenhuma pendência em rastro.
 
 ## Rastro anterior, já removido
+
+**A P-120 saiu no fechamento do item 68 (2026-11-28)**, o primeiro depois do item 66, que a encerrou em 2026-11-27 pelo próprio gatilho: o `/planejar-bloco` do 66 deu destino aos dois itens (o `retryFor` do T8 e o `errorElement` das rotas-layout) e o bloco os pagou, com `useHistorial.test.tsx` › "403 no certificado aberto e no painel de reemissão não oferece Reintentar" e `AppRouter.test.tsx` › "erro de render na rota-layout cai no RouteError, sem stack (%s)". As duas listas `reload`/`reloadQuotes` do Historial seguiram sem `retryFor` e viraram a **P-121**. O rastro durável está nos commits e na linha de entrega em [`../historico/progress.md`](../historico/progress.md).
 
 **A P-89 saiu no fechamento do item 66 (2026-11-27)**, o primeiro depois do item 63, que a encerrou em 2026-11-25: o QR do certificado LOT-2026-125, decodificado de um PDF de produção, leva a `https://lotusotec.cl/validar/<uuid>`. O rastro durável está nos commits e na linha de entrega em [`../historico/progress.md`](../historico/progress.md).
 

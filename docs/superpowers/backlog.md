@@ -149,7 +149,6 @@ posição 1 — a aceitação do **13** parou no smoke porque produção recusa 
 |---|---|---|---|
 | — | **56** `infra-deploy-gate-up` | Infra | Frente própria; pode correr a qualquer momento |
 | — | **57** `harness-pontas-e-politicas` | Harness | Frente própria; pode correr a qualquer momento |
-| 8 | **68** `frontend-botoes-e-iconografia` | Frontend | Base dos papéis de botão e da regra de ícone que o 69 herda |
 | 9 | **69** `frontend-dialogos-padronizados` | Frontend | Depende do 68: o rodapé herda os papéis de botão |
 | 10 | **58** `docs-sincronizacao-de-mapa` | Docs | Por último: a P-97 é coordenada de linha que os blocos 50 a 55 deslocam |
 | 11 | **9** `administracao-roles-permissoes-redesign` | Frontend | Exige Context Packet e brainstorming. A `D-34` e a `D-71` saíram dele em 2026-11-02 (para o 54 e o 49). A colisão com o 16 saiu com ele — ver a nota abaixo |
@@ -295,26 +294,6 @@ lição 13 passa a conferir classe, e não path (**P-32**).
 > `main@c6b06e2f`. O João pediu o menor número de blocos. Ficaram três porque duas divisões são
 > reais: a validação tem metade no repositório `Andred21/lotus-site`, e a Certificação precisa do
 > código de cotação novo (60) e do download público (61).
-
----
-
-## 68. `frontend-botoes-e-iconografia`
-
-**Prioridade:** P2 · **Frente:** Frontend · **Contexto:** não · **Depende:** —
-**Fonte:** análise `/impeccable` do João em 2026-11-28; referência visual aprovada em
-`blocos/68-frontend-botoes-e-iconografia/visual/comparacao-botoes.html`.
-
-**Escopo:** os três papéis do `AppButton` com gradiente (primário, `secondary` novo, terciário), com
-a cor em variável do tema e o escopo navy pintando a versão translúcida sozinho. Os `outlined`
-migram para `secondary`, e `shell` e `iconToggle` saem. O peso do ícone segue o papel (clicável
-bold, selecionado fill, informativo regular) e é decidido no componente dono do controle. Só-ícone
-a 22px pela prop `icon`, com tinta de ação por tema. Ícone nas 14 abas; menu lateral com Comercial,
-Operação e Pessoas novos; colisões semânticas do registro resolvidas. Tipo de arquivo na cor do
-tipo; botão que entrega arquivo com o ícone do formato; Ativos com `CheckCircle`. DESIGN.md e
-`frontend-estilizacao.md` com as catracas novas.
-
-**DoD:** o §7 da spec do bloco: build, lint e test verdes, passada visual registrada nos dois temas e
-contraste medido.
 
 ---
 
