@@ -1,5 +1,5 @@
 import { useContext, useId, type ReactNode } from 'react'
-import { dangerSurface, dangerText } from '../../styles/tokens'
+import { dangerSurface, dangerText, warningSurface, warningText } from '../../styles/tokens'
 import { FieldContext, type FieldBind, type FieldContextValue } from './fieldContext'
 
 /** Texto de leitura: quebra linha, seleciona e copia. Usa `--text-color` e não
@@ -240,6 +240,22 @@ export function FormErrorBanner({ message, variant = 'box' }: FormErrorBannerPro
         background: dangerSurface,
         color: dangerText,
       }}
+    >
+      {message}
+    </p>
+  )
+}
+
+/** Aviso no corpo de um diálogo (efeito colateral, regra contornada, redator sem
+ * firma): a mesma caixa do `FormErrorBanner` `box`, em tom de aviso. `role="status"`
+ * e não `alert`: um aviso não interrompe o leitor de tela; o erro, sim. */
+export function FormWarningBanner({ message }: { message?: ReactNode | null }) {
+  if (!message) return null
+  return (
+    <p
+      role="status"
+      className="mb-4 rounded-control px-3 py-2 text-sm"
+      style={{ background: warningSurface, color: warningText }}
     >
       {message}
     </p>

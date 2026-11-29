@@ -1,4 +1,4 @@
-export { FormField, NestedField, FormErrorSummary, FormErrorBanner } from './FormField'
+export { FormField, NestedField, FormErrorSummary, FormErrorBanner, FormWarningBanner } from './FormField'
 export type {
   FormFieldProps,
   NestedFieldProps,

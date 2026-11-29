@@ -1,6 +1,6 @@
 import type { DialogPassThroughOptions } from 'primereact/dialog'
 
-export type AppDialogSize = 'sm' | 'md' | 'lg'
+export type AppDialogSize = 'xs' | 'sm' | 'md' | 'lg'
 
 /** O teto de cada tamanho (bloco 43, spec §4.1). `w-[95vw]` vale em tela
  * estreita e o teto a partir dela. Uma classe literal por tamanho, para o
@@ -10,6 +10,7 @@ export type AppDialogSize = 'sm' | 'md' | 'lg'
  * teto quando maximizado: o `.p-dialog-maximized` do Prime crava largura e
  * altura cheias, não o `max-width`, e o teto prenderia o maximizado. */
 const TETO: Record<AppDialogSize, string> = {
+  xs: 'max-w-[28rem]',
   sm: 'max-w-[32rem]',
   md: 'max-w-[48rem]',
   lg: 'sm:w-[85vw] lg:w-[70vw] max-w-[84rem] [&.p-dialog-maximized]:max-w-none',

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
-import { FormField, FormErrorSummary, NestedField } from './FormField'
+import { FormField, FormErrorSummary, FormWarningBanner, NestedField } from './FormField'
 import { useFieldProps } from './fieldContext'
 
 describe('FormField em modo leitura', () => {
@@ -308,5 +308,22 @@ describe('FormField: obrigatório e ajuda', () => {
 
     expect(screen.queryByText('*')).toBeNull()
     expect(screen.queryByText('Sin puntos')).toBeNull()
+  })
+})
+
+describe('FormWarningBanner', () => {
+  it('role status, caixa de aviso, nada sem message', () => {
+    const { container, rerender } = render(<FormWarningBanner message="Sin firma" />)
+
+    const aviso = screen.getByRole('status')
+    expect(aviso.textContent).toBe('Sin firma')
+    expect(aviso.className).toContain('rounded-control')
+    expect(aviso.getAttribute('style')).toContain('--tone-warning-ink')
+    expect(aviso.getAttribute('style')).toContain('--yellow-500')
+
+    rerender(<FormWarningBanner message={null} />)
+    expect(container.innerHTML).toBe('')
+    rerender(<FormWarningBanner />)
+    expect(container.innerHTML).toBe('')
   })
 })

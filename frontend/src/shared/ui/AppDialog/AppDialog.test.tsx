@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { vi } from 'vitest'
 import i18n from '@shared/config/i18n'
 import { AppIcon } from '../AppIcon'
 import { AppDialog } from './AppDialog'
@@ -11,6 +12,11 @@ beforeAll(async () => {
   await i18n.changeLanguage('es-CL')
 })
 
+// Desde o bloco 69 o rodapé sempre traz uma saída "Cerrar" (ou "Cancelar"): o X do
+// header se consulta pelo escopo dele, senão o nome acessível casa com dois botões.
+const fecharDoHeader = () =>
+  within(document.querySelector('.p-dialog-header') as HTMLElement).getByRole('button', { name: 'Cerrar' })
+
 describe('AppDialog', () => {
   it('os DOIS botoes do cabecalho se anunciam no idioma da interface', () => {
     // O de maximizar ja tinha nome traduzido; o de FECHAR caia no
@@ -18,7 +24,7 @@ describe('AppDialog', () => {
     // em todo dialogo da aplicacao.
     render(<AppDialog size="lg" visible header="Nuevo cliente" onHide={() => {}} />)
 
-    expect(screen.getByRole('button', { name: 'Cerrar' })).toBeTruthy()
+    expect(fecharDoHeader()).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Maximizar diálogo' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Close' })).toBeNull()
   })
@@ -36,7 +42,7 @@ describe('AppDialog', () => {
       />,
     )
 
-    const fechar = screen.getByRole('button', { name: 'Cerrar' })
+    const fechar = fecharDoHeader()
     expect(fechar.className).toContain('marcador-do-chamador')
   })
 })
@@ -52,7 +58,7 @@ describe('AppDialog — ícones internos', () => {
   it('usa ícone Phosphor no botão de fechar', () => {
     render(<AppDialog size="lg" visible header="Diálogo" onHide={() => {}} />)
 
-    phosphor(screen.getByRole('button', { name: 'Cerrar' }))
+    phosphor(fecharDoHeader())
   })
 
   it('usa ícone Phosphor no botão de maximizar, e no de restaurar depois do clique', () => {
@@ -73,7 +79,7 @@ describe('AppDialog — peso dos ícones do cabeçalho', () => {
   it('fechar, maximizar e restaurar renderizam o glifo bold', () => {
     render(<AppDialog size="lg" visible header="Diálogo" onHide={() => {}} />)
 
-    const fechar = screen.getByRole('button', { name: 'Cerrar' })
+    const fechar = fecharDoHeader()
     expect(caminho(fechar)).toBe(glifo('close', 'bold'))
     expect(caminho(fechar)).not.toBe(glifo('close', 'regular'))
 
@@ -107,7 +113,7 @@ describe('AppDialog — tamanho', () => {
     render(<AppDialog size={size} visible header="Diálogo" onHide={() => {}} />)
 
     expect(document.querySelector('.p-dialog-header-maximize')).toBeNull()
-    expect(screen.getByRole('button', { name: 'Cerrar' })).toBeTruthy()
+    expect(fecharDoHeader()).toBeTruthy()
   })
 
   it('lg maximiza', () => {
@@ -158,6 +164,209 @@ describe('AppDialog — tamanho', () => {
     // @ts-expect-error -- `maximizable` saiu do tipo: quem decide é o tamanho.
     render(<AppDialog size="sm" maximizable visible header="Diálogo" onHide={() => {}} />)
 
+    expect(document.querySelector('.p-dialog-header-maximize')).toBeNull()
+  })
+})
+
+/** Bloco 69, spec §6.1: o rodapé nasce de `actions`, na ordem e nos papéis do bloco 68. */
+describe('AppDialog — rodapé por actions', () => {
+  const textos = (el: Element | null) =>
+    Array.from(el?.querySelectorAll('button, a, [data-hint]') ?? []).map((n) => n.textContent?.trim())
+
+  it('rodapé sempre presente: sem actions, mostra só Cerrar secondary que chama onHide', () => {
+    const onHide = vi.fn()
+    render(<AppDialog size="sm" visible header="Diálogo" onHide={onHide} />)
+
+    const rodape = document.querySelector('.p-dialog-footer')
+    expect(rodape).not.toBeNull()
+    const botoes = rodape!.querySelectorAll('button')
+    expect(botoes).toHaveLength(1)
+    expect(botoes[0].textContent).toBe('Cerrar')
+    expect(botoes[0].className).toContain('lotus-btn-secondary')
+    fireEvent.click(botoes[0])
+    expect(onHide).toHaveBeenCalledTimes(1)
+  })
+
+  it('com primary, a saída default é Cancelar; ordem hint, extra, exit, primary', () => {
+    render(
+      <AppDialog
+        size="sm"
+        visible
+        header="Diálogo"
+        onHide={() => {}}
+        actions={{
+          hint: <span data-hint>3 filas</span>,
+          extra: { label: 'Plantilla', icon: 'download', onClick: () => {} },
+          primary: { label: 'Guardar', icon: 'check', onClick: () => {} },
+        }}
+      />,
+    )
+
+    expect(textos(document.querySelector('.p-dialog-footer'))).toEqual([
+      '3 filas',
+      'Plantilla',
+      'Cancelar',
+      'Guardar',
+    ])
+  })
+
+  it('saída é secondary e extra é text', () => {
+    render(
+      <AppDialog
+        size="sm"
+        visible
+        header="Diálogo"
+        onHide={() => {}}
+        actions={{
+          extra: { label: 'Plantilla', icon: 'download' },
+          primary: { label: 'Guardar', icon: 'check' },
+        }}
+      />,
+    )
+
+    const rodape = document.querySelector('.p-dialog-footer')!
+    const saida = screen.getByRole('button', { name: 'Cancelar' })
+    const extra = screen.getByRole('button', { name: 'Plantilla' })
+    const primario = screen.getByRole('button', { name: 'Guardar' })
+    expect(rodape.contains(saida)).toBe(true)
+    expect(saida.className).toContain('lotus-btn-secondary')
+    expect(extra.className).toContain('p-button-text')
+    expect(extra.className).not.toContain('lotus-btn-secondary')
+    expect(primario.className).toContain('lotus-btn-primary')
+  })
+
+  it('o rótulo e o onClick da saída são do chamador', () => {
+    const onExit = vi.fn()
+    const onHide = vi.fn()
+    render(
+      <AppDialog
+        size="sm"
+        visible
+        header="Diálogo"
+        onHide={onHide}
+        actions={{ exit: { label: 'Seguir editando', onClick: onExit } }}
+      />,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Seguir editando' }))
+    expect(onExit).toHaveBeenCalledTimes(1)
+    expect(onHide).not.toHaveBeenCalled()
+  })
+
+  it('busy: sem botão de fechar no header, Esc não chama onHide, saída e extra disabled, primário com p-button-loading', () => {
+    const onHide = vi.fn()
+    render(
+      <AppDialog
+        size="sm"
+        visible
+        busy
+        header="Diálogo"
+        onHide={onHide}
+        actions={{
+          extra: { label: 'Plantilla', icon: 'download' },
+          primary: { label: 'Guardar', icon: 'check' },
+        }}
+      />,
+    )
+
+    expect(document.querySelector('.p-dialog-header-close')).toBeNull()
+    fireEvent.keyDown(document, { key: 'Escape' })
+    fireEvent.keyDown(document.querySelector('.p-dialog')!, { key: 'Escape' })
+    expect(onHide).not.toHaveBeenCalled()
+    expect((screen.getByRole('button', { name: 'Cancelar' }) as HTMLButtonElement).disabled).toBe(true)
+    expect((screen.getByRole('button', { name: 'Plantilla' }) as HTMLButtonElement).disabled).toBe(true)
+    expect(document.querySelector('.p-dialog-footer .p-button-loading')).not.toBeNull()
+  })
+
+  it('sem busy, o primário não carrega e o botão de fechar existe', () => {
+    render(
+      <AppDialog
+        size="sm"
+        visible
+        header="Diálogo"
+        onHide={() => {}}
+        actions={{ primary: { label: 'Guardar', icon: 'check' } }}
+      />,
+    )
+
+    expect(document.querySelector('.p-button-loading')).toBeNull()
+    expect(document.querySelector('.p-dialog-header-close')).not.toBeNull()
+  })
+
+  it('primary.severity="danger" pinta p-button-danger e não o primário de marca', () => {
+    render(
+      <AppDialog
+        size="xs"
+        visible
+        header="Diálogo"
+        onHide={() => {}}
+        actions={{ primary: { label: 'Revocar', icon: 'check', severity: 'danger' } }}
+      />,
+    )
+
+    const primario = screen.getByRole('button', { name: 'Revocar' })
+    expect(primario.className).toContain('p-button-danger')
+    expect(primario.className).not.toContain('lotus-btn-primary')
+  })
+
+  it('primary com href renderiza <a> com download', () => {
+    render(
+      <AppDialog
+        size="lg"
+        visible
+        header="Diálogo"
+        onHide={() => {}}
+        actions={{
+          primary: { label: 'Descargar', icon: 'download', href: 'https://s3.test/a.pdf', download: true },
+        }}
+      />,
+    )
+
+    const link = screen.getByRole('link', { name: 'Descargar' })
+    expect(link.getAttribute('href')).toBe('https://s3.test/a.pdf')
+    expect(link.hasAttribute('download')).toBe(true)
+    expect(link.className).toContain('lotus-btn-primary')
+  })
+
+  it('o primário submit amarra o form e o aria-describedby do chamador', () => {
+    render(
+      <AppDialog
+        size="sm"
+        visible
+        header="Diálogo"
+        onHide={() => {}}
+        actions={{
+          primary: { label: 'Guardar', icon: 'check', type: 'submit', form: 'f1', describedBy: 'motivo', disabled: true },
+        }}
+      />,
+    )
+
+    const primario = screen.getByRole('button', { name: 'Guardar' }) as HTMLButtonElement
+    expect(primario.type).toBe('submit')
+    expect(primario.getAttribute('form')).toBe('f1')
+    expect(primario.getAttribute('aria-describedby')).toBe('motivo')
+    expect(primario.disabled).toBe(true)
+  })
+
+  it('com actions, o footer legado é ignorado', () => {
+    render(
+      <AppDialog
+        size="sm"
+        visible
+        header="Diálogo"
+        onHide={() => {}}
+        footer={<span>legado</span>}
+        actions={{ primary: { label: 'Guardar', icon: 'check' } }}
+      />,
+    )
+
+    expect(screen.queryByText('legado')).toBeNull()
+  })
+
+  it('size xs: root com max-w-[28rem], sem botão de maximizar', () => {
+    render(<AppDialog size="xs" visible header="Diálogo" onHide={() => {}} />)
+
+    expect(document.querySelector('.p-dialog')?.className).toContain('max-w-[28rem]')
     expect(document.querySelector('.p-dialog-header-maximize')).toBeNull()
   })
 })
