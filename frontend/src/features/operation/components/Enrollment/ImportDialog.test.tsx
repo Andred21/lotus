@@ -68,6 +68,20 @@ describe('ImportDialog', () => {
     expect(screen.getByText('Turma concluída')).toBeTruthy()
   })
 
+  it('o banner de erro vem no TOPO do corpo, antes das contagens e da tabela (spec §6.5)', () => {
+    setFlow({
+      step: 'triage', rows: [ROW], sendableCount: 1, message: 'Turma concluída',
+      counts: { new: 1, registered: 0, moves: 0, already_enrolled: 0, error: 0 },
+    })
+    montar()
+
+    const alerta = screen.getByRole('alert')
+    expect(alerta.textContent).toBe('Turma concluída')
+    expect(alerta.previousElementSibling).toBeNull()
+    expect(alerta.compareDocumentPosition(screen.getByText(/counts\.new/)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(alerta.compareDocumentPosition(screen.getByRole('table')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('no 422 da confirmação avisa que nada foi importado, no lugar da mensagem genérica', () => {
     setFlow({ step: 'triage', rows: [ROW], sendableCount: 1, nothingImported: true, message: null })
     montar()
@@ -121,6 +135,8 @@ describe('ImportDialog', () => {
     expect(screen.getByText('operation.enrollment.import.empty')).toBeTruthy()
     expect(screen.queryByText('operation.enrollment.import.footerHint')).toBeNull()
     expect(screen.queryByText(/operation\.enrollment\.import\.confirm/)).toBeNull()
-    expect(screen.getByText('common.cancel')).toBeTruthy()
+    // Sem primário não há o que cancelar: a saída é o Cerrar (regra do DialogFooter).
+    expect(screen.queryByText('common.cancel')).toBeNull()
+    expect(document.querySelector('.p-dialog-footer')?.textContent).toBe('common.close')
   })
 })

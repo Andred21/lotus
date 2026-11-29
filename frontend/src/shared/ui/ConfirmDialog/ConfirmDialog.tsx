@@ -1,20 +1,20 @@
 import { useId, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { DialogFrame } from '../AppDialog/DialogFrame'
-import { AppButton } from '../AppButton'
+import { AppDialog } from '../AppDialog'
 import { AppIcon, type IconProp } from '../AppIcon'
 import { FormErrorBanner } from '../FormField'
 import { confirmSeverityStyle, type ConfirmDialogSeverity } from './style'
 
 export type { ConfirmDialogSeverity } from './style'
 
-/** Confirmação compacta (bloco 43): 28rem, sem maximizar, e a severidade dita
- * antes do texto — faixa no topo e ícone no header. `confirm` pergunta (aprovar
- * uma cotação libera a turma na Operação), `warning` avisa de um efeito
+/** Confirmação compacta (bloco 43): 28rem (`xs`), sem maximizar, e a severidade
+ * dita antes do texto — o ícone redondo colorido no header navy (bloco 69,
+ * D1/D2). `confirm` pergunta (aprovar uma cotação libera a turma na Operação),
+ * `warning` avisa de um efeito
  * colateral ou de uma regra contornada (mover o aluno de cliente, designar um
  * redator inelegível) e `danger` destrói ou não tem volta.
- * Não usa a moldura navy do `AppDialog`: as duas famílias se distinguem à
- * primeira vista (spec J3/J4). Apresentacional puro: não conhece feature nem
+ * É da mesma família navy do `AppDialog` que monta; o rodapé sai das props
+ * (`actions`, `busy`). Apresentacional puro: não conhece feature nem
  * mutação. */
 export function ConfirmDialog({
   visible, title, message, children, confirmLabel, cancelLabel, confirmIcon = 'check', confirmDisabled, confirmDisabledReason,
@@ -61,41 +61,27 @@ export function ConfirmDialog({
     </div>
   )
 
-  const footer = (
-    <div className="flex justify-end gap-2">
-      <AppButton label={cancelLabel ?? t('common.cancel')} text disabled={pending} onClick={onCancel} />
-      {/* `confirm` veste a marca — a mesma grafia do `CrudDialog` (achado B3).
-        * `warning` e `danger` vestem o preenchido de severidade, que é o sinal;
-        * a marca sairia por cima dele. */}
-      <AppButton
-        variant={severity === 'confirm' ? 'primary' : undefined}
-        severity={severity === 'confirm' ? undefined : severity}
-        label={confirmLabel ?? t('common.save')}
-        icon={confirmIcon}
-        loading={pending}
-        disabled={confirmDisabled}
-        aria-describedby={reason ? reasonId : undefined}
-        onClick={onConfirm}
-      />
-    </div>
-  )
-
   return (
-    // Com a requisição em voo, ESC e o X do header ficam travados junto com o
-    // Cancelar: fechar aqui solta o observer da mutação e a resposta (403/422)
-    // chegaria sem ninguém para exibi-la.
-    <DialogFrame
+    // `busy` = requisição em voo: o `AppDialog` trava X, Esc e saída junto, porque
+    // fechar aqui soltaria o observer da mutação e a resposta (403/422) chegaria
+    // sem ninguém para exibi-la.
+    <AppDialog
+      size="xs"
       header={header}
       visible={visible}
       onHide={onCancel}
-      footer={footer}
-      closable={!pending}
-      closeOnEscape={!pending}
-      maximizable={false}
-      pt={{
-        root: {
-          className: 'w-[95vw] max-w-[28rem]',
-          style: { borderTop: `4px solid ${s.stripe}` },
+      busy={pending}
+      actions={{
+        exit: { label: cancelLabel, onClick: onCancel },
+        // `confirm` veste a marca (a mesma grafia do `CrudDialog`, achado B3);
+        // `warning` e `danger` vestem o preenchido de severidade, que é o sinal.
+        primary: {
+          label: confirmLabel ?? t('common.save'),
+          icon: confirmIcon,
+          onClick: onConfirm,
+          disabled: confirmDisabled,
+          severity: severity === 'confirm' ? undefined : severity,
+          describedBy: reason ? reasonId : undefined,
         },
       }}
     >
@@ -107,6 +93,6 @@ export function ConfirmDialog({
           {reason}
         </p>
       )}
-    </DialogFrame>
+    </AppDialog>
   )
 }

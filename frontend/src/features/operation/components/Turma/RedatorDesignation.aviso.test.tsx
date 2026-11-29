@@ -48,10 +48,11 @@ beforeEach(() => {
   comPermissoes(['operation.turma.assign_redator'])
   picker.current = {
     options: [], motivosDe: () => [], pendingConfirmation: null,
-    pick: vi.fn(() => true), confirmPick: vi.fn(), cancelPick: vi.fn(),
+    pick: vi.fn(), confirmPick: vi.fn(), cancelPick: vi.fn(),
     loadingList: false, loadError: null,
     reloadList: () => Promise.resolve(), remove: () => {},
-    pending: false, error: undefined,
+    pending: false, designating: false, designateError: undefined, removeError: undefined,
+    resetDesignate: vi.fn(),
   }
 })
 

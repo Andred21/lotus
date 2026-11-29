@@ -105,7 +105,7 @@ export function useIssueCertificate() {
         .post<CertificateData>(`/api/enrollments/${enrollmentId}/certificate`, { redator_id: redatorId })
         .then((r) => r.data),
     // A resposta do POST já É o certificado — semeia a key de detalhe com ela
-    // para o `IssuedDialog` pós-emissão abrir sem round-trip extra por um dado
+    // para o `CertificateDialog` pós-emissão abrir sem round-trip extra por um dado
     // que acabou de chegar (mesma key que `useCertificate` lê).
     onSuccess: (certificate) => {
       qc.setQueryData(detailKey(certificate.id), certificate)

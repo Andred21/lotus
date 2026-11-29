@@ -7,7 +7,7 @@ type Props = {
 }
 
 /** Código + alumno do certificado — a identidade que os dois diálogos do
- * Historial mostram por cima do resto (`CertificateViewDialog` e
+ * Historial mostram por cima do resto (`CertificateDialog` e
  * `RevokeDialog`), com o mesmo rótulo e a mesma fonte.
  *
  * Lê SEMPRE `snapshot`, nunca a linha viva da lista: aluno renomeado depois da

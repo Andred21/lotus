@@ -35,5 +35,5 @@
 .playwright-cli/
 .artifacts/ui-review/
 
-# Capturas da passada visual do bloco 68: ficam só no disco (pedido do João, 2026-11-28)
-docs/superpowers/blocos/68-frontend-botoes-e-iconografia/visual/*.png
+# Capturas das passadas visuais dos blocos: ficam só no disco (pedido do João, 2026-11-28 e 2026-11-29)
+docs/superpowers/blocos/*/visual/*.png

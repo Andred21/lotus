@@ -54,8 +54,78 @@ Idioma e tema são `secondary`; o recolher da sidebar é `text` só-ícone.
   (`BudgetDetailPage.tsx`, `warning`, decisão C-4 escrita ali); e **Rechazar da `QuoteRow`**
   (`severity="danger" outlined`), que fica `outlined` por ruling do bloco 68 — tem tom, e a spec só
   migra o `outlined` sem tom. Sítio novo com `outlined` + tom pede a mesma justificativa escrita.
-- Secundária de diálogo (Cancelar/Cerrar) é `text`, como o `CrudDialog`. (Vira `secondary` no bloco
-  69, que reescreve todo rodapé; esta linha é reescrita lá.)
+- **Saída de diálogo é `secondary`, sempre presente, desenhada pelo `AppDialog`** (Cancelar com
+  primário, Cerrar sem). Nenhuma tela escreve o rodapé: ver a seção "Diálogo" abaixo.
+
+## Diálogo
+
+Todo diálogo de tela passa por `AppDialog` (ou pelos wrappers sobre ele: `CrudDialog`,
+`ConfirmDialog`, `AppFilePreviewDialog`). Cabeçalho e rodapé são da família navy nos quatro tamanhos
+(`lotus-dialog`, cravada pelo `appDialogPt`); o corpo pousa na superfície do tema.
+
+**Tamanho por tipo de conteúdo.** `size` é obrigatório. Sem largura intrínseca: o conteúdo escolhe
+a linha da tabela, não o contrário.
+
+| Tamanho | Teto | Conteúdo |
+|---|---|---|
+| `xs` | 28rem | confirmação (`ConfirmDialog`) e os estados que a precedem no mesmo diálogo (ramos do Reemitir) |
+| `sm` | 32rem | formulário curto de uma coluna ou resultado curto: matricular, resultado acadêmico, emissão em lote |
+| `md` | 48rem | formulário com seções sem tabela; visualizador de registro; lista de escolha curta: usuário, perfil, orçamento, certificado, picker de redator |
+| `lg` | 84rem, maximizável | formulário com tabela, abas, foto + várias seções ou planilha; documento: redator, aluno, cliente, curso, cotação, importação, pré-visualização de arquivo |
+
+Mecanismo: `size` sem default no tipo (`AppDialog.test.tsx` fixa teto e maximizar por tamanho). Só o
+`lg` maximiza. Diálogo novo escolhe a linha da tabela; se nenhuma serve, a tabela muda aqui, antes.
+
+**Rodapé: o contrato é `actions`, e `footer` não existe.** Ordem fixa, da esquerda para a direita:
+`hint` · `extra` · `exit` · `primary`.
+
+- `exit` é sempre renderizada, `secondary`; rótulo default Cancelar quando há `primary`, Cerrar
+  quando não há; `onClick` default é o `onHide`. Passar `exit` só troca rótulo ou ação.
+- `primary` leva ícone (obrigatório) e, na confirmação, `severity` (`warning`/`danger`); o primário
+  de formulário é sempre `primary`. `extra` é terciária (`text`) com ícone, à esquerda da saída
+  (Voltar). `hint` é texto curto à esquerda de tudo (contagem do `ImportDialog`).
+- **`busy` é a única forma de "carregando".** Requisição em voo desliga X e Esc, apaga saída e
+  `extra` e põe o primário em `loading`. Todo diálogo com mutação passa `busy`; primário com
+  `loading` próprio, sem `busy`, não existe. Única exceção: `primary.loading` define só o spinner
+  (o primário continua apagado em `busy`); o `CrudDialog` o usa para travar a saída durante o
+  upload de foto (`closeBlocked`) sem girar o Guardar.
+- Mecanismos: `footer` e `content` (o modo headless do Prime, que descarta o rodapé) fora de
+  `AppDialogProps` (rodapé à mão não compila, `pnpm build` reprova; os `@ts-expect-error` de
+  `AppDialog.test.tsx` travam a volta dos campos); `AppDialog.test.tsx` (rodapé
+  sempre presente, saída `secondary` com o default de rótulo, ordem, ícone no primário, `busy`
+  travando X, Esc, saída e primário); `DIALOG_FRAME_PATTERN` em `frontend/eslint.config.js`:
+  importar `AppDialog/DialogFrame` fora de `shared/ui/AppDialog/` reprova, em todos os blocos de
+  `no-restricted-imports` (features, `app/` e as três fatias de `shared/`). `primereact/dialog` fora de `shared/ui` já reprovava pelo ban de
+  PrimeReact (ADR-05).
+
+**Erro, aviso e seção no corpo.** Uma grafia para cada.
+
+| O quê | Componente |
+|---|---|
+| Erro de envio ou de gate (403, 422 sem campo, falha da mutação) | `FormErrorBanner` no topo do corpo |
+| Erro de campo | `FormField` + `FormErrorSummary` |
+| Aviso (efeito colateral, regra contornada, redator sem firma) | `FormWarningBanner` |
+| Erro de carga (o diálogo não leu o que mostra) | `AppErrorState` |
+| Seção dentro de diálogo | `FormSection` (`h3`), nunca cabeçalho à mão |
+
+`<p>` solto em `dangerText` ou em âmbar dentro de diálogo não existe: vira banner ou erro de campo.
+Mecanismo: `FormField.test.tsx` fixa a grafia dos dois banners; o banimento do `<p>` solto e a
+seção à mão são **de revisão**, sem catraca (o recenseamento do bloco 69 achou todas as seções de
+diálogo já em `FormSection`).
+
+**Gramática dos títulos.** Chaves idênticas nos três idiomas.
+
+| Tipo | Regra | Exemplo (es) |
+|---|---|---|
+| Criar | "Nuevo X" | Nuevo cliente |
+| Editar ou ver um registro | o nome ou código do registro | Cotización {{code}} · Certificado {{code}} |
+| Confirmar | pergunta com verbo no infinitivo, nomeando o registro quando houver | ¿Emitir el certificado? · ¿Revocar el certificado {{code}}? |
+| Ação com formulário | verbo no infinitivo + objeto | Agregar alumno · Importar planilla · Reemitir certificado |
+| Ver algo que não é um registro | substantivo | Resultado académico |
+
+A frase que explica o efeito mora na mensagem do corpo, não no título. Mecanismo:
+`frontend/src/shared/config/locales/locales.titles.test.ts` (títulos de diálogo nos três idiomas, com a
+pergunta em toda confirmação).
 
 ## Ícone
 
@@ -234,7 +304,7 @@ tema (4px) em TODO controle do produto. Os 10 sítios da P-67 que escreviam `rou
 certos contra o tema e errados contra a rule; não havia sítio a consertar, havia régua a corrigir.
 Os banners de erro do `FormField` seguem no degrau do controle — a divergência que o review de
 2026-08-29 (Q-5) resolveu a favor do código continua resolvida a favor do código, agora com o
-degrau nomeado. O bloco do folio no `IssuedDialog` é o contra-caso que fecha a régua: aninhado, com
+degrau nomeado. O bloco do folio no `CertificateDialog` é o contra-caso que fecha a régua: aninhado, com
 `p-6`, e superfície.
 
 `rounded` solto é raio sem degrau declarado. Mecanismo: `RAIO_LITERAL` em

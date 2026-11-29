@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useToast } from '@shared/hooks'
 import type { useHistorial } from '../../hooks/useHistorial'
-import { CertificateViewDialog } from './CertificateViewDialog'
+import { CertificateDialog } from '../CertificateDialog'
 import { RevokeDialog } from './RevokeDialog'
 import { ReissueDialog } from './ReissueDialog'
 
@@ -20,7 +20,7 @@ export function HistorialDialogs({ h }: { h: ReturnType<typeof useHistorial> }) 
   return (
     <>
       {h.viewingCertificateId !== null && (
-        <CertificateViewDialog
+        <CertificateDialog
           certificateId={h.viewingCertificateId}
           certificate={h.viewingCertificate}
           loading={h.viewingCertificateLoading}

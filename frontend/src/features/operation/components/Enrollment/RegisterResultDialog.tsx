@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { AppDialog, AppButton, AppDropdown, AppInputText, FormField, FormErrorBanner } from '@shared/ui'
+import { AppDialog, AppDropdown, AppInputText, FormField, FormErrorBanner, FormWarningBanner } from '@shared/ui'
 import type { ApprovalRuleData, EnrollmentData } from '@shared/types/generated'
-import { warningSurface, warningText } from '@shared/styles/tokens'
 import { useRegisterResult } from '../../hooks/useRegisterResult'
 
 type Props = {
@@ -29,26 +28,17 @@ export function RegisterResultDialog({ turmaId, enrollment, visible, approvalRul
     onHide()
   }
 
-  const footer = (
-    <div className="flex justify-end gap-2">
-      <AppButton label={t('common.cancel')} text disabled={r.submitting} onClick={close} />
-      <AppButton
-        variant="primary"
-        label={t('common.save')}
-        disabled={r.submitting}
-        onClick={() => r.submit({ onSuccess: close })}
-      />
-    </div>
-  )
-
   return (
     <AppDialog
       size="sm"
       visible={visible}
       header={t('certificate.result.title')}
       onHide={close}
-      closable={!r.submitting}
-      footer={footer}
+      busy={r.submitting}
+      actions={{
+        exit: { onClick: close },
+        primary: { label: t('common.save'), icon: 'check', onClick: () => r.submit({ onSuccess: close }) },
+      }}
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="empty:hidden sm:col-span-2">
@@ -69,19 +59,11 @@ export function RegisterResultDialog({ turmaId, enrollment, visible, approvalRul
           <AppInputText className="w-full" value={r.form.attendance_pct} onChange={(e) => r.setAttendance(e.target.value)} />
         </FormField>
 
-        {/* Aviso, não erro: âmbar e sem role="alert" (o FormErrorBanner é vermelho e
-            para 422). NUNCA bloqueia o salvar — registro não bloqueia ação. */}
-        {r.ruleWarning && (
-          <p
-            className="rounded-control px-3 py-2 text-sm sm:col-span-2"
-            style={{
-              background: warningSurface,
-              color: warningText,
-            }}
-          >
-            {r.ruleWarning}
-          </p>
-        )}
+        {/* Aviso, não erro: âmbar e role="status". NUNCA bloqueia o salvar —
+            registro não bloqueia ação. */}
+        <div className="empty:hidden sm:col-span-2">
+          <FormWarningBanner message={r.ruleWarning} />
+        </div>
       </div>
     </AppDialog>
   )

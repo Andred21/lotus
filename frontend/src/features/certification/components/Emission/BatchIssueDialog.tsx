@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { AppDialog, AppButton, AppDropdown, AppTag, FormField, FormErrorBanner } from '@shared/ui'
+import { AppDialog, AppDropdown, AppTag, FormField, FormErrorBanner } from '@shared/ui'
 import type { EmissionPanelTurmaData } from '@shared/types/generated'
 import { useBatchIssue } from '../../hooks/useBatchIssue'
 import { RedatorFirmaWarning } from './EmissionWarnings'
@@ -21,23 +21,20 @@ export function BatchIssueDialog({ turma, onHide }: Props) {
   const { t } = useTranslation()
   const batch = useBatchIssue(turma)
 
-  const footer = batch.report ? (
-    <div className="flex justify-end">
-      <AppButton label={t('common.close')} text onClick={onHide} />
-    </div>
-  ) : (
-    <div className="flex justify-end gap-2">
-      <AppButton label={t('common.cancel')} text disabled={batch.pending} onClick={onHide} />
-      <AppButton
-        variant="primary"
-        label={t('certificate.confirmEmit')}
-        icon="check"
-        disabled={batch.redatorId == null}
-        loading={batch.pending}
-        onClick={batch.submit}
-      />
-    </div>
-  )
+  // O relatório só tem Cerrar (sem `primary` a saída é Cerrar); a confirmação
+  // tem Cancelar + Confirmar emissão. `busy` trava X, Esc e saída durante o POST:
+  // fechar soltaria o observer da mutação e o resultado do lote chegaria sem
+  // ninguém para exibi-lo.
+  const actions = batch.report
+    ? {}
+    : {
+        primary: {
+          label: t('certificate.confirmEmit'),
+          icon: 'check' as const,
+          disabled: batch.redatorId == null,
+          onClick: batch.submit,
+        },
+      }
 
   return (
     <AppDialog
@@ -45,8 +42,8 @@ export function BatchIssueDialog({ turma, onHide }: Props) {
       visible
       header={t(batch.report ? 'certificate.batchResultTitle' : 'certificate.batchConfirmTitle')}
       onHide={onHide}
-      footer={footer}
-      closable={!batch.pending}
+      actions={actions}
+      busy={batch.pending}
     >
       {!batch.report ? (
         <div className="space-y-4">

@@ -27,8 +27,10 @@ const turma = (n: number): EmissionPanelTurmaData => ({
   redatores: Array.from({ length: n }, (_, i) => ({ redator_id: i + 1, name: `Relator ${i + 1}`, has_firma: true })),
 })
 
-const montar = (n: number) =>
-  renderWithProviders(<ConfirmIssueDialog enrollment={ALUNO} turma={turma(n)} onHide={() => {}} onIssued={() => {}} />)
+const montar = (n: number, title?: string) =>
+  renderWithProviders(
+    <ConfirmIssueDialog enrollment={ALUNO} turma={turma(n)} title={title} onHide={() => {}} onIssued={() => {}} />,
+  )
 
 /** Texto dos elementos que o `aria-describedby` do nó aponta. */
 const descricao = (el: Element) =>
@@ -64,5 +66,21 @@ describe('ConfirmIssueDialog — motivo do botão desabilitado', () => {
 
     expect((screen.getByRole('button', { name: 'certificate.confirmEmit' }) as HTMLButtonElement).disabled).toBe(false)
     expect(screen.queryByText('certificate.issueNeedsRedator')).toBeNull()
+  })
+})
+
+describe('ConfirmIssueDialog — o título do chamador', () => {
+  it('sem título próprio usa o da emissão', () => {
+    montar(1)
+
+    expect(document.querySelector('.p-dialog-title')?.textContent).toContain('certificate.confirmTitle')
+  })
+
+  it('o chamador (Reemitir) troca o título', () => {
+    montar(1, 'certificate.reissueConfirmTitle')
+
+    const titulo = document.querySelector('.p-dialog-title')?.textContent
+    expect(titulo).toContain('certificate.reissueConfirmTitle')
+    expect(titulo).not.toContain('certificate.confirmTitle')
   })
 })

@@ -44,7 +44,7 @@
  * — `common.unexpectedErrorHint` é "não deu para processar a resposta", que o
  * `common.loadErrorHint` ("verifique sua conexão") não diz.
  *
- * **A exceção declarada é uma só:** o `CertificateViewDialog` imprime o `detail`
+ * **A exceção declarada é uma só:** o `CertificateDialog` imprime o `detail`
  * cru, porque `CorruptedSnapshotException` implementa `PublicDetail` de
  * propósito para o suporte descobrir QUAIS campos do snapshot faltam (D8 da
  * spec de certificação). Ele não chama esta função, e isso está comentado lá.

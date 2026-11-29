@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { AppDialog, AppButton, AppSkeleton, AppErrorState, AppTag } from '@shared/ui'
+import { AppDialog, AppSkeleton, AppErrorState, FormWarningBanner } from '@shared/ui'
 import type { CertificateData } from '@shared/types/generated'
 import type { ProblemDetails } from '@shared/api/axios'
 import { ConfirmIssueDialog } from '../Emission/ConfirmIssueDialog'
@@ -18,8 +18,11 @@ type Props = {
   onIssued: (certificate: CertificateData) => void
 }
 
-/** Reemitir abre o MESMO `ConfirmIssueDialog` da emissão individual (Task 6) —
- * só quando a matrícula segue emissível. Revogar libera a matrícula de novo
+/** Reemitir abre o MESMO `ConfirmIssueDialog` da emissão individual, com o título
+ * de reemissão (`reissueConfirmTitle`) — os ramos carregando, erro e bloqueado
+ * são `xs`, a largura dele, para a moldura não pular entre os ramos, e têm o
+ * Cerrar do rodapé padrão. Só vai à confirmação quando a matrícula segue
+ * emissível. Revogar libera a matrícula de novo
  * (porta 3 do `CertificateEligibility` não conta certificado revogado como
  * vigente), mas a turma pode ter deixado de ser emissível por outro motivo
  * (`emission_blocked`, ou nem aparecer mais no painel); aí o diálogo mostra o
@@ -36,7 +39,7 @@ export function ReissueDialog({
 
   if (panelLoading) {
     return (
-      <AppDialog size="sm" visible header={t('certificate.reissue')} onHide={onHide}>
+      <AppDialog size="xs" visible header={t('certificate.reissue')} onHide={onHide}>
         <AppSkeleton height="10rem" />
       </AppDialog>
     )
@@ -44,7 +47,7 @@ export function ReissueDialog({
 
   if (panelError) {
     return (
-      <AppDialog size="sm" visible header={t('certificate.reissue')} onHide={onHide}>
+      <AppDialog size="xs" visible header={t('certificate.reissue')} onHide={onHide}>
         <AppErrorState
           title={t('common.loadError')}
           detail={screenDetail(panelError) ?? t(loadErrorHint(panelError))}
@@ -56,16 +59,10 @@ export function ReissueDialog({
   }
 
   if (!target || target.turma.emission_blocked !== null) {
-    const footer = (
-      <div className="flex justify-end">
-        <AppButton label={t('common.close')} text onClick={onHide} />
-      </div>
-    )
     return (
-      <AppDialog size="sm" visible header={t('certificate.reissue')} onHide={onHide} footer={footer}>
-        <AppTag
-          severity="warning"
-          value={
+      <AppDialog size="xs" visible header={t('certificate.reissue')} onHide={onHide}>
+        <FormWarningBanner
+          message={
             target?.turma.emission_blocked
               ? t(`certificate.blocked.${target.turma.emission_blocked}`)
               : t('certificate.reissueUnavailable')
@@ -76,6 +73,12 @@ export function ReissueDialog({
   }
 
   return (
-    <ConfirmIssueDialog enrollment={target.enrollment} turma={target.turma} onHide={onHide} onIssued={onIssued} />
+    <ConfirmIssueDialog
+      enrollment={target.enrollment}
+      turma={target.turma}
+      title={t('certificate.reissueConfirmTitle')}
+      onHide={onHide}
+      onIssued={onIssued}
+    />
   )
 }

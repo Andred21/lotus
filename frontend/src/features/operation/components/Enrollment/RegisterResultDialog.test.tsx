@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
-import { screen, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import { renderWithProviders } from '@shared/testing/providers'
 import type { ApprovalRuleData, EnrollmentData } from '@shared/types/generated'
 import { RegisterResultDialog } from './RegisterResultDialog'
+import { useRegisterResult } from '../../hooks/useRegisterResult'
 
 vi.mock('react-i18next', async (importOriginal) => {
   const { mockUseTranslation } = await import('@shared/testing/i18n')
@@ -10,6 +11,11 @@ vi.mock('react-i18next', async (importOriginal) => {
     ...(await importOriginal<typeof import('react-i18next')>()),
     useTranslation: mockUseTranslation(),
   }
+})
+
+vi.mock('../../hooks/useRegisterResult', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../hooks/useRegisterResult')>()
+  return { useRegisterResult: vi.fn(real.useRegisterResult) }
 })
 
 const RULE: ApprovalRuleData = { min_grade: 4, min_attendance_pct: 70 }
@@ -51,5 +57,33 @@ describe('RegisterResultDialog — footer', () => {
     expect(within(rodape).getByRole('button', { name: 'common.cancel' })).toBeTruthy()
     const corpo = document.querySelector('.p-dialog-content') as HTMLElement
     expect(within(corpo).queryByRole('button', { name: 'common.save' })).toBeNull()
+  })
+})
+
+/** Bloco 69: rodapé por props — Guardar com ícone, busy trava o Esc, aviso no FormWarningBanner. */
+describe('RegisterResultDialog — rodapé padrão', () => {
+  it('Guardar tem ícone e o aviso da regra sai no FormWarningBanner (role status)', () => {
+    montar(DIVERGENTE)
+
+    const rodape = document.querySelector('.p-dialog-footer') as HTMLElement
+    expect(within(rodape).getByRole('button', { name: 'common.save' }).querySelector('svg')).not.toBeNull()
+    const aviso = screen.getByRole('status')
+    expect(aviso.textContent).toBe('certificate.result.ruleSuggestsApproved')
+  })
+
+  it('com o PUT em voo o primário carrega, a saída trava e o Esc não fecha', () => {
+    const real = vi.mocked(useRegisterResult).getMockImplementation()!
+    vi.mocked(useRegisterResult).mockImplementation((...args) => ({ ...real(...args), submitting: true }))
+    const onHide = vi.fn()
+    renderWithProviders(
+      <RegisterResultDialog turmaId={1} enrollment={DIVERGENTE} visible approvalRule={RULE} onHide={onHide} />,
+    )
+
+    const rodape = document.querySelector('.p-dialog-footer') as HTMLElement
+    expect(within(rodape).getByRole('button', { name: 'common.save' }).classList.contains('p-button-loading')).toBe(true)
+    expect((within(rodape).getByRole('button', { name: 'common.cancel' }) as HTMLButtonElement).disabled).toBe(true)
+    fireEvent.keyDown(document.querySelector('.p-dialog')!, { key: 'Escape' })
+    expect(onHide).not.toHaveBeenCalled()
+    vi.mocked(useRegisterResult).mockImplementation(real)
   })
 })

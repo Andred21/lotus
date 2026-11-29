@@ -1,5 +1,5 @@
 import { useContext, useId, type ReactNode } from 'react'
-import { dangerSurface, dangerText } from '../../styles/tokens'
+import { dangerSurface, dangerText, warningSurface, warningText } from '../../styles/tokens'
 import { FieldContext, type FieldBind, type FieldContextValue } from './fieldContext'
 
 /** Texto de leitura: quebra linha, seleciona e copia. Usa `--text-color` e não
@@ -73,7 +73,7 @@ export function FormField({ label, error, readOnly, value, bind, required, hint,
           Quem decide isso é a PROP, não o conteúdo: `children` que não monta
           controle — uma `AppTag` de valor imutável, por exemplo — passa por aqui
           como se montasse, e a label sai apontando para o vazio. Aconteceu em
-          dois sítios (`StaffUserDialog`, `CertificateViewDialog`), medidos no
+          dois sítios (`StaffUserDialog`, `CertificateDialog`), medidos no
           gate do BD-16. Valor que só se lê entra por `readOnly` + `value`, que
           aceita `ReactNode` justamente para isso. */}
       <div className="mb-1 flex gap-0.5">
@@ -240,6 +240,22 @@ export function FormErrorBanner({ message, variant = 'box' }: FormErrorBannerPro
         background: dangerSurface,
         color: dangerText,
       }}
+    >
+      {message}
+    </p>
+  )
+}
+
+/** Aviso no corpo de um diálogo (efeito colateral, regra contornada, redator sem
+ * firma): a mesma caixa do `FormErrorBanner` `box`, em tom de aviso. `role="status"`
+ * e não `alert`: um aviso não interrompe o leitor de tela; o erro, sim. */
+export function FormWarningBanner({ message }: { message?: ReactNode | null }) {
+  if (!message) return null
+  return (
+    <p
+      role="status"
+      className="mb-4 rounded-control px-3 py-2 text-sm"
+      style={{ background: warningSurface, color: warningText }}
     >
       {message}
     </p>

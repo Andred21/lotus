@@ -29,7 +29,7 @@ export function RedatorCourseSelector({
 
   if (courses.isLoading) {
     return (
-      <div className="grid gap-2 sm:grid-cols-2" aria-busy="true">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" aria-busy="true">
         <AppSkeleton height="3.5rem" />
         <AppSkeleton height="3.5rem" />
       </div>
@@ -80,7 +80,7 @@ export function RedatorCourseSelector({
     return (
       <div className="space-y-2">
         {aviso}
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {courses.enabledCourses.map((c) => (
             <CourseCard key={c.id} course={c} />
           ))}
@@ -92,7 +92,7 @@ export function RedatorCourseSelector({
   return (
     <div className="space-y-2">
       {aviso}
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {courses.orderedCourses.map((c) => (
           <CourseCard
             key={c.id}

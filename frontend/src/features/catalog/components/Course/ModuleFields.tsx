@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { AppButton } from '@shared/ui'
+import { AppButton, FormWarningBanner } from '@shared/ui'
 import type { CourseModuleData } from '@shared/types/generated'
 import { useMoveFocus } from '../../hooks/useMoveFocus'
 import { ModuleCard } from './ModuleCard'
-import { warningSurface, warningText } from '@shared/styles/tokens'
 
 /** Quadro de módulos do curso. Devolve Fragment, não `<div>`: os filhos são
  * irmãos diretos do `<section className="space-y-4">` do CourseDialog, e um nó
@@ -82,18 +81,13 @@ export function ModuleFields({
         </p>
       )}
 
-      {/* Aviso, não erro: âmbar e sem role="alert" (o FormErrorBanner é vermelho e
-          para 422). NUNCA bloqueia o submit — §5.7, registro não bloqueia ação. */}
+      {/* Aviso, não erro: o FormWarningBanner é âmbar e `role="status"` (o
+          FormErrorBanner é vermelho e para 422). NUNCA bloqueia o submit — §5.7,
+          registro não bloqueia ação. */}
       {hoursMismatch && (
-        <p
-          className="rounded-control px-3 py-2 text-sm"
-          style={{
-            background: warningSurface,
-            color: warningText,
-          }}
-        >
-          {t('courseModule.hoursMismatch', { modules: modulesTotal, workload: workloadHours })}
-        </p>
+        <FormWarningBanner
+          message={t('courseModule.hoursMismatch', { modules: modulesTotal, workload: workloadHours })}
+        />
       )}
     </>
   )
