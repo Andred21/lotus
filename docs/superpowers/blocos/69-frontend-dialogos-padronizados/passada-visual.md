@@ -10,7 +10,7 @@ HEAD `b3636019`, idioma es-CL, tema claro e escuro, 1440×900 e 390×844. Na pri
 | 1 | `pnpm build`, `lint`, `test` verdes | PASS | build exit 0; lint exit 0; vitest 331 arquivos, 2879 testes, exit 0 (árvore limpa em `b3636019`) |
 | 2 | Nenhum diálogo com rodapé à mão, nenhum sem rodapé | PASS | único `footer=` em `src` é o `DialogFooter` dentro de `AppDialog.tsx`; `primereact/dialog` só em `shared/ui/AppDialog/*`; `DialogFrame` só em `shared/ui/AppDialog`; todos os ~26 estados fotografados têm rodapé navy com Cerrar/Cancelar |
 | 3 | Todo diálogo com mutação passa `busy` e a trava vale | PASS | recenseamento dos 28 consumidores fora de `shared/ui`: os que mutam têm `busy`/`pending`/`closeBlocked`; `MoveConfirmDialog` só avança de passo (a mutação é do `EnrollStudentForm`, que passa `busy`). No navegador (picker de redator, resposta atrasada 5 s): X ausente, Esc ignorado, saída `Cerrar` desabilitada, 7/7 botões de linha desabilitados; depois da resposta, Esc fecha |
-| 4 | Passada visual nos dois temas e duas larguras, capturas em `visual/` | PASS (A, B, C corrigidos; D, E, F menores adiados) | 96 PNG (ver lista e "pulados"); achados A–F abaixo |
+| 4 | Passada visual nos dois temas e duas larguras, capturas em `visual/` | PASS (A, B, C, D corrigidos; E, F menores adiados) | 104 PNG no disco: 25 estados × 4 (2 temas × 2 larguras) + 2 estados só no tema claro × 2 larguras (ver lista e "pulados"); achados A–F abaixo |
 | 5 | Contraste medido e registrado | PASS | tabela abaixo |
 | 6 | Títulos de §6.6 nos três idiomas, chaves idênticas | PASS com 2 observações | 934 chaves em cada um dos três JSON, diferença simétrica vazia; `locales.titles.test.ts` verde; títulos vistos na tela: "Nueva cotización" (criar), "Cotización Scap 6 - R2" (editar), "Certificado LOT-2026-1000" (emissão, histórico e revogado), "¿Emitir el certificado?", "¿Revocar el certificado LOT-2026-1001?", "¿Reemitir el certificado?" (a tela do Reemitir bloqueado ainda diz "Reemitir certificado", ver F), "¿Designar instructor no idóneo?", "Designar instructor", "Agregar alumno", "Importar planilla", "Resultado académico". Observações: (a) `en` `operation.redator.designate` segue "Assign redator" (o botão que abre o picker, cujo título virou "Assign instructor"); (b) `certificate.batchConfirmTitle` é "Emitir en lote", não pergunta, embora o diálogo seja uma confirmação com seletor; a tabela de §6.6 não decide |
 | 7 | A rule descreve o rodapé com mecanismo; a linha do `text` saiu | PASS | `.claude/rules/frontend-estilizacao.md` tem a seção "Diálogo" (linhas ~58–90: contrato `actions`, "`footer` não existe", mecanismos); a linha "Secundária de diálogo é `text`" não existe mais (grep vazio) |
@@ -31,7 +31,7 @@ HEAD `b3636019`, idioma es-CL, tema claro e escuro, 1440×900 e 390×844. Na pri
 - **A (CORRIGIDO). Redator e aluno em `edit` a 390 transbordam dentro do diálogo** (reabre a UI-07 por outra causa que o cabeçalho). Documento: `scrollWidth 390 = innerWidth 390`. Corpo do diálogo (`.p-dialog-content`, `overflow-x: auto`): `scrollWidth 420 > clientWidth 369`, com campos de 396 px de largura (e-mail e telefone cortados na borda, ver `redator-edit-*-390.png`). Causa medida: `<div class="grid gap-4 sm:grid-cols-2">` sem coluna base; a coluna implícita `auto` toma o min-content do campo de telefone (396 px) em vez de `minmax(0, 1fr)`. Arquivos: `features/identity/components/Redator/RedatorIdentityFields.tsx` (linhas 28 e 38) e `Student/StudentIdentifyFields.tsx:27`; nenhum dos dois foi tocado pela lane. Cliente em `edit` e os três `view` não transbordam. O brief da Task 9 manda reabrir a Task 3 nesse caso.
 - **B (CORRIGIDO). Picker de redator a 390: botão "Designar" espremido.** O `<div>` da identidade não tem `min-w-0` e o botão não tem `shrink-0`; o botão encolhe a 66 a 99 px com conteúdo de 92 a 108 px (rótulo cortado, ver `picker-redator-*-390.png`). `RedatorPickerBody.tsx` não foi tocado pela lane.
 - **C (CORRIGIDO). Erro velho vaza para a confirmação do inelegível.** Depois de um "designar" que falhou (422 simulado), abrir "Designar de todos modos" para outro redator mostra o erro antigo dentro da nova confirmação (`confirm-designar-no-idoneo-light-*.png`). O `designateError` não é limpo ao escolher outro redator.
-- **D. Rótulo longo no primário do `xs`.** "Designar de todos modos" não cabe ao lado de Cancelar na largura `xs` e o rodapé quebra em duas linhas a 1440 (`confirm-designar-no-idoneo-light-1440.png`).
+- **D (CORRIGIDO na onda final). Rótulo longo no primário do `xs`.** "Designar de todos modos" não cabe ao lado de Cancelar na largura `xs` e o rodapé quebra em duas linhas a 1440 (`confirm-designar-no-idoneo-light-1440.png`). Ver "Onda final" abaixo.
 - **E. Cabeçalho do `CrudDialog` e do wizard.** A primeira `FormSection` do corpo fica a ~8 px do cabeçalho navy no redator em `view`/`edit` (os outros corpos têm ~24 px); "Paso N de 2" encosta no ícone de maximizar no wizard a 1440. Observação visual, sem medida.
 - **F. Ramo carregando/erro/bloqueado do Reemitir** usa o título "Reemitir certificado" (ação com formulário) e só a confirmação usa "¿Reemitir el certificado?"; coerente com §6.6, registrado porque o título muda dentro do mesmo diálogo.
 
@@ -59,7 +59,7 @@ critério do ícone, que é o que a spec mede.
 
 ## Capturas
 
-27 estados (96 a 112 PNG no disco): `redator-view`, `redator-edit`, `matricular-sm`,
+27 estados, 104 PNG no disco (25 estados × 4 + 2 × 2): `redator-view`, `redator-edit`, `matricular-sm`,
 `resultado-academico-sm`, `import-paso1-subir`, `import-paso2-triaje`, `import-paso3-resultado`,
 `picker-redator`, `picker-redator-designando-busy`, `quote-wizard-paso1`, `quote-wizard-paso2`,
 `confirm-aprobar-cotizacion` (confirm), `confirm-archivar-presupuesto` (warning), `confirm-eliminar-cotizacion`
@@ -119,3 +119,29 @@ Medido de novo no navegador, a 390, nos dois temas (`.p-dialog-content`: `scroll
 - Guardas: `src/shared/lib/dialogFormGrids.test.ts` (contrato da classe `grid-cols-1` nos cinco fontes),
   `RedatorDesignation.pickerLayout.test.tsx` (picker: `min-w-0`, `shrink-0`, e o erro que não vaza), ajuste em
   `useRedatorPicker.test.tsx`. O jsdom não mede layout, então a prova de largura é a medida acima.
+
+## Onda final (achados I3 e I4 da revisão da branch)
+
+**I4, rodapé do `xs` a 1440 (medido no navegador, es-CL/pt-BR/en).** Para cada primário de `ConfirmDialog` (todos são
+`xs`, 448 px) troquei, no DOM do diálogo real aberto, o rótulo do Cancelar e do primário pelos de cada idioma e li a
+altura do rodapé e quantas linhas de botões havia (`getBoundingClientRect().top` distintos). Foram 14 pares por idioma
+(eliminar, quitar documento, quitar firma, confirmar emissão, revocar, descargar, confirmar conclusión, mover, quitar
+matrícula, designar inelegível, aprobar, rechazar, archivar, e o Descartar com "Seguir editando"/"Continuar
+editando"/"Keep editing").
+
+| Antes (HEAD `0ce616ab`) | Rodapé |
+|---|---|
+| es-CL "Designar de todos modos" | 125 px, 2 linhas (quebra) |
+| os outros 41 pares (3 idiomas), incluindo es-CL "Sí, mover y continuar", pt-BR "Sim, mover e continuar", pt-BR "Designar mesmo assim", en "Yes, move and continue" | 71 px, 1 linha |
+
+Só um rótulo quebrava. Mudado: es-CL `operation.redator.confirmIneligibleAction` "Designar de todos modos" para "Designar
+igualmente" (mesmo sentido, 71 px, 1 linha; testados também "Designar igual" e "Sí, designar", ambos 1 linha).
+"Sí, mover y continuar" coube e ficou. pt-BR e en não mudaram. Depois: 42 de 42 pares em 71 px, 1 linha. O corpo do
+diálogo ainda pergunta "¿Designar de todos modos?" (texto de corpo, não do botão; não foi tocado).
+
+Recaptura: `confirm-designar-no-idoneo-{light,dark}-{1440,390}.png` com o diálogo real (Pedro Soto, turma 4): rodapé de 71 px,
+uma linha, botões "Cancelar" e "Designar igualmente", nos dois temas; `scrollWidth 390 = innerWidth 390` a 390.
+
+**I3, títulos de confirmação.** Quatro títulos que eram imperativo viraram pergunta nos três idiomas e entraram em
+`locales.titles.test.ts` (`common.deleteFileTitle`, `operation.documents.removeTitle`,
+`certificateSettings.removeTitle`, `certificate.batchConfirmTitle`). Recenseamento do resto no `final-fix-report.md`.

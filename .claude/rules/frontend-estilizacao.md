@@ -86,9 +86,12 @@ Mecanismo: `size` sem default no tipo (`AppDialog.test.tsx` fixa teto e maximiza
   (Voltar). `hint` é texto curto à esquerda de tudo (contagem do `ImportDialog`).
 - **`busy` é a única forma de "carregando".** Requisição em voo desliga X e Esc, apaga saída e
   `extra` e põe o primário em `loading`. Todo diálogo com mutação passa `busy`; primário com
-  `loading` próprio, sem `busy`, não existe.
-- Mecanismos: `footer` fora de `AppDialogProps` (rodapé à mão não compila, `pnpm build` reprova; o
-  `@ts-expect-error` de `AppDialog.test.tsx` trava a volta do campo); `AppDialog.test.tsx` (rodapé
+  `loading` próprio, sem `busy`, não existe. Única exceção: `primary.loading` define só o spinner
+  (o primário continua apagado em `busy`); o `CrudDialog` o usa para travar a saída durante o
+  upload de foto (`closeBlocked`) sem girar o Guardar.
+- Mecanismos: `footer` e `content` (o modo headless do Prime, que descarta o rodapé) fora de
+  `AppDialogProps` (rodapé à mão não compila, `pnpm build` reprova; os `@ts-expect-error` de
+  `AppDialog.test.tsx` travam a volta dos campos); `AppDialog.test.tsx` (rodapé
   sempre presente, saída `secondary` com o default de rótulo, ordem, ícone no primário, `busy`
   travando X, Esc, saída e primário); `DIALOG_FRAME_PATTERN` em `frontend/eslint.config.js`:
   importar `AppDialog/DialogFrame` fora de `shared/ui/AppDialog/` reprova, em todos os blocos de
@@ -106,8 +109,9 @@ Mecanismo: `size` sem default no tipo (`AppDialog.test.tsx` fixa teto e maximiza
 | Seção dentro de diálogo | `FormSection` (`h3`), nunca cabeçalho à mão |
 
 `<p>` solto em `dangerText` ou em âmbar dentro de diálogo não existe: vira banner ou erro de campo.
-Mecanismo: `FormField.test.tsx` fixa a grafia dos dois banners; seção à mão é de revisão (o
-recenseamento do bloco 69 achou todas as seções de diálogo já em `FormSection`).
+Mecanismo: `FormField.test.tsx` fixa a grafia dos dois banners; o banimento do `<p>` solto e a
+seção à mão são **de revisão**, sem catraca (o recenseamento do bloco 69 achou todas as seções de
+diálogo já em `FormSection`).
 
 **Gramática dos títulos.** Chaves idênticas nos três idiomas.
 
