@@ -1,8 +1,7 @@
 # Bloco 69: passada visual e contraste dos diálogos
 
-Task 9. Feita em navegador real (Chromium via playwright-cli) contra a stack da lane (Vite 5174, backend 8081),
-HEAD `b3636019`, idioma es-CL, tema claro e escuro, 1440×900 e 390×844. Nenhum código foi alterado: o que reprovou
-está registrado aqui, a correção é decisão do controlador. Capturas em `visual/<diálogo>-<tema>-<largura>.png`.
+Task 9. Rodada de correção (achados A, B, C) no fim deste arquivo. Feita em navegador real (Chromium via playwright-cli) contra a stack da lane (Vite 5174, backend 8081),
+HEAD `b3636019`, idioma es-CL, tema claro e escuro, 1440×900 e 390×844. Na primeira rodada nenhum código foi alterado e o que reprovou foi registrado; depois o controlador mandou corrigir A, B e C (seção "Correção" abaixo). Os PNG ficam só no disco (ignorados pelo git). Capturas em `visual/<diálogo>-<tema>-<largura>.png`.
 
 ## Veredito por item do critério de aceite (spec §7)
 
@@ -11,7 +10,7 @@ está registrado aqui, a correção é decisão do controlador. Capturas em `vis
 | 1 | `pnpm build`, `lint`, `test` verdes | PASS | build exit 0; lint exit 0; vitest 331 arquivos, 2879 testes, exit 0 (árvore limpa em `b3636019`) |
 | 2 | Nenhum diálogo com rodapé à mão, nenhum sem rodapé | PASS | único `footer=` em `src` é o `DialogFooter` dentro de `AppDialog.tsx`; `primereact/dialog` só em `shared/ui/AppDialog/*`; `DialogFrame` só em `shared/ui/AppDialog`; todos os ~26 estados fotografados têm rodapé navy com Cerrar/Cancelar |
 | 3 | Todo diálogo com mutação passa `busy` e a trava vale | PASS | recenseamento dos 28 consumidores fora de `shared/ui`: os que mutam têm `busy`/`pending`/`closeBlocked`; `MoveConfirmDialog` só avança de passo (a mutação é do `EnrollStudentForm`, que passa `busy`). No navegador (picker de redator, resposta atrasada 5 s): X ausente, Esc ignorado, saída `Cerrar` desabilitada, 7/7 botões de linha desabilitados; depois da resposta, Esc fecha |
-| 4 | Passada visual nos dois temas e duas larguras, capturas em `visual/` | PASS com achados | 96 PNG (ver lista e "pulados"); achados A–F abaixo |
+| 4 | Passada visual nos dois temas e duas larguras, capturas em `visual/` | PASS (A, B, C corrigidos; D, E, F menores adiados) | 96 PNG (ver lista e "pulados"); achados A–F abaixo |
 | 5 | Contraste medido e registrado | PASS | tabela abaixo |
 | 6 | Títulos de §6.6 nos três idiomas, chaves idênticas | PASS com 2 observações | 934 chaves em cada um dos três JSON, diferença simétrica vazia; `locales.titles.test.ts` verde; títulos vistos na tela: "Nueva cotización" (criar), "Cotización Scap 6 - R2" (editar), "Certificado LOT-2026-1000" (emissão, histórico e revogado), "¿Emitir el certificado?", "¿Revocar el certificado LOT-2026-1001?", "¿Reemitir el certificado?" (a tela do Reemitir bloqueado ainda diz "Reemitir certificado", ver F), "¿Designar instructor no idóneo?", "Designar instructor", "Agregar alumno", "Importar planilla", "Resultado académico". Observações: (a) `en` `operation.redator.designate` segue "Assign redator" (o botão que abre o picker, cujo título virou "Assign instructor"); (b) `certificate.batchConfirmTitle` é "Emitir en lote", não pergunta, embora o diálogo seja uma confirmação com seletor; a tabela de §6.6 não decide |
 | 7 | A rule descreve o rodapé com mecanismo; a linha do `text` saiu | PASS | `.claude/rules/frontend-estilizacao.md` tem a seção "Diálogo" (linhas ~58–90: contrato `actions`, "`footer` não existe", mecanismos); a linha "Secundária de diálogo é `text`" não existe mais (grep vazio) |
@@ -25,13 +24,13 @@ está registrado aqui, a correção é decisão do controlador. Capturas em `vis
 | 3 | "Reemitir certificado" cabe na coluna de ações do Histórico | PASS | a 1440 o botão (1346 a 1394) cabe na célula (1271 a 1415), sem estouro; a 390 a coluna vira menu "Más acciones" |
 | 4 | Picker de redator em espera sem spinner | PASS com ressalva | o estado é perceptível (todos os "Designar" esmaecem, X some, "Cerrar" apaga) mas não há spinner nem marca de qual linha foi escolhida |
 | 5 | `div aria-live` vazio do aviso de firma | CONFIRMADO, cosmético | com o aviso ausente, o `div` vazio (altura 0) cai num pai `space-y-4`/`mt-4` e soma 16 px: 40 px de folga sob o último campo, contra 24 px do padding. Vale para a emissão individual e em lote |
-| 6 | Redator em `edit` a 390: `scrollWidth === innerWidth` | PASS no documento, FAIL no corpo do diálogo | ver achado A |
+| 6 | Redator em `edit` a 390: `scrollWidth === innerWidth` | PASS (após a correção de A) | documento 390 = 390 e corpo do diálogo 371 = 371 (claro) / 369 = 369 (escuro); antes: corpo 420 > 371 |
 
-## Achados (nada foi corrigido)
+## Achados (A, B e C corrigidos na rodada seguinte; D, E e F seguem como menores adiados)
 
-- **A. Redator e aluno em `edit` a 390 transbordam dentro do diálogo** (reabre a UI-07 por outra causa que o cabeçalho). Documento: `scrollWidth 390 = innerWidth 390`. Corpo do diálogo (`.p-dialog-content`, `overflow-x: auto`): `scrollWidth 420 > clientWidth 369`, com campos de 396 px de largura (e-mail e telefone cortados na borda, ver `redator-edit-*-390.png`). Causa medida: `<div class="grid gap-4 sm:grid-cols-2">` sem coluna base; a coluna implícita `auto` toma o min-content do campo de telefone (396 px) em vez de `minmax(0, 1fr)`. Arquivos: `features/identity/components/Redator/RedatorIdentityFields.tsx` (linhas 28 e 38) e `Student/StudentIdentifyFields.tsx:27`; nenhum dos dois foi tocado pela lane. Cliente em `edit` e os três `view` não transbordam. O brief da Task 9 manda reabrir a Task 3 nesse caso.
-- **B. Picker de redator a 390: botão "Designar" espremido.** O `<div>` da identidade não tem `min-w-0` e o botão não tem `shrink-0`; o botão encolhe a 66 a 99 px com conteúdo de 92 a 108 px (rótulo cortado, ver `picker-redator-*-390.png`). `RedatorPickerBody.tsx` não foi tocado pela lane.
-- **C. Erro velho vaza para a confirmação do inelegível.** Depois de um "designar" que falhou (422 simulado), abrir "Designar de todos modos" para outro redator mostra o erro antigo dentro da nova confirmação (`confirm-designar-no-idoneo-light-*.png`). O `designateError` não é limpo ao escolher outro redator.
+- **A (CORRIGIDO). Redator e aluno em `edit` a 390 transbordam dentro do diálogo** (reabre a UI-07 por outra causa que o cabeçalho). Documento: `scrollWidth 390 = innerWidth 390`. Corpo do diálogo (`.p-dialog-content`, `overflow-x: auto`): `scrollWidth 420 > clientWidth 369`, com campos de 396 px de largura (e-mail e telefone cortados na borda, ver `redator-edit-*-390.png`). Causa medida: `<div class="grid gap-4 sm:grid-cols-2">` sem coluna base; a coluna implícita `auto` toma o min-content do campo de telefone (396 px) em vez de `minmax(0, 1fr)`. Arquivos: `features/identity/components/Redator/RedatorIdentityFields.tsx` (linhas 28 e 38) e `Student/StudentIdentifyFields.tsx:27`; nenhum dos dois foi tocado pela lane. Cliente em `edit` e os três `view` não transbordam. O brief da Task 9 manda reabrir a Task 3 nesse caso.
+- **B (CORRIGIDO). Picker de redator a 390: botão "Designar" espremido.** O `<div>` da identidade não tem `min-w-0` e o botão não tem `shrink-0`; o botão encolhe a 66 a 99 px com conteúdo de 92 a 108 px (rótulo cortado, ver `picker-redator-*-390.png`). `RedatorPickerBody.tsx` não foi tocado pela lane.
+- **C (CORRIGIDO). Erro velho vaza para a confirmação do inelegível.** Depois de um "designar" que falhou (422 simulado), abrir "Designar de todos modos" para outro redator mostra o erro antigo dentro da nova confirmação (`confirm-designar-no-idoneo-light-*.png`). O `designateError` não é limpo ao escolher outro redator.
 - **D. Rótulo longo no primário do `xs`.** "Designar de todos modos" não cabe ao lado de Cancelar na largura `xs` e o rodapé quebra em duas linhas a 1440 (`confirm-designar-no-idoneo-light-1440.png`).
 - **E. Cabeçalho do `CrudDialog` e do wizard.** A primeira `FormSection` do corpo fica a ~8 px do cabeçalho navy no redator em `view`/`edit` (os outros corpos têm ~24 px); "Paso N de 2" encosta no ícone de maximizar no wizard a 1440. Observação visual, sem medida.
 - **F. Ramo carregando/erro/bloqueado do Reemitir** usa o título "Reemitir certificado" (ação com formulário) e só a confirmação usa "¿Reemitir el certificado?"; coerente com §6.6, registrado porque o título muda dentro do mesmo diálogo.
@@ -60,7 +59,7 @@ critério do ícone, que é o que a spec mede.
 
 ## Capturas
 
-26 estados, nos dois temas e duas larguras (96 PNG, 8 MB): `redator-view`, `redator-edit`, `matricular-sm`,
+27 estados (96 a 112 PNG no disco): `redator-view`, `redator-edit`, `matricular-sm`,
 `resultado-academico-sm`, `import-paso1-subir`, `import-paso2-triaje`, `import-paso3-resultado`,
 `picker-redator`, `picker-redator-designando-busy`, `quote-wizard-paso1`, `quote-wizard-paso2`,
 `confirm-aprobar-cotizacion` (confirm), `confirm-archivar-presupuesto` (warning), `confirm-eliminar-cotizacion`
@@ -68,8 +67,9 @@ critério do ícone, que é o que a spec mede.
 `certificado-visualizador-historial`, `certificado-visualizador-revogado`, `preview-archivo-pdf`,
 `preview-archivo-sin-preview`, `reemitir-bloqueado`.
 
-Só tema claro (evidência de achado, não item de §7.4): `confirm-designar-no-idoneo` (C, D),
-`picker-redator-erro-dentro`, `confirm-emitir-certificado-sin-aviso` (item 5), `historial-tabla-acciones` (item 3).
+Só tema claro (evidência de achado, não item de §7.4): `confirm-emitir-certificado-sin-aviso` (item 5),
+`historial-tabla-acciones` (item 3). `confirm-designar-no-idoneo` e `picker-redator-erro-dentro` passaram a ter os dois
+temas na rodada de correção; `aluno-edit` é novo. Os PNG não vão para o git (só ficam no disco).
 
 Pulados por duplicata: confirmação de rechazar cotização e de quitar matrícula (mesma severidade e moldura de
 eliminar/danger), confirmação do lote (mesma moldura da individual, só medida), ramos carregando e erro do Reemitir
@@ -88,3 +88,34 @@ eliminar/danger), confirmação do lote (mesma moldura da individual, só medida
 - Pré-visualização sem preview: a resposta da ficha do redator foi reescrita (`.pdf` para `.docx`, mime do Word)
   por `page.route`; nenhum arquivo foi enviado. A pré-visualização de PDF é o REUF real do seed.
 - "Aviso de firma ausente" sem aviso (item 5): `has_firma = true` forçado na resposta do painel de emissão.
+
+## Correção de A, B e C (mesma passada, rodada seguinte)
+
+Medido de novo no navegador, a 390, nos dois temas (`.p-dialog-content`: `scrollWidth` contra `clientWidth`; documento
+`scrollWidth` contra `innerWidth` = 390 em todos):
+
+| Diálogo em `edit` a 390 | Antes | Depois (claro / escuro) |
+|---|---|---|
+| Redator | 420 > 371 | 371 = 371 / 369 = 369 |
+| Aluno | 420 > 371 | 371 = 371 / 369 = 369 |
+| Usuário da equipe (Administración) | 420 > 371 | 371 = 371 / 369 = 369 |
+| Matricular, passo dos dados (turma) | 420 > 371 | 371 = 371 |
+| Cliente em `edit` | 369 = 369 | (não mexido) |
+
+- **A.** Causa confirmada e corrigida: `grid ... sm:grid-cols-N` sem coluna base. Ganhou `grid-cols-1` em
+  `RedatorIdentityFields` (2 grids), `StudentIdentifyFields`, `StaffIdentifyFields` (2 grids; o primeiro era
+  `sm:grid-cols-1`, igualmente sem base), `EnrollStudentForm` e `RedatorCourseSelector` (3 grids de cartões de curso,
+  que ainda empurravam 12 px no redator depois do primeiro ajuste). O telefone deixou de forçar min-content com a coluna
+  `minmax(0, 1fr)`; nenhum `min-w-0` extra no item foi preciso. Procurados os irmãos: `ClientGeneralFields` e
+  `ContactCard` (cliente em `edit`) já passavam e ficaram como estavam; `StaffUserDialog` (`sm:grid-cols-3`), `DataStep`,
+  `CourseDialog`, `RegisterResultDialog` e `ImportRowEditor` não transbordaram nas capturas e não foram tocados.
+- **B.** Picker a 390: identidade em `min-w-0` com invólucro `min-w-0 max-w-full` (o nome e o e-mail truncam com
+  reticências) e botão com `shrink-0`. Botão "Designar": 139 px nas 7 linhas, `scrollWidth 137 = clientWidth 137`
+  (antes 66 a 99 px com conteúdo de 92 a 108), borda direita 343 dentro da linha (356).
+- **C.** `useRedatorPicker.pick` zera o erro da designação ao abrir a confirmação de outro redator. Na captura
+  `confirm-designar-no-idoneo-*`, depois de uma falha simulada, a confirmação abre sem o alerta antigo.
+- Recapturados (claro e escuro, 1440 e 390): `redator-edit`, `picker-redator`, `picker-redator-designando-busy`,
+  `picker-redator-erro-dentro`, `confirm-designar-no-idoneo`; novo `aluno-edit`.
+- Guardas: `src/shared/lib/dialogFormGrids.test.ts` (contrato da classe `grid-cols-1` nos cinco fontes),
+  `RedatorDesignation.pickerLayout.test.tsx` (picker: `min-w-0`, `shrink-0`, e o erro que não vaza), ajuste em
+  `useRedatorPicker.test.tsx`. O jsdom não mede layout, então a prova de largura é a medida acima.
