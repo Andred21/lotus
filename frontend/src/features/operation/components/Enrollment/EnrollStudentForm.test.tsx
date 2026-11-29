@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { screen, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import { renderWithProviders } from '@shared/testing/providers'
 import { EnrollStudentForm } from './EnrollStudentForm'
 import { useEnrollStudentFlow } from '../../hooks/useEnrollStudentFlow'
@@ -67,3 +67,57 @@ describe('EnrollStudentForm — botões no footer', () => {
     expect((screen.getByDisplayValue('11.111.111-1') as HTMLInputElement).disabled).toBe(true)
   })
 })
+
+/** Bloco 69: o rodapé vem por props — primário com ícone, busy na mutação, erro no banner. */
+describe('EnrollStudentForm — rodapé padrão', () => {
+  const primario = (nome: string) => within(rodape()).getByRole('button', { name: nome }) as HTMLButtonElement
+
+  it('Verificar leva ícone e fica em busy durante o preview: loading, saída travada, Esc ignorado', () => {
+    vi.mocked(useEnrollStudentFlow).mockReturnValue(fluxo({ step: 'rut', previewing: true }))
+    const onHide = vi.fn()
+    renderWithProviders(<EnrollStudentForm turmaId={1} turmaClientName="Cliente" visible onHide={onHide} />)
+
+    expect(primario('operation.enrollment.form.verify').classList.contains('p-button-loading')).toBe(true)
+    expect(primario('operation.enrollment.form.cancel').disabled).toBe(true)
+    fireEvent.keyDown(document.querySelector('.p-dialog')!, { key: 'Escape' })
+    expect(onHide).not.toHaveBeenCalled()
+  })
+
+  it('Verificar sem busy tem ícone e dispara o preview', () => {
+    const runPreview = vi.fn()
+    vi.mocked(useEnrollStudentFlow).mockReturnValue(fluxo({ step: 'rut', runPreview }))
+    montar()
+
+    const verificar = primario('operation.enrollment.form.verify')
+    expect(verificar.querySelector('svg')).not.toBeNull()
+    expect(verificar.classList.contains('p-button-loading')).toBe(false)
+    fireEvent.click(verificar)
+    expect(runPreview).toHaveBeenCalled()
+  })
+
+  it('Matricular leva ícone, fica em busy durante a matrícula e segue desabilitado sem nome', () => {
+    vi.mocked(useEnrollStudentFlow).mockReturnValue(
+      fluxo({ step: 'details', details: { name: 'Ana', email: '', phone: '' }, submitting: true }),
+    )
+    montar()
+    const matricular = primario('operation.enrollment.form.submit')
+    expect(matricular.querySelector('svg')).not.toBeNull()
+    expect(matricular.classList.contains('p-button-loading')).toBe(true)
+  })
+
+  it('Matricular sem nome fica desabilitado', () => {
+    vi.mocked(useEnrollStudentFlow).mockReturnValue(fluxo({ step: 'details' }))
+    montar()
+    expect(primario('operation.enrollment.form.submit').disabled).toBe(true)
+  })
+
+  it('o erro geral sai no FormErrorBanner (role alert), não num <p> solto', () => {
+    vi.mocked(useEnrollStudentFlow).mockReturnValue(fluxo({ step: 'rut', message: 'Turma concluída' }))
+    montar()
+
+    const alerta = within(corpo()).getByRole('alert')
+    expect(alerta.textContent).toBe('Turma concluída')
+    expect(alerta.className).toContain('rounded-control')
+  })
+})
+

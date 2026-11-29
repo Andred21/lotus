@@ -121,6 +121,8 @@ describe('ImportDialog', () => {
     expect(screen.getByText('operation.enrollment.import.empty')).toBeTruthy()
     expect(screen.queryByText('operation.enrollment.import.footerHint')).toBeNull()
     expect(screen.queryByText(/operation\.enrollment\.import\.confirm/)).toBeNull()
-    expect(screen.getByText('common.cancel')).toBeTruthy()
+    // Sem primário não há o que cancelar: a saída é o Cerrar (regra do DialogFooter).
+    expect(screen.queryByText('common.cancel')).toBeNull()
+    expect(document.querySelector('.p-dialog-footer')?.textContent).toBe('common.close')
   })
 })

@@ -48,7 +48,7 @@ const SIGNIFICADO: Record<string, string[]> = {
   calendar: ['AgendaPanel.tsx', 'Timestamp.tsx'],
   people: ['navigation.ts'],
   // criar PESSOA (redator, aluno, usuário, contato, matrícula); tirar pessoa da turma
-  userAdd: ['AdministracionPage.tsx', 'ContactFields.tsx', 'EnrollmentSection.tsx', 'RedatoresTab.tsx', 'StudentsTab.tsx'],
+  userAdd: ['AdministracionPage.tsx', 'ContactFields.tsx', 'EnrollStudentForm.tsx', 'EnrollmentSection.tsx', 'RedatoresTab.tsx', 'StudentsTab.tsx'],
   userRemove: ['EnrollmentRowActions.tsx', 'RedatorDesignation.tsx'],
   // registrar resultado de prova
   exam: ['EnrollmentRowActions.tsx'],

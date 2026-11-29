@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { AppDialog, AppButton, AppFileUpload } from '@shared/ui'
-import { dangerText } from '@shared/styles/tokens'
+import { AppDialog, AppButton, AppFileUpload, FormErrorBanner, type AppDialogActions } from '@shared/ui'
 import { useImportStudentsFlow } from '../../hooks/useImportStudentsFlow'
 import { ImportCounts } from './ImportCounts'
 import { ImportResultSummary } from './ImportResultSummary'
@@ -32,31 +31,33 @@ export function ImportDialog({ turmaId, visible, onHide, turmaLabel, clientName 
 
   const header = turmaLabel ? `${k('title')} · ${turmaLabel}` : k('title')
 
-  // Antes da triagem a saída é o X; o Cerrar só existe depois do resultado.
-  const footer =
-    f.step === 'triage' ? (
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        {/* Planilha só com cabeçalho: não há o que confirmar nem o que explicar. */}
-        {hasRows && <span className="mr-auto text-sm" style={secondary}>{k('footerHint')}</span>}
-        <AppButton label={t('common.cancel')} text disabled={f.pending} onClick={close} />
-        {hasRows && (
-          <AppButton
-            label={k('confirm', { count: f.sendableCount })}
-            variant="primary"
-            loading={f.pending}
-            disabled={f.sendableCount === 0}
-            onClick={f.confirm}
-          />
-        )}
-      </div>
-    ) : f.step === 'result' ? (
-      <div className="flex justify-end gap-2">
-        {(f.result?.errors.length ?? 0) > 0 && (
-          <AppButton label={k('reviewRefused')} variant="secondary" onClick={f.reviewRefused} />
-        )}
-        <AppButton label={k('close')} text onClick={close} />
-      </div>
-    ) : undefined
+  // Três rodapés, um por passo. O envio e o resultado sem erros têm só a saída
+  // (Cerrar); a triagem confirma; o resultado com erros põe o Corregir à direita.
+  const refusedCount = f.result?.errors.length ?? 0
+  const actions: AppDialogActions =
+    f.step === 'triage'
+      ? {
+          // Planilha só com cabeçalho: não há o que confirmar nem o que explicar.
+          hint: hasRows ? k('footerHint') : undefined,
+          exit: { onClick: close },
+          primary: hasRows
+            ? {
+                label: k('confirm', { count: f.sendableCount }),
+                icon: 'check',
+                disabled: f.sendableCount === 0,
+                onClick: f.confirm,
+              }
+            : undefined,
+        }
+      : f.step === 'result'
+        ? {
+            exit: { label: k('close'), onClick: close },
+            primary:
+              refusedCount > 0
+                ? { label: k('reviewRefused'), icon: 'edit', onClick: f.reviewRefused }
+                : undefined,
+          }
+        : { exit: { onClick: close } }
 
   return (
     <AppDialog
@@ -64,10 +65,9 @@ export function ImportDialog({ turmaId, visible, onHide, turmaLabel, clientName 
       visible={visible}
       header={header}
       onHide={close}
-      closable={!f.pending}
-      closeOnEscape={!f.pending}
+      busy={f.pending}
       dismissableMask={false}
-      footer={footer}
+      actions={actions}
     >
       <div className="space-y-4">
         {f.step === 'upload' && (
@@ -111,11 +111,7 @@ export function ImportDialog({ turmaId, visible, onHide, turmaLabel, clientName 
 
         {f.step === 'result' && f.result && <ImportResultSummary result={f.result} />}
 
-        {(f.sizeError || f.message || f.nothingImported) && (
-          <p className="text-sm" style={{ color: dangerText }}>
-            {f.sizeError || f.message || k('nothingImported')}
-          </p>
-        )}
+        <FormErrorBanner message={f.sizeError || f.message || (f.nothingImported ? k('nothingImported') : null)} />
       </div>
     </AppDialog>
   )
