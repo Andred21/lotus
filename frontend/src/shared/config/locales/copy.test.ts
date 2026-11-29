@@ -61,6 +61,11 @@ const EXCECOES_SINONIMO_REDATOR_EN = new Set([
   'operation.documents.type.EVALUACION_REDATOR',
   // Mesmo documento, na tag curta do cartão de evaluaciones ("Instructor" ao lado de "Alumnos").
   'operation.documents.evaluaciones.tag.EVALUACION_REDATOR',
+  // Bloco 69 (spec §6.6, D5, decisão do João): nos títulos de diálogo o en designa "instructor",
+  // o mesmo que es-CL ("Designar instructor"). Só estes dois títulos; o corpo e o resto do
+  // módulo seguem vigiados.
+  'operation.redator.pickerTitle',
+  'operation.redator.confirmIneligibleTitle',
 ])
 
 /** Varredura restrita à sub-árvore `operation.*` do locale `en` — é o módulo que a run 2

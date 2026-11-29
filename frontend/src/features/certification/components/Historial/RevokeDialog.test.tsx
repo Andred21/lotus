@@ -8,7 +8,9 @@ vi.mock('react-i18next', async (importOriginal) => {
   const { mockUseTranslation } = await import('@shared/testing/i18n')
   return {
     ...(await importOriginal<typeof import('react-i18next')>()),
-    useTranslation: mockUseTranslation(),
+    useTranslation: mockUseTranslation({
+      t: (key, opts) => (opts ? `${key}|${JSON.stringify(opts)}` : key),
+    }),
   }
 })
 
@@ -28,6 +30,16 @@ const montar = () =>
 /** Texto dos elementos que o `aria-describedby` do nó aponta. */
 const descricao = (el: Element) =>
   (el.getAttribute('aria-describedby') ?? '').split(' ').map((id) => document.getElementById(id)?.textContent ?? '').join(' ').trim()
+
+describe('RevokeDialog — título', () => {
+  it('é a pergunta que nomeia o certificado pelo código', () => {
+    montar()
+
+    expect(document.querySelector('.p-dialog-title')?.textContent).toBe(
+      'certificate.revokeTitle|{"code":"LOT-2026-1001"}',
+    )
+  })
+})
 
 describe('RevokeDialog — motivo do botão desabilitado', () => {
   it('Revocar desabilitado mostra o motivo visível', () => {

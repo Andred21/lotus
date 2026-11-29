@@ -32,7 +32,7 @@ export function RevokeDialog({ certificate, onHide, onRevoked }: Props) {
     <ConfirmDialog
       visible
       severity="danger"
-      title={t('certificate.revokeTitle')}
+      title={t('certificate.revokeTitle', { code: certificate.codigo })}
       message={t('certificate.revokeBody')}
       confirmLabel={t('certificate.revokeConfirm')}
       confirmIcon='block'

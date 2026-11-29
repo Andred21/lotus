@@ -646,7 +646,7 @@
       "concluida": "Turma: Concluida"
     },
     "new": "Nueva cotización",
-    "edit": "Editar cotización",
+    "titleWithCode": "Cotización {{code}}",
     "create": "Crear cotización",
     "step": "Paso {{current}} de {{total}}",
     "stepCourse": "Curso",
@@ -840,7 +840,7 @@
         "not_qualified": "No habilitado para el curso",
         "reuf_invalid": "Sin REUF vigente"
       },
-      "confirmIneligibleTitle": "Designar con aviso de idoneidad",
+      "confirmIneligibleTitle": "¿Designar instructor no idóneo?",
       "confirmIneligibleMessage": "No cumple la idoneidad: {{motivos}}. ¿Designar de todos modos?",
       "confirmIneligibleAction": "Designar de todos modos",
       "pick": "Designar"
@@ -881,8 +881,8 @@
         "back": "Volver"
       },
       "move": {
-        "title": "El alumno pertenece a otro cliente",
-        "body": "{{name}} está vinculado a {{previous}}. Al matricularlo aquí pasará a {{current}}.",
+        "title": "¿Mover al alumno de cliente?",
+        "body": "{{name}} pertenece a otro cliente: está vinculado a {{previous}}. Al matricularlo aquí pasará a {{current}}.",
         "confirm": "Sí, mover y continuar"
       },
       "import": {
@@ -996,7 +996,7 @@
       "ready": "La turma está lista para concluir.",
       "warning": "Al confirmar, los certificados de los alumnos aprobados pasan a estar disponibles para emisión. Después, solo el administrador corrige nota, asistencia y estado, y solo de alumnos aún sin certificado. La acción no se puede deshacer.",
       "confirm": "Confirmar conclusión",
-      "confirmTitle": "Confirmar conclusión de la turma {{name}}",
+      "confirmTitle": "¿Concluir la turma {{name}}?",
       "confirmBody": "Concluir la turma es definitivo: no podrá reabrirse, y los alumnos, el instructor, las fechas y el lugar quedan fijos. Después solo se podrán corregir la nota, la asistencia y el estado de los alumnos aún sin certificado vigente, y adjuntar las evaluaciones de Alumnos y de Cliente. ¿Confirmas la conclusión de la turma {{name}}?",
       "success": "Conclusión confirmada. Certificados disponibles para emisión.",
       "concludedAt": "Concluida el {{date}}",
@@ -1060,7 +1060,7 @@
       "managerSignatureMissing": "La firma de la gerente no está cargada. Los certificados saldrán con el espacio en blanco sobre la línea, para firmar a mano, hasta que el superadministrador la cargue en Administración › Configuración › Certificados.",
       "redatorWithoutFirma": "{{name}} no tiene firma cargada. El certificado saldrá con el espacio en blanco sobre la línea y el nombre debajo, para firmar a mano."
     },
-    "confirmTitle": "Confirmar emisión",
+    "confirmTitle": "¿Emitir el certificado?",
     "confirmBody": "Se generará y registrará el certificado para este alumno.",
     "fieldAlumno": "Alumno",
     "fieldRut": "RUT",
@@ -1096,8 +1096,8 @@
     "quoteOptionsLoadError": "No se pudieron cargar las cotizaciones del filtro.",
     "exportPlanilla": "Planilla",
     "exportZip": "ZIP",
-    "exportPlanillaTitle": "Exportar planilla",
-    "exportZipTitle": "Descargar ZIP de PDF",
+    "exportPlanillaTitle": "¿Exportar planilla?",
+    "exportZipTitle": "¿Descargar ZIP de PDF?",
     "exportScopeFiltered_one": "Se exportará {{count}} certificado según los filtros aplicados",
     "exportScopeFiltered_other": "Se exportarán {{count}} certificados según los filtros aplicados",
     "exportScopeAll_one": "Se exportará {{count}} certificado: todos los certificados",
@@ -1120,10 +1120,10 @@
     "fieldEstado": "Estado",
     "fieldRevokedAt": "Revocado el",
     "revoke": "Revocar",
-    "reissue": "Reemitir",
+    "reissue": "Reemitir certificado",
     "reissueConfirmTitle": "¿Reemitir el certificado?",
     "reissueUnavailable": "La turma ya no está disponible para reemitir este certificado.",
-    "revokeTitle": "Revocar certificado",
+    "revokeTitle": "¿Revocar el certificado {{code}}?",
     "revokeBody": "Esta acción es irreversible: el certificado dejará de ser válido.",
     "revokeReason": "Motivo de la revocación",
     "revokeNeedsReason": "Escribe el motivo de la revocación para continuar",
