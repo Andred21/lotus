@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { useState } from 'react'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import i18n from '@shared/config/i18n'
 import { useCrudForm, type MutableResource } from '@shared/hooks/useCrudForm'
@@ -481,5 +481,88 @@ describe('CrudDialog — foco no erro após envio reprovado', () => {
     rerender(arvore(false))
 
     expect(document.activeElement).toBe(screen.getByRole('alert'))
+  })
+})
+
+/**
+ * Rodapé padrão e cabeçalho (bloco 69, Task 3): os botões saem do `DialogFooter`
+ * do `AppDialog`, por `actions`; o cabeçalho quebra a 390px (UI-07).
+ */
+const noRodape = () => within(document.querySelector<HTMLElement>('.p-dialog-footer')!)
+
+describe('CrudDialog — rodapé padrão', () => {
+  it('view: Cerrar secondary + Editar primary; edit: Cancelar secondary + Guardar primary submit', () => {
+    function LeituraEditavel() {
+      const [mode, setMode] = useState<DialogMode>('view')
+      return (
+        <CrudDialog size="md" visible mode={mode} title="Curso" onHide={() => {}} onEdit={() => setMode('edit')} onSubmit={() => {}}>
+          <input aria-label="Nombre" />
+        </CrudDialog>
+      )
+    }
+    render(<LeituraEditavel />)
+
+    expect(noRodape().getByRole('button', { name: 'Cerrar' }).className).toContain('lotus-btn-secondary')
+    const editar = noRodape().getByRole('button', { name: 'Editar' })
+    expect(editar.className).toContain('lotus-btn-primary')
+    expect(editar.getAttribute('type')).toBe('button')
+
+    fireEvent.click(editar)
+
+    expect(noRodape().getByRole('button', { name: 'Cancelar' }).className).toContain('lotus-btn-secondary')
+    const guardar = noRodape().getByRole('button', { name: /Guardar/ })
+    expect(guardar.className).toContain('lotus-btn-primary')
+    expect(guardar.getAttribute('type')).toBe('submit')
+    expect(guardar.getAttribute('form')).toBe(document.querySelector('form')!.id)
+  })
+
+  it('pending trava X, Esc e Cancelar e não abre o descarte, mesmo com rascunho sujo', async () => {
+    const onHide = vi.fn()
+    const confirmDiscard = vi.fn()
+    // Guarda suja: `confirmDiscard` é o que abriria a pergunta de descarte.
+    const guard = { confirmDiscard, dialogProps: { visible: false, onConfirm: () => {}, onCancel: () => {}, blocker: null } } as never
+    render(
+      <CrudDialog size="md" visible mode="edit" title="Curso" onHide={onHide} onSubmit={() => {}} pending guard={guard}>
+        <input aria-label="Nombre" />
+      </CrudDialog>,
+    )
+
+    expect(document.querySelector('.p-dialog-header-close')).toBeNull()
+    esc()
+    expect((noRodape().getByRole('button', { name: 'Cancelar' }) as HTMLButtonElement).disabled).toBe(true)
+    fireEvent.click(noRodape().getByRole('button', { name: 'Cancelar' }))
+
+    expect(confirmDiscard).not.toHaveBeenCalled()
+    expect(onHide).not.toHaveBeenCalled()
+  })
+
+  it('closeBlocked também é busy: X, Esc e Cancelar travados', () => {
+    const onHide = vi.fn()
+    render(
+      <CrudDialog size="md" visible mode="edit" title="Curso" onHide={onHide} onSubmit={() => {}} closeBlocked>
+        <input aria-label="Nombre" />
+      </CrudDialog>,
+    )
+
+    expect(document.querySelector('.p-dialog-header-close')).toBeNull()
+    esc()
+    expect((noRodape().getByRole('button', { name: 'Cancelar' }) as HTMLButtonElement).disabled).toBe(true)
+    expect(onHide).not.toHaveBeenCalled()
+  })
+
+  it('cabeçalho: título com truncate e min-w-0, headerExtra shrink-0, container flex-wrap', () => {
+    render(
+      <CrudDialog size="md" visible mode="view" title="Un título muy largo" onHide={() => {}} headerExtra={<span>extra</span>}>
+        <p>corpo</p>
+      </CrudDialog>,
+    )
+
+    const titulo = screen.getByText('Un título muy largo')
+    expect(titulo.className).toContain('truncate')
+    expect(titulo.className).toContain('min-w-0')
+    expect(titulo.getAttribute('title')).toBe('Un título muy largo')
+    expect(screen.getByText('extra').parentElement!.className).toContain('shrink-0')
+    expect(titulo.parentElement!.className).toContain('flex-wrap')
+    expect(titulo.parentElement!.className).toContain('min-w-0')
   })
 })

@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, type FormEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AppDialog, type AppDialogSize } from '../AppDialog'
-import { AppButton } from '../AppButton'
+import { AppDialog, type AppDialogActions, type AppDialogSize } from '../AppDialog'
 import { DiscardChangesDialog } from '../DiscardChangesDialog'
 import type { UnsavedChangesGuard } from '@shared/hooks/useUnsavedChangesGuard'
 import type { DialogMode } from '@shared/lib'
@@ -98,7 +97,6 @@ export function CrudDialog({
 }) {
   const { t } = useTranslation()
   const corpo = useRef<HTMLDivElement>(null)
-  const rodape = useRef<HTMLDivElement>(null)
   const estavaPendente = useRef(false)
   const formId = useId()
 
@@ -118,9 +116,10 @@ export function CrudDialog({
       return
     }
     if (document.activeElement === document.body) {
-      rodape.current?.querySelector<HTMLElement>('button:last-of-type')?.focus()
+      // O salvar é o único controle do rodapé ligado ao form (`form={formId}`).
+      document.querySelector<HTMLElement>(`button[form="${formId}"]`)?.focus()
     }
-  }, [pending, visible])
+  }, [pending, visible, formId])
 
   const focarCorpo = () => {
     const primeiro = corpo.current?.querySelector<HTMLElement>(
@@ -148,36 +147,35 @@ export function CrudDialog({
     onSubmit?.()
   }
 
+  // Cancelar/Fechar, X e Esc travam juntos com `pending` ou `closeBlocked`: é o
+  // `busy` do `AppDialog`, que tira o X, desliga o Esc e apaga a saída. Esc e X
+  // nem chegam ao `sair`, então a guarda de rascunho não pergunta numa janela
+  // em que fechar não é opção.
+  const busy = Boolean(pending || closeBlocked)
+
   const header = (
-    <div className="flex items-center gap-4 pr-6">
-      <span>{title}</span>
-      {headerExtra}
+    <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 pr-6">
+      <span className="min-w-0 truncate" title={title}>{title}</span>
+      <div className="shrink-0">{headerExtra}</div>
     </div>
   )
 
-  // `key` por modo: sem ela o React reaproveita o `<button>` do Editar como o
-  // Salvar (mesma posição), ele vira `type="submit"` dentro do próprio clique e
-  // o navegador envia o form. Clicar em Editar salvava e voltava à leitura.
-  const footer =
-    mode === 'view' ? (
-      <div key="view" ref={rodape} className="flex justify-end gap-2">
-        <AppButton label={t('common.close')} text disabled={closeBlocked} onClick={sair} />
-        {onEdit && <AppButton variant="primary" label={t('common.edit')} icon="edit" onClick={onEdit} />}
-      </div>
-    ) : (
-      <div key="edit" ref={rodape} className="flex justify-end gap-2">
-        <AppButton label={t('common.cancel')} text disabled={closeBlocked} onClick={sair} />
-        <AppButton
-          variant="primary"
-          label={submitLabel ?? t('common.save')}
-          icon="check"
-          type="submit"
-          form={formId}
-          loading={pending}
-          disabled={disabled}
-        />
-      </div>
-    )
+  const actions: AppDialogActions =
+    mode === 'view'
+      ? {
+          exit: { label: t('common.close'), onClick: sair },
+          primary: onEdit ? { label: t('common.edit'), icon: 'edit', onClick: onEdit } : undefined,
+        }
+      : {
+          exit: { onClick: sair },
+          primary: {
+            label: submitLabel ?? t('common.save'),
+            icon: 'check',
+            type: 'submit',
+            form: formId,
+            disabled,
+          },
+        }
 
   return (
     <>
@@ -186,11 +184,10 @@ export function CrudDialog({
         header={header}
         visible={visible}
         onHide={sair}
-        closable={!closeBlocked}
-        closeOnEscape={!closeBlocked}
+        busy={busy}
         focusOnShow={false}
         onShow={focarCorpo}
-        footer={footer}
+        actions={actions}
       >
         <div ref={corpo} tabIndex={-1} className="outline-none">
           <form id={formId} onSubmit={enviar}>{children}</form>

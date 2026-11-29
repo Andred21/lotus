@@ -120,6 +120,11 @@ export function DialogFooter({
           <ActionLink action={primary} busy={busy} spinner={busy} className="lotus-btn-primary" />
         ) : (
           <AppButton
+            // `key` pelo tipo: o Editar (`button`) e o Salvar (`submit`) do
+            // `CrudDialog` ocupam este mesmo lugar; sem ela o React reaproveita
+            // o nó, ele vira `submit` dentro do próprio clique e o navegador
+            // envia o form (clicar em Editar salvava).
+            key={primary.type ?? 'button'}
             variant={primary.severity ? undefined : 'primary'}
             severity={primary.severity}
             label={primary.label}

@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { act, render } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import i18n from '@shared/config/i18n'
 import { AppFilePreviewDialog } from './AppFilePreviewDialog'
 
@@ -68,5 +68,37 @@ describe('AppFilePreviewDialog', () => {
     iframe.focus()
     await proximoTick()
     expect(document.activeElement).toBe(iframe)
+  })
+})
+
+describe('AppFilePreviewDialog — rodapé', () => {
+  const imagem = { ...pdf, original_name: 'foto.png', mime: 'image/png', download_url: 'http://localhost:9000/lotus/foto.png?a=1' }
+  const planilha = {
+    original_name: 'datos.xlsx',
+    mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    size: 10,
+    download_url: 'http://localhost:9000/lotus/datos.xlsx?a=1',
+  }
+  const noRodape = () => within(document.querySelector<HTMLElement>('.p-dialog-footer')!)
+
+  it.each([
+    ['imagem', imagem],
+    ['PDF', pdf],
+    ['formato sem preview', planilha],
+  ])('rodapé com Cerrar e Descargar primário como link com download, para %s', (_nome, file) => {
+    render(<AppFilePreviewDialog file={file} visible onHide={() => {}} />)
+
+    expect(noRodape().getByRole('button', { name: 'Cerrar' }).className).toContain('lotus-btn-secondary')
+    const link = noRodape().getByRole('link', { name: /Descargar/ })
+    expect(link.getAttribute('href')).toBe(file.download_url)
+    expect(link.getAttribute('download')).toBe(file.original_name)
+    expect(link.className).toContain('lotus-btn-primary')
+  })
+
+  it('formato sem preview: um único link de download na tela', () => {
+    render(<AppFilePreviewDialog file={planilha} visible onHide={() => {}} />)
+
+    expect(screen.getAllByRole('link', { name: /Descargar/ })).toHaveLength(1)
+    expect(document.querySelector('.p-dialog-content')!.querySelector('a')).toBeNull()
   })
 })

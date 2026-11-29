@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AppDialog } from '../AppDialog'
-import { AppDownloadButton } from '../AppDownloadButton'
 import { AppFileRow } from '../AppFileRow'
 import { isPreviewable } from '@shared/lib/upload'
 
@@ -20,7 +19,7 @@ export type AppFilePreviewDialogProps = {
 
 /** Pré-visualização de documento de `files`. Imagem e PDF renderizam inline
  * pela URL pré-assinada; formato sem preview mostra a linha do arquivo e o
- * botão de baixar (spec D9) — a ação NÃO some conforme o tipo, porque ação que
+ * o download vive no rodapé (spec D9) — a ação NÃO some conforme o tipo, porque ação que
  * desaparece é falha escondida.
  *
  * **O foco vai ao contêiner do diálogo na montagem, e há um limite que o
@@ -80,6 +79,13 @@ export function AppFilePreviewDialog({ file, visible, onHide }: AppFilePreviewDi
       onHide={onHide}
       size="lg"
       header={file.original_name}
+      // O download é o primário do rodapé, para imagem, PDF e formato sem
+      // preview: um controle só, no mesmo lugar em todo documento.
+      actions={{
+        // Com primário a saída seria Cancelar; aqui não há nada a cancelar.
+        exit: { label: t('common.close') },
+        primary: { label: t('common.download'), icon: 'download', href: file.download_url, download: file.original_name },
+      }}
       // Desligado de propósito: o `focusOnShow` do Prime foca o primeiro
       // FOCÁVEL, que no caminho do PDF é o `<iframe>` — ver o docblock. O foco
       // é posto no contêiner, no `onShow`, que é quando o diálogo já está no
@@ -119,11 +125,6 @@ export function AppFilePreviewDialog({ file, visible, onHide }: AppFilePreviewDi
             <p className="text-sm" style={{ color: 'var(--text-color-secondary)' }}>
               {t('common.previewUnavailable')}
             </p>
-            <AppDownloadButton
-              href={file.download_url}
-              label={t('common.download')}
-              className="self-start"
-            />
           </div>
         )}
       </div>
