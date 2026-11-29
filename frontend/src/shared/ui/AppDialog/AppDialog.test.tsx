@@ -328,6 +328,29 @@ describe('AppDialog — rodapé por actions', () => {
     expect(link.className).toContain('lotus-btn-primary')
   })
 
+  it('busy: extra com href apaga como o extra de botão (aria-disabled, sem href, sem spinner)', () => {
+    render(
+      <AppDialog
+        size="lg"
+        visible
+        busy
+        header="Diálogo"
+        onHide={() => {}}
+        actions={{
+          extra: { label: 'Plantilla', icon: 'download', href: 'https://s3.test/p.xlsx', download: true },
+          primary: { label: 'Guardar', icon: 'check' },
+        }}
+      />,
+    )
+
+    const extra = screen.getByText('Plantilla').closest('a') as HTMLAnchorElement
+    expect(extra.getAttribute('aria-disabled')).toBe('true')
+    expect(extra.hasAttribute('href')).toBe(false)
+    expect(extra.querySelector('.animate-spin')).toBeNull()
+    // o spinner é só do primário
+    expect(document.querySelectorAll('.p-button-loading')).toHaveLength(1)
+  })
+
   it('o primário submit amarra o form e o aria-describedby do chamador', () => {
     render(
       <AppDialog

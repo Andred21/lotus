@@ -32,8 +32,20 @@ export type AppDialogActions = {
 /** Link com a cara do botão do Prime: o `Button` dele só desenha `<button>`, e um
  * `<button>` dentro de `<a>` aninharia dois interativos. Abre em aba nova, como o
  * `AppDownloadButton` faz — a URL é pré-assinada e o `download` é ignorado entre
- * origens. Em `busy` o link se apaga e o ícone vira o spinner, como o botão. */
-function ActionLink({ action, busy, className }: { action: DialogAction; busy?: boolean; className: string }) {
+ * origens. Em `busy` o link se apaga (`busy`) e, no primário, o ícone vira o spinner (`spinner`), como o botão. */
+function ActionLink({
+  action,
+  busy,
+  spinner,
+  className,
+}: {
+  action: DialogAction
+  /** Requisição em voo: o link se apaga (sem `href`, `aria-disabled`). */
+  busy?: boolean
+  /** Só o primário carrega: o `extra` apaga sem trocar o ícone. */
+  spinner?: boolean
+  className: string
+}) {
   const off = busy || action.disabled
   return (
     <a
@@ -47,9 +59,9 @@ function ActionLink({ action, busy, className }: { action: DialogAction; busy?: 
       onClick={action.onClick}
     >
       <AppIcon
-        name={busy ? 'spinner' : action.icon}
-        weight={busy ? 'regular' : 'bold'}
-        className={`p-button-icon p-button-icon-left -my-0.5${busy ? ' animate-spin' : ''}`}
+        name={spinner ? 'spinner' : action.icon}
+        weight={spinner ? 'regular' : 'bold'}
+        className={`p-button-icon p-button-icon-left -my-0.5${spinner ? ' animate-spin' : ''}`}
       />
       <span className="p-button-label">{action.label}</span>
     </a>
@@ -84,7 +96,7 @@ export function DialogFooter({
       )}
       {extra &&
         (extra.href ? (
-          <ActionLink action={extra} busy={false} className="p-button-text" />
+          <ActionLink action={extra} busy={busy} className="p-button-text" />
         ) : (
           <AppButton
             text
@@ -105,7 +117,7 @@ export function DialogFooter({
       />
       {primary &&
         (primary.href ? (
-          <ActionLink action={primary} busy={busy} className="lotus-btn-primary" />
+          <ActionLink action={primary} busy={busy} spinner={busy} className="lotus-btn-primary" />
         ) : (
           <AppButton
             variant={primary.severity ? undefined : 'primary'}
