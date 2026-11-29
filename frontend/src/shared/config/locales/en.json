@@ -1070,7 +1070,7 @@
     "issueNeedsRedator": "Choose the redator who signs the certificate to continue",
     "vigenciaIndefinida": "Indefinite",
     "confirmEmit": "Confirm issuance",
-    "dialogTitle": "Certificado {{code}}",
+    "dialogTitle": "Certificate {{code}}",
     "issuedHeading": "CERTIFICATE OF COMPLETION",
     "issuedBy": "Issued by Lotus · {{date}}",
     "downloadPdf": "Download PDF",

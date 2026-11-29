@@ -23,9 +23,12 @@ export function EmissionWarnings({ managerSignatureMissing }: { managerSignature
 /** O relator escolhido sem `FIRMA` vigente (`has_firma`, pela regra da D19 que o
  * servidor já aplicou), no `FormWarningBanner` dos diálogos (bloco 69). Dois
  * usos (emissão individual e em lote), por isso segue componente e não vira só
- * a mensagem. O banner leva o próprio `role="status"`; a região viva que ficava
- * sempre montada aqui saiu — ela aninharia dois `status` — e o aviso passa a
- * entrar e sair do DOM como o dos demais diálogos. */
+ * a mensagem.
+ *
+ * O contêiner fica SEMPRE montado: o aviso entra quando a escolha muda, e leitor
+ * de tela só anuncia região viva que já existia. É `aria-live="polite"` e não
+ * `role="status"` porque o próprio `FormWarningBanner` já carrega o `status`:
+ * dois `status` aninhados duplicariam o anúncio. */
 export function RedatorFirmaWarning({
   turma,
   redatorId,
@@ -36,7 +39,11 @@ export function RedatorFirmaWarning({
   const { t } = useTranslation()
   const redator = turma.redatores.find((r) => r.redator_id === redatorId)
 
-  if (!redator || redator.has_firma) return null
-
-  return <FormWarningBanner message={t('certificate.warnings.redatorWithoutFirma', { name: redator.name })} />
+  return (
+    <div aria-live="polite">
+      {redator && !redator.has_firma && (
+        <FormWarningBanner message={t('certificate.warnings.redatorWithoutFirma', { name: redator.name })} />
+      )}
+    </div>
+  )
 }
