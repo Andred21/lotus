@@ -51,3 +51,32 @@ describe('HistorialDialogs — revogar (C-5)', () => {
     expect(setRevoking).toHaveBeenCalledWith(null)
   })
 })
+
+describe('HistorialDialogs — ver', () => {
+  it('abre o visualizador único, com a identidade do certificado em cima e o estado embaixo', () => {
+    const visto = {
+      ...CERTIFICADO,
+      display_status: 'revocado',
+      valido_ate: null,
+      revoked_at: '2026-11-25T10:00:00Z',
+      revocation_reason: 'Error de emisión',
+      created_at: '2026-11-20T10:00:00Z',
+      snapshot: { aluno: { name: 'Ana Torres', rut: '11.111.111-1' }, curso: { name: 'Alta tensión' } },
+    } as unknown as CertificateData
+    const h = {
+      viewingCertificateId: 1,
+      viewingCertificate: visto,
+      viewingCertificateLoading: false,
+      viewingCertificateError: null,
+      reloadViewingCertificate: () => {},
+      setViewingCertificateId: vi.fn(),
+      revoking: null,
+      reissuing: null,
+    } as unknown as ReturnType<typeof useHistorial>
+    renderWithProviders(<HistorialDialogs h={h} />)
+
+    expect(document.querySelector('.p-dialog-title')?.textContent).toBe('certificate.dialogTitle')
+    expect(screen.getByText('LOT-2026-1001')).toBeTruthy()
+    expect(screen.getByText('certificate.status.revocado')).toBeTruthy()
+  })
+})

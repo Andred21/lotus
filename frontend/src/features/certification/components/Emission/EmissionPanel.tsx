@@ -7,7 +7,7 @@ import { EmissionFilters } from './EmissionFilters'
 import { PendingTurmaCards } from './PendingTurmaCards'
 import { EmissionStudentsTable } from './EmissionStudentsTable'
 import { ConfirmIssueDialog } from './ConfirmIssueDialog'
-import { IssuedDialog } from './IssuedDialog'
+import { CertificateDialog } from '../CertificateDialog'
 import { BatchIssueDialog } from './BatchIssueDialog'
 import { EmissionWarnings } from './EmissionWarnings'
 
@@ -101,7 +101,7 @@ export function EmissionPanel() {
       )}
 
       {s.viewingCertificateId !== null && (
-        <IssuedDialog
+        <CertificateDialog
           certificateId={s.viewingCertificateId}
           certificate={s.viewingCertificate}
           loading={s.viewingCertificateLoading}

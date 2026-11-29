@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { AppCard } from '@shared/ui'
+import { AppCard, FormWarningBanner } from '@shared/ui'
 import type { EmissionPanelTurmaData } from '@shared/types/generated'
 
 /** Avisos de assinatura faltante da emissão (D6 do bloco 40). São AVISOS, não
@@ -21,9 +21,11 @@ export function EmissionWarnings({ managerSignatureMissing }: { managerSignature
 }
 
 /** O relator escolhido sem `FIRMA` vigente (`has_firma`, pela regra da D19 que o
- * servidor já aplicou). O contêiner `role="status"` fica sempre montado: o aviso
- * entra quando a escolha muda, e leitor de tela só anuncia região viva que já
- * existia. */
+ * servidor já aplicou), no `FormWarningBanner` dos diálogos (bloco 69). Dois
+ * usos (emissão individual e em lote), por isso segue componente e não vira só
+ * a mensagem. O banner leva o próprio `role="status"`; a região viva que ficava
+ * sempre montada aqui saiu — ela aninharia dois `status` — e o aviso passa a
+ * entrar e sair do DOM como o dos demais diálogos. */
 export function RedatorFirmaWarning({
   turma,
   redatorId,
@@ -34,13 +36,7 @@ export function RedatorFirmaWarning({
   const { t } = useTranslation()
   const redator = turma.redatores.find((r) => r.redator_id === redatorId)
 
-  return (
-    <div role="status">
-      {redator && !redator.has_firma && (
-        <AppCard tone="warning" className="px-3 py-2 text-sm">
-          <p>{t('certificate.warnings.redatorWithoutFirma', { name: redator.name })}</p>
-        </AppCard>
-      )}
-    </div>
-  )
+  if (!redator || redator.has_firma) return null
+
+  return <FormWarningBanner message={t('certificate.warnings.redatorWithoutFirma', { name: redator.name })} />
 }

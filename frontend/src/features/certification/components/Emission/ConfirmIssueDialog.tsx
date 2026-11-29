@@ -9,6 +9,8 @@ import { RedatorFirmaWarning } from './EmissionWarnings'
 type Props = {
   enrollment: EmissionPanelEnrollmentData
   turma: EmissionPanelTurmaData
+  /** Título do chamador; o Reemitir passa o dele (bloco 69). Default: o da emissão. */
+  title?: string
   onHide: () => void
   onIssued: (certificate: CertificateData) => void
 }
@@ -18,7 +20,7 @@ type Props = {
  * `onIssued`); quem monta decide como abre e fecha. Sem linha Código: o
  * código nasce dentro da transação do POST (D9), não existe antes dele.
  * Confirmação compacta `confirm` (bloco 43). */
-export function ConfirmIssueDialog({ enrollment, turma, onHide, onIssued }: Props) {
+export function ConfirmIssueDialog({ enrollment, turma, title, onHide, onIssued }: Props) {
   const { t } = useTranslation()
   const issue = useIssueCertificate()
   const { fieldErrors, message } = useMutationErrors([issue.error])
@@ -40,7 +42,7 @@ export function ConfirmIssueDialog({ enrollment, turma, onHide, onIssued }: Prop
   return (
     <ConfirmDialog
       visible
-      title={t('certificate.confirmTitle')}
+      title={title ?? t('certificate.confirmTitle')}
       message={t('certificate.confirmBody')}
       confirmLabel={t('certificate.confirmEmit')}
       confirmDisabled={redatorId == null}
