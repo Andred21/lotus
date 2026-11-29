@@ -26,6 +26,10 @@ const CONFIRMACOES = [
   'quote.confirmDeleteTitle',
   'common.discardTitle',
   'archive.confirmArchiveTitle',
+  'common.deleteFileTitle',
+  'operation.documents.removeTitle',
+  'certificateSettings.removeTitle',
+  'certificate.batchConfirmTitle',
 ]
 
 describe.each(Object.entries(locales))('títulos de diálogo — %s', (_nome, locale) => {

@@ -10,11 +10,12 @@ export type { AppDialogActions, DialogAction } from './DialogFooter'
 /** Tamanho obrigatório: um diálogo que esquecesse de dizer o seu voltaria aos
  * 70vw de antes, e uma confirmação de duas linhas abriria do tamanho de um
  * formulário (bloco 43). */
-export type AppDialogProps = Omit<DialogProps, 'maximizable' | 'footer'> & {
+export type AppDialogProps = Omit<DialogProps, 'maximizable' | 'footer' | 'content'> & {
   size: AppDialogSize
   /** O rodapé por props (spec §6.1). `footer` não existe no tipo: o rodapé à
    * mão deixou de compilar no bloco 69, e a saída do diálogo não depende de
-   * cada tela lembrar de desenhá-la. */
+   * cada tela lembrar de desenhá-la. `content` (o modo headless do Prime, que
+   * descarta header e footer) também não existe no tipo, pelo mesmo motivo. */
   actions?: AppDialogActions
   /** Requisição em voo: fecha pelo header e pelo Esc travam, saída e extra
    * apagam e o primário carrega. É a única forma de "carregando" do rodapé. */

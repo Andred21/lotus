@@ -123,3 +123,17 @@ describe('QuoteWizard — motivo do Siguiente desabilitado', () => {
     mocks.updateError = null
   })
 })
+
+describe('QuoteWizard — título de edição', () => {
+  it('cotação sem código no payload vira "—", nunca "Cotización " vazio', () => {
+    montar({ ...COTACAO, code: undefined } as unknown as QuoteData)
+
+    expect(titulo()).toContain('"code":"—"')
+  })
+
+  it('cotação com código leva o código no título', () => {
+    montar(COTACAO)
+
+    expect(titulo()).toContain('"code":"COT-0001-2"')
+  })
+})

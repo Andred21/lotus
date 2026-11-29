@@ -63,6 +63,11 @@ export function EnrollStudentForm({ turmaId, turmaClientName, visible, onHide }:
       busy={f.previewing || f.submitting}
     >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {/* O `mb-4` do banner era folga do pé do corpo; no topo o `gap-4` da grade basta. */}
+        <div className="empty:hidden sm:col-span-2 [&>p]:mb-0">
+          <FormErrorBanner message={f.message} />
+        </div>
+
         <div className="empty:hidden sm:col-span-2">
           <FormErrorSummary errors={f.fieldErrors} mapped={['rut', 'name', 'email', 'phone']} />
         </div>
@@ -101,10 +106,6 @@ export function EnrollStudentForm({ turmaId, turmaClientName, visible, onHide }:
             )}
           </>
         )}
-
-        <div className="empty:hidden sm:col-span-2">
-          <FormErrorBanner message={f.message} />
-        </div>
       </div>
 
       <MoveConfirmDialog

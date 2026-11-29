@@ -150,7 +150,7 @@ export function CrudDialog({
   // Cancelar/Fechar, X e Esc travam juntos com `pending` ou `closeBlocked`: é o
   // `busy` do `AppDialog`, que tira o X, desliga o Esc e apaga a saída. Esc e X
   // nem chegam ao `sair`, então a guarda de rascunho não pergunta numa janela
-  // em que fechar não é opção.
+  // em que fechar não é opção. O spinner do Guardar é só do `pending` (abaixo).
   const busy = Boolean(pending || closeBlocked)
 
   const header = (
@@ -174,6 +174,9 @@ export function CrudDialog({
             type: 'submit',
             form: formId,
             disabled,
+            // O spinner é da escrita do cadastro; o upload de foto (`closeBlocked`)
+            // trava a saída sem girar o Guardar (useCrudFormWithPhoto).
+            loading: Boolean(pending),
           },
         }
 

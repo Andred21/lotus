@@ -351,6 +351,66 @@ describe('AppDialog — rodapé por actions', () => {
     expect(document.querySelectorAll('.p-button-loading')).toHaveLength(1)
   })
 
+  it('primary.loading substitui busy só no spinner: em busy, loading=false mantém o primário desabilitado e sem spinner', () => {
+    render(
+      <AppDialog
+        size="sm"
+        visible
+        busy
+        header="Diálogo"
+        onHide={() => {}}
+        actions={{ primary: { label: 'Guardar', icon: 'check', loading: false } }}
+      />,
+    )
+
+    const primario = screen.getByRole('button', { name: /Guardar/ }) as HTMLButtonElement
+    expect(primario.disabled).toBe(true)
+    expect(primario.className).not.toContain('p-button-loading')
+  })
+
+  it('ActionLink apagado (busy ou disabled) não dispara onClick nem leva href', () => {
+    const onClick = vi.fn()
+    const { rerender } = render(
+      <AppDialog
+        size="lg"
+        visible
+        busy
+        header="Diálogo"
+        onHide={() => {}}
+        actions={{ extra: { label: 'Plantilla', icon: 'download', href: 'https://s3.test/p.xlsx', onClick } }}
+      />,
+    )
+    fireEvent.click(screen.getByText('Plantilla').closest('a') as HTMLAnchorElement)
+    expect(onClick).not.toHaveBeenCalled()
+
+    rerender(
+      <AppDialog
+        size="lg"
+        visible
+        header="Diálogo"
+        onHide={() => {}}
+        actions={{ primary: { label: 'Baixar', icon: 'download', href: 'https://s3.test/a.pdf', disabled: true, onClick } }}
+      />,
+    )
+    fireEvent.click(screen.getByText('Baixar').closest('a') as HTMLAnchorElement)
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it('ActionLink ativo continua chamando onClick', () => {
+    const onClick = vi.fn()
+    render(
+      <AppDialog
+        size="sm"
+        visible
+        header="Diálogo"
+        onHide={() => {}}
+        actions={{ primary: { label: 'Baixar', icon: 'download', href: 'https://s3.test/a.pdf', onClick } }}
+      />,
+    )
+    fireEvent.click(screen.getByText('Baixar').closest('a') as HTMLAnchorElement)
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
   it('o primário submit amarra o form e o aria-describedby do chamador', () => {
     render(
       <AppDialog
@@ -390,6 +450,23 @@ describe('AppDialog — rodapé por actions', () => {
     expect(
       within(document.querySelector('.p-dialog-footer') as HTMLElement).getByRole('button', { name: 'Cerrar' }),
     ).toBeTruthy()
+  })
+
+  it('rodapé não se contorna por `content`: o modo headless do Prime saiu do tipo', () => {
+    // Só tipo, como o `footer`: o `tsc` (pnpm build) prende. Com `content` de volta
+    // no tipo, o `@ts-expect-error` abaixo não é consumido e o build reprova. Não
+    // se renderiza: em runtime o Prime entraria em modo headless.
+    const _contorno = (
+      <AppDialog
+        size="sm"
+        visible
+        header="Diálogo"
+        onHide={() => {}}
+        // @ts-expect-error content saiu do tipo: o modo headless descartaria o rodapé
+        content={() => <span>headless</span>}
+      />
+    )
+    expect(_contorno).toBeTruthy()
   })
 
   it('size xs: root com max-w-[28rem], sem botão de maximizar', () => {

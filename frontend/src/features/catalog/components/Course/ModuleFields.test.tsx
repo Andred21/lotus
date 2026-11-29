@@ -126,3 +126,24 @@ describe('ModuleCard — excluir (bloco 68, §6.3)', () => {
     expect(dica.className).toContain('p-tooltip-left')
   })
 })
+
+describe('ModuleFields — aviso de horas', () => {
+  const props = {
+    modules: [modulo('A')], readOnly: false, workloadHours: 10, modulesTotal: 2,
+    onAdd: () => undefined, onRemove: () => undefined, onPatch: () => undefined, onMove: () => undefined,
+  }
+
+  it('horas divergentes: aviso é o FormWarningBanner (role="status"), nunca alert', () => {
+    render(<ModuleFields {...props} hoursMismatch />)
+
+    const aviso = screen.getByRole('status')
+    expect(aviso.textContent).toContain('courseModule.hoursMismatch')
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('horas batendo: sem aviso', () => {
+    render(<ModuleFields {...props} hoursMismatch={false} />)
+
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+})

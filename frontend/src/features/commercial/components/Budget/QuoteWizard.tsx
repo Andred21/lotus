@@ -34,7 +34,7 @@ export function QuoteWizard({
         size="lg"
         header={
           <div className="flex items-center justify-between gap-4">
-            <span>{quote ? t('quote.titleWithCode', { code: quote.code }) : t('quote.new')}</span>
+            <span>{quote ? t('quote.titleWithCode', { code: quote.code ?? '—' }) : t('quote.new')}</span>
             <span className="text-xs font-normal" style={{ color: 'var(--text-color-secondary)' }}>{t('quote.step', { current: step, total: 2 })}</span>
           </div>
         }

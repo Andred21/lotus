@@ -22,7 +22,13 @@ export type AppDialogActions = {
    * `primary`, Cerrar quando não há. `onClick` default: o `onHide` do diálogo. */
   exit?: { label?: string; onClick?: () => void }
   /** `severity` só existe para a confirmação: o primário de formulário é sempre de marca. */
-  primary?: DialogAction & { severity?: 'warning' | 'danger' }
+  primary?: DialogAction & {
+    severity?: 'warning' | 'danger'
+    /** Só o spinner. Default: o `busy` do diálogo. Quem trava a saída por mais que a
+     * escrita (o `closeBlocked` do `CrudDialog`: upload de foto) passa o seu próprio:
+     * o primário continua apagado em `busy`, mas só gira quando ele diz. */
+    loading?: boolean
+  }
   /** Ação terciária (`text`) com ícone, à esquerda da saída. */
   extra?: DialogAction
   /** Texto curto à esquerda de tudo, ex.: a contagem do `ImportDialog`. */
@@ -56,7 +62,8 @@ function ActionLink({
       aria-disabled={off || undefined}
       aria-describedby={action.describedBy}
       className={`p-button p-component ${className} flex items-center justify-center no-underline${off ? ' p-disabled' : ''}`}
-      onClick={action.onClick}
+      // Apagado não age: sem `href` o `<a>` não navega, mas o `onClick` ainda rodaria.
+      onClick={off ? undefined : action.onClick}
     >
       <AppIcon
         name={spinner ? 'spinner' : action.icon}
@@ -117,7 +124,7 @@ export function DialogFooter({
       />
       {primary &&
         (primary.href ? (
-          <ActionLink action={primary} busy={busy} spinner={busy} className="lotus-btn-primary" />
+          <ActionLink action={primary} busy={busy} spinner={primary.loading ?? busy} className="lotus-btn-primary" />
         ) : (
           <AppButton
             // `key` pelo tipo: o Editar (`button`) e o Salvar (`submit`) do
@@ -132,8 +139,8 @@ export function DialogFooter({
             type={primary.type}
             form={primary.form}
             aria-describedby={primary.describedBy}
-            disabled={primary.disabled}
-            loading={busy}
+            disabled={primary.disabled || busy}
+            loading={primary.loading ?? busy}
             onClick={primary.onClick}
           />
         ))}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
-import { FormField, FormErrorSummary, FormWarningBanner, NestedField } from './FormField'
+import { FormField, FormErrorSummary, FormErrorBanner, FormWarningBanner, NestedField } from './FormField'
 import { useFieldProps } from './fieldContext'
 
 describe('FormField em modo leitura', () => {
@@ -324,6 +324,23 @@ describe('FormWarningBanner', () => {
     rerender(<FormWarningBanner message={null} />)
     expect(container.innerHTML).toBe('')
     rerender(<FormWarningBanner />)
+    expect(container.innerHTML).toBe('')
+  })
+})
+
+describe('FormErrorBanner', () => {
+  it('role alert, caixa de erro, nada sem message; inline é texto sem caixa', () => {
+    const { container, rerender } = render(<FormErrorBanner message="Turma concluída" />)
+
+    const erro = screen.getByRole('alert')
+    expect(erro.textContent).toBe('Turma concluída')
+    expect(erro.className).toContain('rounded-control')
+    expect(erro.getAttribute('style')).toContain('--tone-danger-ink')
+
+    rerender(<FormErrorBanner message="Sin sesión" variant="inline" />)
+    expect(screen.getByRole('alert').className).not.toContain('rounded-control')
+
+    rerender(<FormErrorBanner message={null} />)
     expect(container.innerHTML).toBe('')
   })
 })

@@ -18,9 +18,9 @@ export type AppFilePreviewDialogProps = {
 }
 
 /** Pré-visualização de documento de `files`. Imagem e PDF renderizam inline
- * pela URL pré-assinada; formato sem preview mostra a linha do arquivo e o
- * o download vive no rodapé (spec D9) — a ação NÃO some conforme o tipo, porque ação que
- * desaparece é falha escondida.
+ * pela URL pré-assinada; formato sem preview mostra a linha do arquivo. O
+ * download vive no rodapé (spec D9) e a ação NÃO some conforme o tipo, porque
+ * ação que desaparece é falha escondida.
  *
  * **O foco vai ao contêiner do diálogo na montagem, e há um limite que o
  * navegador é dono.** Com `activeElement` = `IFRAME`, Escape não fechava: o

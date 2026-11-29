@@ -119,5 +119,13 @@ describe('EnrollStudentForm — rodapé padrão', () => {
     expect(alerta.textContent).toBe('Turma concluída')
     expect(alerta.className).toContain('rounded-control')
   })
-})
 
+  it('o banner de erro vem no TOPO do corpo, antes dos campos (spec §6.5)', () => {
+    vi.mocked(useEnrollStudentFlow).mockReturnValue(fluxo({ step: 'rut', message: 'Turma concluída' }))
+    montar()
+
+    const alerta = within(corpo()).getByRole('alert')
+    const campo = corpo().querySelector('input') as HTMLElement
+    expect(alerta.compareDocumentPosition(campo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+})

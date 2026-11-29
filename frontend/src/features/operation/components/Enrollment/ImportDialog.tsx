@@ -70,6 +70,8 @@ export function ImportDialog({ turmaId, visible, onHide, turmaLabel, clientName 
       actions={actions}
     >
       <div className="space-y-4">
+        <FormErrorBanner message={f.sizeError || f.message || (f.nothingImported ? k('nothingImported') : null)} />
+
         {f.step === 'upload' && (
           <>
             <p className="text-sm" style={secondary}>{k('help')}</p>
@@ -110,8 +112,6 @@ export function ImportDialog({ turmaId, visible, onHide, turmaLabel, clientName 
         )}
 
         {f.step === 'result' && f.result && <ImportResultSummary result={f.result} />}
-
-        <FormErrorBanner message={f.sizeError || f.message || (f.nothingImported ? k('nothingImported') : null)} />
       </div>
     </AppDialog>
   )

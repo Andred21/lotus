@@ -550,6 +550,24 @@ describe('CrudDialog — rodapé padrão', () => {
     expect(onHide).not.toHaveBeenCalled()
   })
 
+  it('closeBlocked sem pending: Guardar desabilitado e SEM spinner; com pending, carrega', () => {
+    const arvore = (pending: boolean) => (
+      <CrudDialog size="md" visible mode="edit" title="Curso" onHide={() => {}} onSubmit={() => {}} pending={pending} closeBlocked>
+        <input aria-label="Nombre" />
+      </CrudDialog>
+    )
+    const { rerender } = render(arvore(false))
+
+    const guardar = noRodape().getByRole('button', { name: /Guardar/ }) as HTMLButtonElement
+    expect(guardar.disabled).toBe(true)
+    expect(guardar.className).not.toContain('p-button-loading')
+
+    rerender(arvore(true))
+    expect(
+      (noRodape().getByRole('button', { name: /Guardar/ }) as HTMLButtonElement).className,
+    ).toContain('p-button-loading')
+  })
+
   it('cabeçalho: título com truncate e min-w-0, headerExtra shrink-0, container flex-wrap', () => {
     render(
       <CrudDialog size="md" visible mode="view" title="Un título muy largo" onHide={() => {}} headerExtra={<span>extra</span>}>
